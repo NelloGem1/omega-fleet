@@ -1,0 +1,77 @@
+{
+ "ts": 1795765375.8837833,
+ "results": [
+  {
+   "test": "T1_deposit",
+   "pass": true,
+   "detail": "5000->15000"
+  },
+  {
+   "test": "T2_withdrawal",
+   "pass": true,
+   "detail": "bal=12500"
+  },
+  {
+   "test": "T3_purchase",
+   "pass": true,
+   "detail": "status=SETTLED devin=46000 gro=4000"
+  },
+  {
+   "test": "T4_failed_payment",
+   "pass": true,
+   "detail": "400 unknown account"
+  },
+  {
+   "test": "T4b_insufficient",
+   "pass": true,
+   "detail": "400 insufficient funds (SIMULATED)"
+  },
+  {
+   "test": "T5_duplicate",
+   "pass": true,
+   "detail": "same_tx=tx2d882723807751dc devin=41000 (expect 41000)"
+  },
+  {
+   "test": "T6_suspended_blocked",
+   "pass": true,
+   "detail": "400 source account suspended"
+  },
+  {
+   "test": "T7_refund_once",
+   "pass": true,
+   "detail": "refund1=200 refund2=409 gro=9000 devin=41000"
+  },
+  {
+   "test": "T8_no_auth",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "test": "T8b_devin_cap",
+   "pass": true,
+   "detail": "403 exceeds per-tx cap 5000"
+  },
+  {
+   "test": "T8c_unapproved_payee",
+   "pass": true,
+   "detail": "403 human approval required for transfers"
+  },
+  {
+   "test": "T9_emergency_suspend",
+   "pass": true,
+   "detail": "403 devin budget suspended"
+  },
+  {
+   "test": "T10_reconcile",
+   "pass": true,
+   "detail": "True issues=[]"
+  },
+  {
+   "test": "audit_trail",
+   "pass": true,
+   "detail": "audit_rows=15 journal_rows=9"
+  }
+ ],
+ "pass": 14,
+ "total": 14
+}

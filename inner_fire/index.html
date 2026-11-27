@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ω INNER FIRE — Synchronized Sensory Experience</title>
+<style>
+:root{--bg:#0a0c14;--panel:#12151fdd;--edge:#2a3350;--txt:#dfe6ff;--dim:#8a93b8;
+      --acc:#ff9a3c;--ok:#39d98a;--warn:#ffd23c;--bad:#ff5470;--cool:#58a6ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden;height:100vh}
+#stage{position:fixed;inset:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+#light{position:fixed;inset:0;pointer-events:none;z-index:2;transition:background 1.2s ease,opacity .8s}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:3;
+     background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+#hud{position:relative;z-index:10;height:100vh;display:flex;flex-direction:column;padding:14px 18px;gap:10px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;letter-spacing:2px}
+h1 .om{color:var(--acc)}
+.badge{font-size:10px;padding:2px 8px;border:1px solid var(--edge);border-radius:10px;color:var(--dim);letter-spacing:1px}
+.badge.sim{color:var(--warn);border-color:var(--warn)}
+#beatdot{width:14px;height:14px;border-radius:50%;background:var(--acc);transition:transform .08s;box-shadow:0 0 12px var(--acc)}
+main{flex:1;display:grid;grid-template-columns:300px 1fr 300px;gap:12px;min-height:0}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px;overflow:auto;backdrop-filter:blur(6px)}
+.card h2{font-size:12px;letter-spacing:2px;color:var(--dim);margin-bottom:10px;text-transform:uppercase}
+.modes{display:grid;grid-template-columns:1fr;gap:8px}
+.mode{padding:12px;border:1px solid var(--edge);border-radius:10px;cursor:pointer;text-align:left;background:#0d101acc;color:var(--txt);transition:.2s}
+.mode:hover{border-color:var(--acc)}
+.mode.on{border-color:var(--acc);background:#1a1408;box-shadow:0 0 14px #ff9a3c33}
+.mode b{display:block;font-size:14px}.mode span{font-size:11px;color:var(--dim)}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:4px}
+.ctl label output{color:var(--txt)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#1c2233;border:1px solid var(--edge);color:var(--txt);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--acc)}
+button.primary{background:linear-gradient(135deg,#7a3c00,#a85a10);border-color:var(--acc)}
+#estop{background:#3d0d18;border-color:var(--bad);color:#ffb3c2;font-weight:700;letter-spacing:1px}
+#estop:hover{background:#5a1024}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:10px;padding:2px 7px;border-radius:8px;border:1px solid var(--edge);color:var(--dim)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip.fail{color:var(--bad);border-color:var(--bad)}
+.chip.sim{color:var(--warn);border-color:var(--warn)}
+#heartbeat{width:100%;height:110px;background:#070910;border:1px solid var(--edge);border-radius:8px}
+#vibs{display:flex;align-items:flex-end;gap:3px;height:60px;margin-top:6px}
+#vibs i{flex:1;background:linear-gradient(to top,#7a3cff,#ff9a3c);border-radius:2px 2px 0 0;transition:height .06s}
+#log{font:10px/1.5 monospace;color:var(--dim);max-height:120px;overflow:auto;white-space:pre-wrap}
+.fbgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb{font-size:11px;color:var(--dim)}
+.fb input{width:100%;accent-color:var(--cool)}
+select,textarea{width:100%;background:#0d101a;color:var(--txt);border:1px solid var(--edge);border-radius:6px;padding:6px;font-size:12px}
+#timer{font-size:22px;font-variant-numeric:tabular-nums;color:var(--acc);text-align:center}
+.disc{font-size:10px;color:var(--dim);font-style:italic}
+footer{font-size:10px;color:#556;font-size:10px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div id="light"></div>
+  <div id="vig"></div>
+</div>
+<div id="hud">
+<header>
+  <h1><span class="om">Ω</span> INNER FIRE</h1>
+  <span class="badge">SYNCHRONIZED SENSORY EXPERIENCE</span>
+  <span class="badge sim">VIBRATION: SIMULATED</span>
+  <span class="badge sim">HEARTBEAT: SIMULATED</span>
+  <span class="badge">LIGHT: SCREEN ONLY</span>
+  <span id="beatdot"></span>
+  <span class="badge" id="clock">--:--</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Experience Mode</h2>
+    <div class="modes" id="modes"></div>
+    <div class="ctl"><label>Session timer <output id="sessout"></output></label><div id="timer">20:00</div></div>
+    <div class="row">
+      <button id="pause">⏸ Pause</button>
+      <button id="estop">■ EMERGENCY STOP</button>
+    </div>
+    <div class="disc" id="coolmsg"></div>
+  </section>
+  <section class="card">
+    <h2>Music Engine <span class="badge sim">WebAudio synth — original, generated</span></h2>
+    <div class="ctl"><label>Volume <output id="o_vol"></output></label><input type="range" id="s_vol" min="0" max="100" value="40"></div>
+    <div class="ctl"><label>Tempo <output id="o_bpm"></output></label><input type="range" id="s_bpm" min="60" max="160" value="100"></div>
+    <div class="ctl"><label>Music mode</label>
+      <select id="s_mus"><option value="auto">Auto (follows experience)</option>
+      <option value="calm">Ambient / Calm</option><option value="fire">Energetic</option>
+      <option value="nova">Dynamic / Supernova</option></select></div>
+    <h2 style="margin-top:14px">Heartbeat <span class="badge sim">SIMULATED — no sensor attached</span></h2>
+    <canvas id="heartbeat"></canvas>
+    <div class="ctl"><label>Simulated BPM <output id="o_hbpm"></output></label><input type="range" id="s_hbpm" min="40" max="180" value="72"></div>
+    <h2 style="margin-top:14px">Vibration <span class="badge sim">SIMULATED visualization</span></h2>
+    <div id="vibs"></div>
+    <div class="ctl"><label>Intensity <output id="o_vib"></output></label><input type="range" id="s_vib" min="0" max="100" value="30"></div>
+    <div class="ctl"><label>Frequency <output id="o_vf"></output></label><input type="range" id="s_vf" min="1" max="12" value="4" step="0.5"></div>
+  </section>
+  <section class="card">
+    <h2>Light Engine <span class="badge">visible screen light only — no UV/IR/x-ray</span></h2>
+    <div class="ctl"><label>Brightness <output id="o_light"></output></label><input type="range" id="s_light" min="0" max="85" value="30"></div>
+    <div class="ctl"><label>Palette</label>
+      <select id="s_pal"><option value="warm">Warm</option><option value="cool">Cool</option><option value="auto">Auto (per mode)</option></select></div>
+    <label style="font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:center;margin-top:6px">
+      <input type="checkbox" id="s_rm"> Reduced motion (no flashes, slower particles)</label>
+    <h2 style="margin-top:14px">Fireworks <span class="badge">digital simulation only</span></h2>
+    <div class="ctl"><label>Intensity <output id="o_fw"></output></label><input type="range" id="s_fw" min="0" max="100" value="50"></div>
+    <h2 style="margin-top:14px">Synchronization</h2>
+    <div class="chips" id="chips"></div>
+    <div class="ctl"><label>Performance</label><div id="perf" class="disc">—</div></div>
+    <h2 style="margin-top:14px">Subjective Feedback <span class="badge sim">self-report, not measurement</span></h2>
+    <div class="fbgrid" id="fb"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="fb_pleasant" class="primary">☺ Pleasant</button>
+      <button id="fb_unpleasant">☹ Unpleasant</button>
+    </div>
+    <div class="ctl"><label>Note</label><textarea id="fb_note" rows="2" placeholder="optional"></textarea></div>
+    <button id="fb_send" class="primary" style="width:100%">Submit Feedback</button>
+    <div class="disc" id="fb_msg"></div>
+    <h2 style="margin-top:14px">Event Log</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<footer>Ω OMEGA INNER FIRE · software prototype · all sensory channels synchronized to one beat clock · emergency stop always available</footer>
+</div>
+<script>
+"use strict";
+/* ================= SAFETY CONSTANTS (mirror server /api/safety) ================= */
+const SAFE={MAX_VOL:0.5,MAX_LIGHT:0.85,SESSION_S:1200,WARN_S:1020,COOLDOWN_S:60,MAX_FLASH_HZ:3};
+const $=id=>document.getElementById(id);
+const log=(m)=>{const l=$('log');l.textContent+=`[${new Date().toLocaleTimeString()}] ${m}\n`;l.scrollTop=l.scrollHeight;post('session',{event:m.startsWith('ESTOP')?'estop':'start',mode:STATE.mode,duration_s:elapsed()})};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ================= STATE ================= */
+const STATE={mode:'calm',running:false,paused:false,estopped:false,coolUntil:0,
+  vol:.4,bpmMul:1,musMode:'auto',light:.3,pal:'auto',rm:false,fw:.5,vib:.3,vf:4,hbpm:72,
+  pleasant:null,t0:0,pauseStart:0,acc:null,analyser:null,master:null,schedTimer:null,step:0,nextT:0};
+const MODES={
+  calm:{bpm:62,label:'INNER CALM',desc:'Relaxation · ambient pads · warm light',
+        light:'rgba(255,150,60,ALPHA)',fw:.15,vib:.12,hb:58},
+  fire:{bpm:104,label:'INNER FIRE',desc:'Motivation · driving rhythm · heartbeat',
+        light:'rgba(255,90,40,ALPHA)',fw:.55,vib:.45,hb:96},
+  nova:{bpm:128,label:'SUPERNOVA',desc:'Excitement · fireworks · responsive light',
+        light:'rgba(120,80,255,ALPHA)',fw:.9,vib:.6,hb:120}};
+
+/* ================= AUDIO ENGINE (all synthesized — original, no samples) ================= */
+let AC=null;
+function audio(){ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
+  STATE.master=AC.createGain();STATE.master.gain.value=0;
+  STATE.analyser=AC.createAnalyser();STATE.analyser.fftSize=256;
+  STATE.master.connect(STATE.analyser);STATE.analyser.connect(AC.destination);}
+  if(AC.state==='suspended')AC.resume(); return AC;}
+function env(g,t,a,peak,dur){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);}
+function osc(type,f,t,dur,peak,dest,slide){const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  env(g,t,0.005,peak,dur);o.connect(g);g.connect(dest||STATE.master);o.start(t);o.stop(t+dur+0.05);}
+function noise(t,dur,peak,freq){const n=AC.sampleRate*dur,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource();s.buffer=b;
+  const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=freq||6000;
+  const g=AC.createGain();env(g,t,0.002,peak,dur);s.connect(f);f.connect(g);g.connect(STATE.master);
+  s.start(t);}
+/* music patterns: 16-step sequencer; s = 16th index */
+const SCALE_CALM=[220,261.63,293.66,329.63,392,440,523.25];       // A minor pent-ish
+const SCALE_FIRE=[110,130.81,146.83,164.81,196,220,261.63];
+const CHORDS={calm:[[110,164.81,220,261.63],[98,146.83,196,246.94]],
+              fire:[[110,164.81,220],[103.83,155.56,207.65]],
+              nova:[[110,164.81,220,277.18],[116.54,174.61,233.08]]};
+function musMode(){return STATE.musMode==='auto'?STATE.mode:STATE.musMode;}
+function scheduleStep(s,t){
+  const m=musMode(),spb=60/(MODES[m].bpm*STATE.bpmMul),st=spb/4;
+  const bar=Math.floor(s/16)%2,ch=CHORDS[m][bar];
+  if(m==='calm'){
+    if(s%32===0)ch.forEach(f=>{osc('triangle',f,t,spb*8,0.05);osc('sine',f*2,t,spb*8,0.02);});
+    if(s%8===0&&Math.random()<.5){const f=SCALE_CALM[Math.floor(Math.random()*SCALE_CALM.length)];
+      osc('sine',f,t,spb*3,0.06);osc('sine',f*2,t,spb*3,0.02);}
+  }else{
+    const kick=s%4===0, snare=(m==='nova'&&(s%16===4||s%16===12)), hat=s%2===1;
+    if(kick)osc('sine',120,t,0.12,0.5,STATE.master,45);
+    if(snare)noise(t,0.15,0.18,1800);
+    if(hat)noise(t,0.04,0.05,7000);
+    if(s%2===0){const seq=[0,0,3,0,5,0,3,4];const f=ch[0]*2*Math.pow(2,seq[(s/2)%8]/12);
+      osc(m==='nova'?'sawtooth':'square',f,t,st*1.8,0.05,null,0);}
+    if(m==='nova'&&s%4===2){const f=ch[1]*4*Math.pow(2,(s%16)/24);osc('square',f,t,st,0.03);}
+    if(m==='fire'&&s%16===14){ch.forEach(f=>osc('triangle',f*2,t,spb*2,0.04));}
+  }
+}
+function scheduler(){ /* 25ms lookahead, 16th-note grid on shared clock */
+  if(!STATE.running||STATE.paused||STATE.estopped)return;
+  const spb=60/(MODES[musMode()].bpm*STATE.bpmMul);
+  while(STATE.nextT<AC.currentTime+0.12){scheduleStep(STATE.step,STATE.nextT);STATE.step++;STATE.nextT+=spb/4;}
+}
+function beatPhase(){ /* 0..1 within current beat — THE shared timeline */
+  if(!AC)return 0;const spb=60/(MODES[STATE.mode].bpm*STATE.bpmMul);
+  const pos=(AC.currentTime-STATE.t0)/spb;return pos-Math.floor(pos);}
+function nowMs(){return AC?AC.currentTime*1000:performance.now();}
+
+/* ================= VISUAL ENGINES ================= */
+const cv=$('fx'),ctx=cv.getContext('2d');let W,H,parts=[],beatsSeen=-1;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;const hb=$('heartbeat');hb.width=hb.clientWidth*2;hb.height=hb.clientHeight*2;}
+addEventListener('resize',resize);resize();
+const PAL={calm:['#ffb35c','#ff8a4c','#ffd9a0'],fire:['#ff5a3c','#ff9a3c','#ffd23c'],
+           nova:['#7a5cff','#ff5ad0','#4cc9ff','#b8ff5a']};
+function spawnBurst(x,y,n,pal){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=rnd(1,4.5);
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:rnd(40,90),c:pal[i%pal.length],r:rnd(1,3)});}}
+function drawFx(){
+  ctx.clearRect(0,0,W,H);
+  /* spectrum bars */
+  if(STATE.analyser){const d=new Uint8Array(STATE.analyser.frequencyBinCount);
+    STATE.analyser.getByteFrequencyData(d);const bw=W/48;ctx.fillStyle='#58a6ff88';
+    for(let i=0;i<48;i++){const v=d[Math.floor(i*d.length/48)]/255,bh=v*H*0.25;
+      ctx.fillRect(i*bw*1.6,H-bh-10,bw*0.9,bh);}}
+  /* particles */
+  const inten=STATE.fw*(STATE.rm?0.4:1);
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.03;p.life--;
+    if(p.life<=0){parts.splice(i,1);continue}
+    ctx.globalAlpha=Math.min(1,p.life/50);ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+}
+/* heartbeat — SIMULATED waveform */
+const hbc=$('heartbeat'),hctx=hbc.getContext('2d');let hbx=0;
+function drawHb(){
+  hctx.clearRect(0,0,hbc.width,hbc.height);
+  const bpm=STATE.hbpm,period=hbc.width/(bpm/60*2); /* ~2 beats width */
+  hctx.strokeStyle='#ff5470';hctx.lineWidth=3;hctx.beginPath();
+  for(let x=0;x<hbc.width;x+=4){const ph=((x+hx)%(period*2))/period;
+    /* synthetic ECG-ish: flat, P bump, QRS spike, T bump */
+    let y=0.5;
+    if(ph>0.1&&ph<0.2)y-=0.08*Math.sin((ph-0.1)/0.1*Math.PI);
+    if(ph>0.42&&ph<0.46)y+=0.15*Math.sin((ph-0.42)/0.04*Math.PI);
+    if(ph>0.46&&ph<0.5)y-=0.85*Math.exp(-Math.pow((ph-0.475)/0.012,2));
+    if(ph>0.5&&ph<0.62)y+=0.18*Math.sin((ph-0.5)/0.12*Math.PI);
+    const yy=hbc.height*(y*0.7+0.15);
+    x===0?hctx.moveTo(x,yy):hctx.lineTo(x,yy);}
+  hctx.stroke();hctx.fillStyle='#556';hctx.font='20px monospace';
+  hctx.fillText('SIMULATED ECG — not a measurement',14,26);
+}
+let hx=0;
+/* vibration viz — SIMULATED */
+const vibEl=$('vibs');for(let i=0;i<24;i++)vibEl.appendChild(document.createElement('i'));
+function drawVib(){const bars=vibEl.children,ph=beatPhase()*STATE.vf;
+  for(let i=0;i<bars.length;i++){const w=Math.sin(ph*2+i*0.6);
+    bars[i].style.height=Math.max(4,(w*0.5+0.5)*STATE.vib*100*4)+'px';}}
+/* light engine */
+function applyLight(){const m=MODES[STATE.mode];
+  const pal=STATE.pal==='auto'?m.light:(STATE.pal==='warm'?'rgba(255,160,60,ALPHA)':'rgba(90,160,255,ALPHA)');
+  const a=Math.min(SAFE.MAX_LIGHT,STATE.light)*(STATE.rm?0.6:1);
+  /* rhythm-responsive: subtle beat pulse, clamped — never strobe */
+  const pulse=1+0.06*Math.sin(beatPhase()*Math.PI*2);
+  $('light').style.background=pal.replace('ALPHA',(a*pulse).toFixed(3));}
+
+/* ================= MASTER LOOP ================= */
+let lastT=0,frames=0,fpsT=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!STATE.running||STATE.paused||STATE.estopped){drawFx();return;}
+  /* beat events -> fireworks on beat (rate-limited: max SAFE.MAX_FLASH_HZ visual pulses) */
+  const bp=beatPhase();
+  if(bp<0.02&&beatsSeen!==Math.floor((AC?AC.currentTime-STATE.t0:0)/(60/(MODES[STATE.mode].bpm*STATE.bpmMul)))){
+    const b=Math.floor((AC.currentTime-STATE.t0)/(60/(MODES[STATE.mode].bpm*STATE.bpmMul)));
+    if(b!==beatsSeen){beatsSeen=b;
+      const inten=STATE.fw*(STATE.rm?0.3:1);
+      if(Math.random()<inten&&parts.length<400)
+        spawnBurst(rnd(W*0.15,W*0.85),rnd(H*0.15,H*0.55),Math.floor(8+inten*30),PAL[STATE.mode]);}
+    $('beatdot').style.transform=`scale(${1+bp*0.8})`;}
+  applyLight();drawFx();drawHb();drawVib();hx=(hx+2)%(hbc.width*4);
+  /* session timeout */
+  const el=elapsed();
+  if(el>=SAFE.SESSION_S){estop('timeout');}
+  else if(el>=SAFE.WARN_S&&!STATE.warned){STATE.warned=true;log('SESSION WARNING — auto-stop in '+Math.round((SAFE.SESSION_S-el))+'s');}
+  /* perf */
+  frames++;if(t-fpsT>1000){$('perf').textContent=`${frames} fps · particles ${parts.length} · beat ${bp.toFixed(2)}`;frames=0;fpsT=t;}
+}
+requestAnimationFrame(loop);
+
+/* ================= CONTROLS ================= */
+function elapsed(){if(!STATE.t0)return 0;return (performance.now()-(STATE.t0+(STATE.pauseAcc||0)))/1000;}
+function post(ep,body){fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});}
+function setMode(m){STATE.mode=m;document.querySelectorAll('.mode').forEach(e=>e.classList.toggle('on',e.dataset.m===m));
+  const md=MODES[m];$('s_bpm').value=md.bpm;upd();log('MODE '+md.label);}
+const modesEl=$('modes');
+for(const k of Object.keys(MODES)){const b=document.createElement('button');b.className='mode';b.dataset.m=k;
+  b.innerHTML=`<b>${MODES[k].label}</b><span>${MODES[k].desc}</span>`;b.onclick=()=>{audio();setMode(k);if(!STATE.running)start();};
+  modesEl.appendChild(b);}
+function upd(){ /* slider -> state + labels */
+  STATE.vol=$('s_vol').value/100;
+  STATE.musMode=$('s_mus').value;STATE.light=$('s_light').value/100;
+  STATE.pal=$('s_pal').value;STATE.rm=$('s_rm').checked;
+  STATE.fw=$('s_fw').value/100;STATE.vib=$('s_vib').value/100;
+  STATE.vf=+$('s_vf').value;STATE.hbpm=+$('s_hbpm').value;
+  const base=MODES[STATE.mode].bpm;
+  $('s_bpm').min=Math.round(base*0.7);$('s_bpm').max=Math.round(base*1.3);
+  if(+$('s_bpm').value<+$('s_bpm').min||+$('s_bpm').value>+$('s_bpm').max)$('s_bpm').value=base;
+  STATE.bpmMul=+$('s_bpm').value/base;
+  $('o_vol').textContent=Math.round(STATE.vol*100)+'%';$('o_bpm').textContent=Math.round(base*STATE.bpmMul)+' bpm';
+  $('o_light').textContent=Math.round(STATE.light*100)+'%';$('o_fw').textContent=Math.round(STATE.fw*100)+'%';
+  $('o_vib').textContent=Math.round(STATE.vib*100)+'%';$('o_vf').textContent=STATE.vf+' Hz';
+  $('o_hbpm').textContent=STATE.hbpm+' bpm (sim)';
+  if(STATE.master)STATE.master.gain.setTargetAtTime(STATE.running&&!STATE.paused&&!STATE.estopped?STATE.vol*SAFE.MAX_VOL*2:0,AC.currentTime,0.05);
+  document.querySelectorAll('.mode').forEach(e=>e.classList.toggle('on',e.dataset.m===STATE.mode));
+}
+for(const id of['s_vol','s_bpm','s_mus','s_light','s_pal','s_rm','s_fw','s_vib','s_vf','s_hbpm'])$(id).oninput=upd;
+
+function start(){audio();STATE.running=true;STATE.estopped=false;STATE.t0=performance.now();STATE.pauseAcc=0;
+  STATE.step=0;STATE.nextT=AC.currentTime+0.1;beatsSeen=-1;STATE.warned=false;
+  scheduler();setInterval(scheduler,25);upd();log('START '+MODES[STATE.mode].label);}
+function pauseToggle(){if(!STATE.running)return;
+  if(STATE.paused){STATE.pauseAcc+=performance.now()-STATE.pauseStart;STATE.paused=false;
+    STATE.nextT=AC.currentTime+0.05;$('pause').textContent='⏸ Pause';log('RESUME');}
+  else{STATE.paused=true;STATE.pauseStart=performance.now();$('pause').textContent='▶ Resume';log('PAUSE');}
+  upd();}
+function estop(reason){STATE.estopped=true;STATE.running=false;
+  if(AC){STATE.master.gain.setTargetAtTime(0,AC.currentTime,0.02);}
+  parts=[];$('light').style.background='rgba(0,0,0,0.9)';
+  STATE.coolUntil=Date.now()+SAFE.COOLDOWN_S*1000;
+  $('coolmsg').textContent=`■ EMERGENCY STOP (${reason||'user'}) — all channels muted. Cool-down ${SAFE.COOLDOWN_S}s.`;
+  $('estop').disabled=true;log('ESTOP '+(reason||'user'));
+  setTimeout(()=>{$('estop').disabled=false;$('coolmsg').textContent='';},SAFE.COOLDOWN_S*1000);}
+$('pause').onclick=pauseToggle;
+$('estop').onclick=()=>estop('user');
+setInterval(()=>{ /* session clock + auto-start scheduler safety net */
+  const el=elapsed(),mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(Math.floor(el%60)).padStart(2,'0');
+  $('clock').textContent=`${mm}:${ss}`;$('sessout').textContent=`${Math.max(0,Math.ceil((SAFE.SESSION_S-el)/60))} min left`;
+  if(STATE.running&&!STATE.paused&&!STATE.estopped)scheduler();
+},500);
+
+/* ================= FEEDBACK ================= */
+const FBR=['relaxation','motivation','excitement','comfort','energy'];
+const fbEl=$('fb');
+for(const k of FBR){const d=document.createElement('div');d.className='fb';
+  d.innerHTML=`${k[0].toUpperCase()+k.slice(1)} <output id="o_${k}"></output><input type="range" id="f_${k}" min="1" max="10" value="5">`;
+  fbEl.appendChild(d);$(d.querySelector('input')).oninput=e=>$(e.target.previousElementSibling||e.target.parentElement.querySelector('output')).textContent=e.target.value;}
+$('fb_pleasant').onclick=()=>{STATE.pleasant=true;updFb()};
+$('fb_unpleasant').onclick=()=>{STATE.pleasant=false;updFb()};
+function updFb(){$('fb_pleasant').style.borderColor=STATE.pleasant?'var(--ok)':'';$('fb_unpleasant').style.borderColor=STATE.pleasant===false?'var(--bad)':'';}
+$('fb_send').onclick=()=>{
+  const ratings={};for(const k of FBR)ratings[k]=+$('f_'+k).value;
+  fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({session:'s-'+Date.now(),mode:STATE.mode,duration_s:elapsed(),
+      ratings,pleasant:STATE.pleasant,note:$('fb_note').value})})
+  .then(r=>{ $('fb_msg').textContent = r.ok ? '✓ Feedback logged (subjective self-report).' : '✗ Log failed'; })
+  .catch(()=>{ $('fb_msg').textContent='✗ Server unreachable — feedback not saved'; });};
+
+/* ================= SYNC STATUS CHIPS ================= */
+function chips(){const c=$('chips');c.innerHTML='';
+  const items=[['CLOCK','shared beat clock',true],['MUSIC',STATE.running?'synth live':'idle',STATE.running],
+    ['VIBRATION','SIMULATED',true],['LIGHT','screen overlay',true],
+    ['FIREWORKS','canvas particles',true],['HEARTBEAT','SIMULATED',true],['ESTOP','armed',true]];
+  for(const[n,s,ok]of items){const d=document.createElement('span');d.className='chip '+(ok?'ok':'fail');
+    d.textContent=`${n}: ${s}`;c.appendChild(d);}}
+setInterval(chips,2000);chips();
+
+/* boot */
+setMode('calm');upd();
+fetch('/api/safety').then(r=>r.json()).then(s=>{window.SRV_SAFE=s;log('safety config loaded: vol≤'+s.max_volume+' light≤'+s.max_brightness+' timeout '+s.session_timeout_s+'s');}).catch(()=>{});
+log('INNER FIRE ready — choose a mode or press a mode card to begin.');
+</script>
+</body>
+</html>

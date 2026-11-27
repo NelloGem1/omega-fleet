@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>OMEGA Academy — Public Status</title>
+<style>body{background:#060b1a;color:#e8ecf4;font-family:system-ui;padding:6vh 8vw}h1{font-weight:200;letter-spacing:.08em}.g{color:#d4af37}table{border-collapse:collapse;width:100%;max-width:800px}td,th{padding:1vh .8vw;border-bottom:1px solid #1e2c4d;text-align:left;font-weight:300}th{color:#d4af37;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.up{color:#4ade80}.down{color:#f87171}.mut{color:#8b96ad;font-size:13px;margin-top:3vh}</style></head>
+<body><h1><span class="g">Ω</span> OMEGA ACADEMY — SYSTEM STATUS</h1>
+<p class="mut">Public read-only status. Internal ports, IPs, and security details are intentionally not shown. Live data from the gateway.</p>
+<table id="t"><tr><th>Public System</th><th>Role</th><th>Status</th></tr></table>
+<p class="mut" id="ts"></p>
+<script>
+const names={whiteboard:'Collaboration',proof:'Verification',intel:'Research',foundry:'Archive',orchestrator:'Task Plane',lean:'Math Proofs',cinema:'Film Studio',vision:'Image Engine'};
+const roles={whiteboard:'Realtime collaboration','proof':'Capability verification',intel:'Problem solving',foundry:'Knowledge archive',orchestrator:'Service coordination',lean:'Formal mathematics',cinema:'Creative production',vision:'Visual intelligence'};
+fetch('/api/public/status').then(r=>r.json()).then(d=>{
+ document.getElementById('t').innerHTML+='<tr><th>Public System</th><th>Role</th><th>Status</th></tr>'+
+ Object.entries(d.services).map(([k,v])=>`<tr><td>${names[k]||k}</td><td>${roles[k]||''}</td><td class="${v?'up':'down'}">${v?'● operational':'○ offline'}</td></tr>`).join('')+
+ `<tr><td colspan="3" class="mut">${d.up}/${d.total} public services operational · checked ${new Date().toISOString()}</td></tr>`;
+});
+</script></body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Data Foundry</title>
+<style>
+:root{--bg:#0a0e14;--card:#111827;--line:#243447;--tx:#d7e0ea;--dim:#8aa0b4;--acc:#7dd3fc;--grn:#4ade80;--red:#f87171;--ylw:#fbbf24;--pur:#a78bfa;--org:#fb923c}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;margin:0;padding:20px;max-width:1100px;margin:auto}
+h1{color:var(--acc);font-size:1.5rem;margin:0}h2{color:var(--acc);font-size:1rem;margin:16px 0 8px}
+.sub{color:var(--dim);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+input,textarea,select{background:#0d1420;border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:7px;font-size:.9rem;width:100%}
+button{background:#1d3a5f;color:var(--acc);border:1px solid #3b82f6;padding:8px 16px;border-radius:7px;cursor:pointer;font-size:.85rem;font-weight:600}
+button:hover{background:#254a75}.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;background:#1b2a3d;color:#9fd0ff;border-radius:4px;padding:1px 7px;font-size:.7rem;margin:2px}
+.tag.ok{background:#14532d;color:#86efac}.tag.bad{background:#7f1d1d;color:#fca5a5}.tag.warn{background:#78350f;color:#fcd34d}.tag.pur{background:#4c1d95;color:#c4b5fd}.tag.org{background:#7c2d12;color:#fdba74}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+nav button.on{background:#1d3a5f;color:#fff}
+.msg{padding:8px 12px;border-radius:7px;margin:8px 0;font-size:.85rem}
+.msg.ok{background:#14532d33;border:1px solid #166534;color:#86efac}
+.msg.err{background:#7f1d1d33;border:1px solid #991b1b;color:#fca5a5}
+.msg.info{background:#1e3a5f33;border:1px solid #3b82f6;color:#93c5fd}
+.stat{display:inline-block;background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:4px;text-align:center;min-width:90px}
+.stat b{font-size:1.4rem;color:var(--acc);display:block}
+pre{background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:.78rem;white-space:pre-wrap}
+</style></head><body>
+<h1>🏭 OMEGA Data Foundry</h1>
+<div class="sub">Universal data annotation infrastructure · understand → label → verify → preserve · <span id="ms"></span></div>
+<nav>
+  <button class="on" data-t="ingest" onclick="tab('ingest',this)">Ingest</button>
+  <button data-t="records" onclick="tab('records',this)">Records</button>
+  <button data-t="gaps" onclick="tab('gaps',this)">Gap Analysis</button>
+  <button data-t="export" onclick="tab('export',this)">Export</button>
+  <button data-t="audit" onclick="tab('audit',this)">Audit</button>
+  <button data-t="integ" onclick="tab('integ',this)">Integration</button>
+</nav>
+<div id="view"></div>
+<script>
+async function api(p,o){const r=await fetch(p,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tab(t,b){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ if(t=='ingest')vIngest();if(t=='records')vRecords();if(t=='gaps')vGaps();if(t=='export')vExport();if(t=='audit')vAudit();if(t=='integ')vInteg()}
+function vIngest(){document.getElementById('view').innerHTML=`<div class="card"><h2>Acquire + Annotate</h2>
+<div class="sub">Paste content or point to a local file. Pipeline: secret-scan → raw-store → modality-detect → annotate → quality-check → dedup.</div>
+<div class="row"><input id="iname" placeholder="name (e.g. analysis.py)" style="max-width:220px"><input id="ids" placeholder="dataset name" value="default" style="max-width:140px"></div>
+<textarea id="icontent" rows="7" placeholder="Paste text, code, JSON, or data here…"></textarea>
+<div class="row" style="margin:8px 0"><button onclick="doIngestText()">INGEST TEXT</button>
+<span style="color:var(--dim);font-size:.8rem">or</span><input id="ipath" placeholder="C:\path\to\file" style="max-width:300px"><button class="ghost" onclick="doIngestPath()">INGEST FILE</button></div>
+<div id="iout"></div></div>`}
+async function doIngestText(){const c=document.getElementById('icontent').value;if(!c)return;
+ const r=await api('/api/ingest',{content:c,name:document.getElementById('iname').value||'inline.txt',dataset:document.getElementById('ids').value});showIngest(r)}
+async function doIngestPath(){const p=document.getElementById('ipath').value;if(!p)return;
+ const r=await api('/api/ingest/path',{path:p,dataset:document.getElementById('ids').value});showIngest(r)}
+function showIngest(r){if(r.error){document.getElementById('iout').innerHTML=`<div class="msg err">${esc(r.error)}</div>`;return}
+ document.getElementById('iout').innerHTML=`<div class="msg ${r.status=='duplicate'?'warn':'ok'}"><b>${r.status.toUpperCase()}</b> · ${r.modality||''} ${r.secrets_redacted?'· <span class="tag bad">SECRETS REDACTED</span>':''}</div>
+ <div>${(r.annotations||[]).map(a=>`<span class="tag ${a.confidence>0.7?'ok':a.confidence>0.4?'warn':'bad'}" title="${esc(a.evidence)}">${esc(a.label)} ${(a.confidence*100)|0}%</span>`).join(' ')}</div>
+ ${(r.quality?.flags||[]).map(f=>`<span class="tag bad">${esc(f)}</span>`).join(' ')}`}
+async function vRecords(){const recs=await api('/api/records?limit=50');const st=await api('/api/stats');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Records — ${st.records} total</h2>
+ <div class="row" style="margin:8px 0"><select id="fmod" onchange="vRecords()"><option value="">all modalities</option>${Object.keys(st.modalities).map(m=>`<option>${m}</option>`).join('')}</select></div>
+ <table><tr><th>ID</th><th>Modality</th><th>Labels</th><th>Quality</th><th>Dataset</th></tr>
+ ${recs.filter(r=>!document.getElementById('fmod')||!document.getElementById('fmod').value||r.modality==document.getElementById('fmod').value).map(r=>{const a=JSON.parse(r.annotations),q=JSON.parse(r.quality);
+ return `<tr><td><code>${r.id}</code></td><td><span class="tag pur">${r.modality}</span></td><td>${a.map(x=>`<span class="tag">${esc(x.label)}</span>`).join(' ')}</td><td>${q.flags.map(f=>`<span class="tag bad">${esc(f)}</span>`).join(' ')||'<span class="tag ok">clean</span>'}</td><td>${esc(r.dataset)}</td></tr>`}).join('')}</table></div>`}
+async function vGaps(){const g=await api('/api/gaps');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Gap Analysis — what data would improve coverage</h2>
+ <div class="row">${Object.entries(g.stats.modalities).map(([m,n])=>`<div class="stat"><b>${n}</b>${m}</div>`).join('')}<div class="stat"><b>${g.stats.records}</b>total</div></div>
+ <h2>Identified Gaps</h2>${g.gaps.map(x=>`<div class="msg info">⚠ ${esc(x.gap)} — ${esc(x.suggestion||x.labels?.join(', ')||'')}</div>`).join('')||'<div class="msg ok">No gaps — coverage complete (unlikely, keep collecting)</div>'}
+ <h2>Top Labels</h2><div>${Object.entries(g.label_counts).map(([k,v])=>`<span class="tag">${esc(k)} ×${v}</span>`).join(' ')}</div></div>`}
+function vExport(){document.getElementById('view').innerHTML=`<div class="card"><h2>Dataset Export</h2>
+<div class="sub">Standard formats for downstream ML/research. Raw content stays server-side; exports carry annotations + provenance.</div>
+<div class="row" style="margin:10px 0"><input id="eds" placeholder="dataset (blank=all)" style="max-width:200px">
+<button onclick="dl('jsonl')">JSONL</button><button onclick="dl('csv')">CSV</button></div>
+<div class="sub">HF-format, COCO, YOLO adapters: P3 roadmap. APIs: /api/records, /api/export/*.</div></div>`}
+function dl(f){const d=document.getElementById('eds').value;window.open('/api/export/'+f+(d?'?dataset='+encodeURIComponent(d):''),'_blank')}
+async function vAudit(){const rows=await api('/api/audit');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Audit Trail</h2><table><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr>${rows.map(r=>`<tr><td>${new Date(r.ts*1000).toLocaleString()}</td><td>${esc(r.actor)}</td><td>${esc(r.action)}</td><td>${esc(r.detail)}</td></tr>`).join('')}</table></div>`}
+async function vInteg(){const t=await (await fetch('/api/integration')).text();
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Repository Audit & Integration Map</h2><pre>${esc(t)}</pre></div>`}
+(async()=>{const st=await api('/api/stats');document.getElementById('ms').textContent=`${st.records} records · ${Object.keys(st.modalities).length} modalities`;vIngest()})();
+</script></body></html>

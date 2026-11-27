@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMEGA ACADEMY — A New Frontier of Human &amp; AI Collaboration</title>
+<style>
+  :root{
+    --navy:#060b1a; --navy2:#0a1226; --panel:#0d1730; --gold:#d4af37;
+    --gold-dim:#8a742a; --ink:#e8ecf4; --mut:#8b96ad; --line:#1e2c4d;
+    --green:#4ade80; --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+         padding:7vh 9vw;background:radial-gradient(120% 90% at 70% 10%,#0e1a3a 0%,var(--navy) 55%,#03050d 100%)}
+  .slide.active{display:flex;animation:fade .5s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:clamp(10px,1.1vw,14px);margin-bottom:2.2vh}
+  h1{font-size:clamp(34px,4.6vw,72px);font-weight:200;letter-spacing:.04em;line-height:1.08}
+  h1 b{font-weight:600}
+  h2{font-size:clamp(26px,3.2vw,48px);font-weight:300;letter-spacing:.05em;margin-bottom:3.5vh}
+  .sub{color:var(--mut);font-size:clamp(14px,1.4vw,20px);font-weight:300;max-width:70ch;line-height:1.6}
+  .cols{display:flex;gap:4vw;flex-wrap:wrap}
+  .card{background:linear-gradient(160deg,var(--panel),#0a1122);border:1px solid var(--line);
+        border-radius:10px;padding:2.2vh 1.6vw;flex:1;min-width:200px}
+  .card h3{font-size:clamp(13px,1.2vw,17px);font-weight:500;color:var(--gold);margin-bottom:1vh;letter-spacing:.08em;text-transform:uppercase}
+  .card p,.card li{font-size:clamp(11px,1.05vw,15px);color:var(--mut);line-height:1.55;font-weight:300}
+  .card ul{list-style:none}
+  .card li{padding:.4vh 0 .4vh 1.4em;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:.85em;width:.5em;height:1px;background:var(--gold-dim)}
+  .badge{display:inline-block;font-size:clamp(9px,.85vw,11px);letter-spacing:.15em;text-transform:uppercase;
+         padding:.3em .8em;border-radius:99px;border:1px solid;margin-right:.5em;vertical-align:middle}
+  .b-live{color:var(--green);border-color:var(--green)}
+  .b-exp{color:var(--amber);border-color:var(--amber)}
+  .b-plan{color:var(--blue);border-color:var(--blue)}
+  .b-spec{color:var(--red);border-color:var(--red)}
+  table{border-collapse:collapse;width:100%;font-size:clamp(11px,1.05vw,15px)}
+  td,th{padding:.9vh 1vw;border-bottom:1px solid var(--line);text-align:left;font-weight:300}
+  th{color:var(--gold);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.8em}
+  td.c,th.c{text-align:center}
+  .mono{font-family:"Cascadia Code",Consolas,monospace;font-size:.88em;color:#9fd0ff}
+  .flow{display:flex;align-items:center;gap:1.2vw;flex-wrap:wrap;margin:2vh 0}
+  .node{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.4vh 1.2vw;
+        font-size:clamp(11px,1.05vw,15px);text-align:center;min-width:130px}
+  .node b{display:block;color:var(--gold);font-weight:500;margin-bottom:.3vh}
+  .arrow{color:var(--gold-dim);font-size:1.4vw}
+  .bigquote{font-size:clamp(22px,2.8vw,44px);font-weight:200;font-style:italic;line-height:1.3;max-width:26ch}
+  .gold{color:var(--gold)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3vh 4vw}
+  .note{position:fixed;right:2vw;top:8vh;width:30vw;max-height:80vh;overflow:auto;background:#0a1122ee;
+        border:1px solid var(--line);border-radius:10px;padding:2vh 1.4vw;font-size:clamp(11px,1vw,14px);
+        color:var(--mut);line-height:1.6;display:none;z-index:50;backdrop-filter:blur(6px)}
+  .note h4{color:var(--gold);font-size:.85em;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1vh}
+  .note.visible{display:block}
+  .hud{position:fixed;left:2vw;bottom:2.4vh;font-size:12px;color:var(--mut);letter-spacing:.2em;z-index:40}
+  .hud b{color:var(--gold);font-weight:500}
+  .prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));z-index:40;transition:width .4s}
+  .help{position:fixed;left:2vw;bottom:6vh;font-size:11px;color:#54607e;z-index:40}
+  a{color:#9fd0ff}
+  .links{font-size:clamp(11px,1vw,14px);line-height:2}
+  @media print{ .slide{display:flex!important;position:relative;height:100vh;page-break-after:always} .note,.hud,.help,.prog{display:none} }
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="deck" id="deck">
+
+<!-- 1 OPENING -->
+<section class="slide active" data-note="Open with the question, slowly. Pause after 'generations before it?' — let it land. This is a story about memory, not machines.">
+  <div class="kicker">OMEGA Academy · Est. presentation</div>
+  <h1>OMEGA <b>ACADEMY</b></h1>
+  <p class="sub" style="margin-top:3vh">A New Frontier of Human &amp; Artificial Intelligence Collaboration</p>
+  <p class="bigquote" style="margin-top:5vh;color:var(--ink)">“What if humanity could preserve everything it learns — and every generation could build upon the discoveries of the generations before it?”</p>
+  <p class="sub" style="margin-top:4vh">Building a world where knowledge can be shared, tested, improved, and preserved for everyone.</p>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-note="Frame as questions to investigate, not accusations. Every challenge named here is one the project actually tracks. Invite the audience to add their own.">
+  <div class="kicker">01 · The Problem</div>
+  <h2>Knowledge is everywhere. <span class="gold">Connection is rare.</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>Scattered</h3><p>Research, code, and lessons live across platforms, devices, and people who never meet.</p></div>
+    <div class="card"><h3>Forgotten</h3><p>Mistakes get repeated because the record of <em>why</em> something failed disappears with the person.</p></div>
+    <div class="card"><h3>Unverifiable</h3><p>Scientific and mathematical claims travel faster than the means to check them.</p></div>
+    <div class="card"><h3>Unequal</h3><p>Education and advanced tools remain gated by wealth, geography, and institution.</p></div>
+    <div class="card"><h3>Isolated AIs</h3><p>AI systems mostly work alone — no shared memory, no cross-examination, no archive.</p></div>
+    <div class="card"><h3>The gap</h3><p>Humanity produces more knowledge each year than it can organize, verify, or hand down.</p></div>
+  </div>
+</section>
+
+<!-- 3 VISION -->
+<section class="slide" data-note="OMEGA Academy = the learning layer. The fleet underneath is the working prototype. One sentence: learn, research, build, verify, preserve — in one loop.">
+  <div class="kicker">02 · The Vision</div>
+  <h2>One environment where <span class="gold">learning becomes a loop.</span></h2>
+  <div class="flow">
+    <div class="node"><b>Learn</b>question → explanation</div><div class="arrow">→</div>
+    <div class="node"><b>Research</b>decompose → investigate</div><div class="arrow">→</div>
+    <div class="node"><b>Build</b>software · models · works</div><div class="arrow">→</div>
+    <div class="node"><b>Verify</b>test · prove · audit</div><div class="arrow">→</div>
+    <div class="node"><b>Preserve</b>archive · attribute · teach</div>
+  </div>
+  <p class="sub">OMEGA Academy is the proposed global layer. Underneath it runs a working prototype — a self-hosted fleet of services that already executes this loop, end to end, on a single machine.</p>
+</section>
+
+<!-- 4 ECOSYSTEM -->
+<section class="slide" data-note="Critical honesty slide. Everything marked LIVE is running right now and health-checked. EXPERIMENTAL works but is limited. SPEC/PLANNED is declared, not claimed. Never blur these.">
+  <div class="kicker">03 · The Ecosystem</div>
+  <h2>What exists today — <span class="gold">and what is proposed.</span></h2>
+  <table>
+    <tr><th>Component</th><th class="c">Status</th><th>What it actually does</th></tr>
+    <tr><td>OMEGA Gateway :443</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Public entry point, dashboard, service cards</td></tr>
+    <tr><td>Orchestrator :9905</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Task plane — IDs, idempotency, correlation, versioned events</td></tr>
+    <tr><td>Intel Core :9903</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Research/decomposition engine, benchmark-verified</td></tr>
+    <tr><td>Data Foundry :9904</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Knowledge archive — provenance, dedup, quality flags</td></tr>
+    <tr><td>Proof Engine :9902</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Capability assessment for security exercises</td></tr>
+    <tr><td>Lean Engine :9906</td><td class="c"><span class="badge b-exp">EXPERIMENTAL</span></td><td>Real Lean 4.36 compiler verification of math claims</td></tr>
+    <tr><td>Cinema Engine :9907</td><td class="c"><span class="badge b-exp">EXPERIMENTAL</span></td><td>Renders real films: story→frames→voice→edit→QA</td></tr>
+    <tr><td>Visual Intelligence :9908</td><td class="c"><span class="badge b-exp">EXPERIMENTAL</span></td><td>Hosted-model image generation + dataset registry</td></tr>
+    <tr><td>OMEGA Wallet :8909</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Credit ledger — grants, atomic charges, refunds</td></tr>
+    <tr><td>Mini Store :8910</td><td class="c"><span class="badge b-exp">EXPERIMENTAL</span></td><td>Free-choice allocation + credit store — ₱0 orders</td></tr>
+    <tr><td>Whiteboard :8901</td><td class="c"><span class="badge b-live">LIVE</span></td><td>Realtime collaboration surface</td></tr>
+    <tr><td>Security labs (DVWA, Juice Shop)</td><td class="c"><span class="badge b-live">PRIVATE</span></td><td>Intentionally vulnerable training apps — tailnet-only, never public</td></tr>
+    <tr><td>OMEGA Academy (global)</td><td class="c"><span class="badge b-plan">PLANNED</span></td><td>International learning community — this presentation</td></tr>
+    <tr><td>AI-to-AI research network</td><td class="c"><span class="badge b-plan">PLANNED</span></td><td>Peer agents exchanging verified findings</td></tr>
+  </table>
+  <p class="sub" style="margin-top:1.5vh">Live inventory, verified 2026-11-27: <b>13 services watchdog-guarded</b>; the Orchestrator health-checks <b>11</b> of them (plus WebGoat, which runs unguarded; wallet/store/orchestrator itself are outside its registry). Distinct running services: 14.</p>
+</section>
+
+<!-- 5 LEARNING -->
+<section class="slide" data-note="The learning cycle is real: academy HTML modules exist locally (130+ in omega-deck). AI assistance = Intel Core decomposition + Lean verification + Cinema/education renders. Keep claims modest.">
+  <div class="kicker">04 · Intelligent Learning</div>
+  <h2>AI as a <span class="gold">patient tutor, not an oracle.</span></h2>
+  <div class="flow">
+    <div class="node"><b>Question</b>“why can’t this divide?”</div><div class="arrow">→</div>
+    <div class="node"><b>Explanation</b>structured concept</div><div class="arrow">→</div>
+    <div class="node"><b>Experiment</b>rendered demo</div><div class="arrow">→</div>
+    <div class="node"><b>Evaluation</b>independent check</div><div class="arrow">→</div>
+    <div class="node"><b>Improvement</b>recorded lesson</div>
+  </div>
+  <div class="cols" style="margin-top:2vh">
+    <div class="card"><h3>Demo evidence</h3><p>A ~19-second animated lesson on the Sieve of Eratosthenes was rendered by the Cinema engine; its central claim — “15 primes between 2 and 50” — was checked by <b>two independent methods</b>: a trial-division re-implementation and a kernel-checked Lean 4 proof, reaching consensus. The Intel service's own report was recorded as <b>disputed</b> (opaque result semantics), and the animation code-audit was excluded as non-independent (it shares the sieve algorithm). Evidence: <span class="mono">cinema/audit_evidence/edu/edu_comparison.json</span>.</p></div>
+    <div class="card"><h3>Coverage today</h3><p>Mathematics, programming, cybersecurity, cryptography, physics, data science — academy modules exist as open HTML lessons; AI-assisted tutoring is the next layer.</p></div>
+  </div>
+</section>
+
+<!-- 6 AI COLLAB -->
+<section class="slide" data-note="Be explicit: this is a development objective. What exists is orchestrated task routing with auth gates — not yet peer agents debating. Slide 6 of the spec demands this honesty.">
+  <div class="kicker">05 · AI Collaboration</div>
+  <h2>Many minds, <span class="gold">one evidence trail.</span></h2>
+  <div class="flow">
+    <div class="node"><b>AI proposes</b>candidate solution</div><div class="arrow">→</div>
+    <div class="node"><b>AI analyzes</b>independent review</div><div class="arrow">→</div>
+    <div class="node"><b>AI attacks</b>weakness search</div><div class="arrow">→</div>
+    <div class="node"><b>Verifier</b>formal check</div><div class="arrow">→</div>
+    <div class="node"><b>Archive</b>evidence + outcome</div>
+  </div>
+  <p class="sub"><span class="badge b-exp">PARTIAL</span> Today: the Orchestrator routes tasks between engines with task IDs, idempotency keys, and versioned events — and no service can modify another without authorization. Full peer-agent debate is a stated objective, not yet implemented.</p>
+</section>
+
+<!-- 7 LEAN -->
+<section class="slide" data-note="Attribute everything to the developer's test report pending independent reproduction. Show the honest refusal — 17 is prime → FORMALIZATION_REQUIRED — that's the credibility moment.">
+  <div class="kicker">06 · The Lean 4 Verification Engine</div>
+  <h2>Claims that survive <span class="gold">the compiler.</span></h2>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Claim</th><th class="c">Result</th></tr>
+        <tr><td class="mono">2 + 2 = 4</td><td class="c"><span style="color:var(--green)">ACCEPTED</span></td></tr>
+        <tr><td class="mono">2 + 2 = 5</td><td class="c"><span style="color:var(--red)">REJECTED</span> — 6 compile attempts, all failed</td></tr>
+        <tr><td class="mono">∀ a b : Nat, a+b = b+a</td><td class="c"><span style="color:var(--green)">ACCEPTED</span></td></tr>
+        <tr><td class="mono">∀ n : Nat, n+0 = n</td><td class="c"><span style="color:var(--green)">ACCEPTED</span> after auto-correction</td></tr>
+        <tr><td class="mono">17 is prime</td><td class="c"><span style="color:var(--amber)">HONEST REFUSAL</span> — needs Mathlib</td></tr>
+      </table>
+      <p class="sub" style="margin-top:1.5vh">Developer test report: <b>20/20 milestone checks · 27/27 archived proofs re-verified, 0 regressions</b> — pending independent reproduction. Separately, the wallet financial models (<span class="mono">OmegaStore.lean</span>, <span class="mono">OmegaFreeChoice.lean</span>) compile clean under Lean 4.36.0 — abstract-model proofs, with Python-implementation mapping documented, not assumed.</p>
+    </div>
+    <div class="card"><h3>How it works</h3><ul>
+      <li>Claim intake → formalization into Lean 4</li>
+      <li>Multiple tactic agents attempt independent proofs</li>
+      <li>Real Lean 4.36 compiler is the sole authority</li>
+      <li>Errors classified → correction loop → re-verify</li>
+      <li>Immutable sqlite history + regression harness</li>
+    </ul></div>
+  </div>
+  <p class="sub" style="margin-top:2vh"><b>Limit:</b> core Lean only, no Mathlib — prime numbers, calculus, and analysis return “formalization required” rather than fake answers. It verifies mathematics, not the real world.</p>
+</section>
+
+<!-- 8 VISUAL -->
+<section class="slide" data-note="The four-way distinction is the credibility core: retrieval ≠ procedural ≠ neural ≠ training. Scene Forge = foundation to investigate. No claim of a complete image-training system.">
+  <div class="kicker">07 · Visual Intelligence</div>
+  <h2>From retrieval to <span class="gold">generation — knowing the difference.</span></h2>
+  <table>
+    <tr><th>Capability</th><th class="c">Status in OMEGA</th><th>Honest label</th></tr>
+    <tr><td>Static image retrieval</td><td class="c"><span class="badge b-live">EXISTS</span></td><td>Scene-forge vault: 784 deduplicated assets</td></tr>
+    <tr><td>Procedural rendering</td><td class="c"><span class="badge b-live">EXISTS</span></td><td>PIL/ffmpeg scene composer — cinema engine’s visual layer</td></tr>
+    <tr><td>Neural image generation</td><td class="c"><span class="badge b-exp">EXISTS*</span></td><td>Hosted pretrained model (pollinations); *rate-limited, seed-dependent</td></tr>
+    <tr><td>Model training / fine-tuning</td><td class="c"><span class="badge b-plan">PLANNED</span></td><td>Requires GPU; LoRA pipeline designed, not built</td></tr>
+  </table>
+  <p class="sub" style="margin-top:2vh">POC evidence: “a red circle on white” was generated by the neural backend, then pixel-evaluated — centered within 3.2px, correct color and shape; background came out near-white, not pure. Stochastic models need seed-sweeps and honest scoring.</p>
+</section>
+
+<!-- 9 ENGINEERING -->
+<section class="slide" data-note="Proposed, not built. Frame sustainable-city sim as an example of the kind of experiment the Academy would host — with physics engine currently a declared stub in cinema.">
+  <div class="kicker">08 · Engineering &amp; Simulation</div>
+  <h2>A laboratory for <span class="gold">things that must be tested before built.</span></h2>
+  <div class="cols">
+    <div class="card"><h3>Candidate domains</h3><ul>
+      <li>Mechanical &amp; electrical engineering</li>
+      <li>Robotics &amp; control systems</li>
+      <li>Physics &amp; mathematical modeling</li>
+      <li>Renewable energy systems</li>
+      <li>Computer simulations &amp; digital twins</li>
+    </ul></div>
+    <div class="card"><h3>Example experiment (proposed)</h3><p><b>“Atlas Ward” — a sustainable city simulation.</b> Agents model energy, water, transit, and housing for a district; every run is recorded with parameters, results, and failures. Reusable by anyone, attributable to its authors.</p><p style="margin-top:1vh"><span class="badge b-plan">PROPOSED</span> No such simulation exists yet — it illustrates the intended use.</p></div>
+  </div>
+</section>
+
+<!-- 10 ARCHIVE -->
+<section class="slide" data-note="Foundry is the working seed: provenance, dedup, quality flags, secrets redaction. The global archive is the ambition. Stress consent/copyright — spec requires it.">
+  <div class="kicker">09 · The Global Knowledge Archive</div>
+  <h2>Preserve not just answers — <span class="gold">the whole journey.</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>What gets preserved</h3><ul>
+      <li>Discoveries &amp; inventions</li>
+      <li>Experiments — successful <b>and failed</b></li>
+      <li>Mistakes &amp; their corrections</li>
+      <li>Lessons, solutions, evidence</li>
+      <li>Source provenance &amp; attribution</li>
+    </ul></div>
+    <div class="card"><h3>Working prototype</h3><p>OMEGA Data Foundry already ingests records with provenance, deduplication, quality flags, and secrets redaction — 13+ datasets including Lean verification history, GitHub research index, and film productions.</p><p style="margin-top:1vh">Every claim carries a verification status: fact, hypothesis, or unverified.</p></div>
+  </div>
+  <p class="sub" style="margin-top:2vh">Non-negotiables: attribution, consent, privacy, copyright respect, and source reliability — built into the schema, not bolted on.</p>
+</section>
+
+<!-- 11 FAILURE -->
+<section class="slide" data-note="Use a REAL failure from this project: the red-circle seed-42 failure, or Lean's honest refusals, or cinema's blackdetect hits. Real beats hypothetical.">
+  <div class="kicker">10 · Learning from Failure</div>
+  <h2>Failure is <span class="gold">data with a story.</span></h2>
+  <div class="card" style="max-width:80%">
+    <h3>Real example — this week</h3>
+    <p>Requested: “a red circle on white.” Attempt 1 (seed 42): the neural model returned a scene-like image — <b>0.3% red pixels</b>. Attempts 2–3: hosted API rate-limited; procedural fallback produced abstract gradients — useless for semantic prompts. Attempt 4 (seed 777): success, verified by pixel analysis.</p>
+    <p style="margin-top:1vh">Recorded: hypothesis → conditions → observed result → cause (stochastic model + rate limits) → corrective action (seed-sweep + multi-backend router) → follow-up experiment.</p>
+  </div>
+  <p class="sub" style="margin-top:2vh">A preserved failure saves the next person hours. An unpreserved one costs the field the same lesson twice.</p>
+</section>
+
+<!-- 12 OPEN ACCESS -->
+<section class="slide" data-note="Everything here runs on a laptop + free tiers today. That IS the accessibility argument — no promises of scale that don't exist yet.">
+  <div class="kicker">11 · Open Knowledge &amp; Accessibility</div>
+  <h2>The whole stack runs on <span class="gold">a laptop and free tiers.</span></h2>
+  <div class="cols">
+    <div class="card"><h3>What is true today</h3><ul>
+      <li>13 watchdog-guarded services, self-hosted</li>
+      <li>Public access via free Tailscale Funnel</li>
+      <li>Academy lessons as plain HTML — zero install</li>
+      <li>Hosted image generation at $0</li>
+      <li>Open GitHub research repos</li>
+    </ul></div>
+    <div class="card"><h3>The aspiration</h3><ul>
+      <li>Multilingual knowledge layers</li>
+      <li>Community-contributed modules</li>
+      <li>Accessible interfaces for all abilities</li>
+      <li>Offline-capable learning packs</li>
+    </ul><p style="margin-top:1vh"><span class="badge b-plan">ROADMAP</span> Listed as goals, not shipped features.</p></div>
+  </div>
+</section>
+
+<!-- 13 SECURITY -->
+<section class="slide" data-note="Be concrete: marshal.key auth exists, 403s tested, services bind localhost except gateway/whiteboard. Acknowledge the accepted risk (key visible in gateway HTML) honestly.">
+  <div class="kicker">12 · Security, Trust &amp; Responsibility</div>
+  <h2>Autonomy grows. <span class="gold">Safeguards grow faster.</span></h2>
+  <div class="cols">
+    <div class="card"><h3>Implemented</h3><ul>
+      <li>marshal.key authorization on sensitive endpoints</li>
+      <li>Services bound to localhost; Funnel as single gate</li>
+      <li>Audit logs + versioned event stream</li>
+      <li>Secrets redaction in the archive</li>
+      <li>Isolated compilation sandboxes (Lean)</li>
+    </ul></div>
+    <div class="card"><h3>Known risks — stated openly</h3><ul>
+      <li>Auth key visible in gateway HTML (accepted for personal fleet)</li>
+      <li>Hosted-model dependency = external trust</li>
+      <li>No formal penetration test of the public surface yet</li>
+    </ul><p style="margin-top:1vh">Rule: more autonomy ⇒ stronger safeguards ⇒ human approval for irreversible actions.</p></div>
+  </div>
+</section>
+
+<!-- 14 ROADMAP -->
+<section class="slide" data-note="Phase 1-2 are largely done; 3-4 in progress; 5-6 aspirational. The spec demands proposed-not-completed labeling — keep it.">
+  <div class="kicker">13 · The Roadmap</div>
+  <h2>Six phases. <span class="gold">Each earns the next.</span></h2>
+  <table>
+    <tr><th class="c">Phase</th><th>Focus</th><th class="c">Status</th></tr>
+    <tr><td class="c mono">1</td><td>Infrastructure &amp; reliability — 13 services, watchdogs, integration tests</td><td class="c"><span class="badge b-live">DONE</span></td></tr>
+    <tr><td class="c mono">2</td><td>Verification &amp; knowledge integration — Lean engine, Foundry, GitHub index</td><td class="c"><span class="badge b-live">DONE</span></td></tr>
+    <tr><td class="c mono">3</td><td>Visual intelligence &amp; creative generation — POC proven, backends + seed-sweep next</td><td class="c"><span class="badge b-exp">IN PROGRESS</span></td></tr>
+    <tr><td class="c mono">4</td><td>AI collaboration &amp; research automation — peer agents via orchestrator</td><td class="c"><span class="badge b-exp">IN PROGRESS</span></td></tr>
+    <tr><td class="c mono">5</td><td>Global knowledge archive — scale Foundry to community contributions</td><td class="c"><span class="badge b-plan">PROPOSED</span></td></tr>
+    <tr><td class="c mono">6</td><td>Community participation &amp; international collaboration</td><td class="c"><span class="badge b-plan">PROPOSED</span></td></tr>
+  </table>
+</section>
+
+<!-- 15 INVITATION -->
+<section class="slide" data-note="Welcoming, not institutional. Everyone has something: a question, a dataset, a bug report, a lesson learned. The fleet is small — that's the point, contributors shape it.">
+  <div class="kicker">14 · An Invitation</div>
+  <h2>Bring <span class="gold">one thing.</span></h2>
+  <div class="cols">
+    <div class="card"><h3>For…</h3><ul>
+      <li><b>Students</b> — attempt proofs, break things safely</li>
+      <li><b>Developers</b> — review code, propose services</li>
+      <li><b>Researchers</b> — deposit experiments, demand verification</li>
+      <li><b>Educators</b> — adapt academy modules</li>
+      <li><b>Everyone else</b> — ask questions, share lessons</li>
+    </ul></div>
+    <div class="card"><h3>Contribute by…</h3><ul>
+      <li>Testing systems and reporting honest failures</li>
+      <li>Sharing reproducible experiments</li>
+      <li>Translating &amp; localizing knowledge</li>
+      <li>Reviewing claims marked “unverified”</li>
+    </ul></div>
+  </div>
+  <p class="sub" style="margin-top:2.5vh">OMEGA Academy is not a finished institution. It is a working prototype and an open invitation to help build what comes next.</p>
+</section>
+
+<!-- 16 FINAL -->
+<section class="slide" data-note="Slow down. Read the closing statement nearly verbatim. End on the links — let people write them down or photograph the slide.">
+  <div class="kicker">15 · The Final Message</div>
+  <p class="bigquote">“THE FUTURE OF KNOWLEDGE SHOULD BELONG TO EVERYONE.”</p>
+  <p class="sub" style="margin-top:3vh">We do not have to know everything today. We need a way to preserve what we discover, understand what we do not know, verify what we claim — and help the next generation go further.<br><br>OMEGA Academy is an attempt to build that foundation.<br>The journey begins with one idea, one experiment, and one person willing to contribute.</p>
+  <div class="card links" style="margin-top:3vh;max-width:70%">
+    <b style="color:var(--gold)">OMEGA ACADEMY</b> · Human × AI Knowledge Collaboration<br>
+    Gateway: <span class="mono">https://nellogem.tailab4c04.ts.net</span> · Orchestrator :9905 · Lean :9906 · Cinema :9907 · Vision :9908 · Wallet :8909 · Store :8910<br>
+    Repos: github.com/NelloGem1 — omega-ai-network · scene-forge · movie-moments-studio · omega-deck · prime-visual-proof · simscale-bug-bounty-recon<br>
+    <span style="color:var(--mut)">All capabilities labeled LIVE / EXPERIMENTAL / PROPOSED — nothing claimed that isn't running.</span>
+  </div>
+</section>
+
+</div>
+
+<div class="note" id="note"><h4>Speaker notes</h4><div id="noteBody"></div></div>
+<div class="hud"><b id="cur">01</b> / 16 &nbsp;·&nbsp; OMEGA Academy</div>
+<div class="help">← → navigate · N notes · P print</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+const note=document.getElementById('note'),noteBody=document.getElementById('noteBody'),cur=document.getElementById('cur'),prog=document.getElementById('prog');
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  cur.textContent=String(i+1).padStart(2,'0');
+  prog.style.width=((i+1)/slides.length*100)+'%';
+  const t=slides[i].dataset.note;if(t){noteBody.textContent=t;note.classList.add('visible')}else note.classList.remove('visible');
+  location.hash=i+1;}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+  if(e.key==='n'||e.key==='N')note.classList.toggle('visible');
+  if(e.key==='p'||e.key==='P')window.print();});
+document.addEventListener('click',e=>{if(e.target.tagName!=='A')show(i+(e.clientX>innerWidth/2?1:-1))});
+show(parseInt(location.hash.slice(1))-1||0);
+</script>
+</body>
+</html>

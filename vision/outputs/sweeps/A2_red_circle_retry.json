@@ -1,0 +1,329 @@
+{
+ "id": "sweep-c175e15b2c",
+ "prompt": "minimalist flat vector icon, one solid red circle centered on pure white background, no other objects",
+ "spec": {
+  "objects": [
+   {
+    "type": "circle",
+    "color": "red",
+    "count": 1,
+    "position": "center"
+   }
+  ],
+  "background": "white"
+ },
+ "status": "done",
+ "candidates_requested": 3,
+ "candidates_generated": 3,
+ "provider_requests": 6,
+ "failed_requests": 0,
+ "seed_start": 3000,
+ "seed_step": 104729,
+ "width": 512,
+ "height": 512,
+ "backend_pref": "pollinations",
+ "seed_determinism": "pollinations accepts seed param; reproducibility NOT guaranteed by provider",
+ "best": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-3293442688.jpg",
+ "worst": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-6a1abce400.jpg",
+ "results": [
+  {
+   "i": 0,
+   "seed": 3001,
+   "attempts": 2,
+   "backend": "procedural-fallback",
+   "backend_class": "PROCEDURAL_FALLBACK",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-3293442688.jpg",
+   "sha256": "060f71845f917909f011fd365e09a795f436f470e3ab8ace99f3cda1011bf191",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": 0.0,
+     "weight": 15,
+     "n": 1
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      15.7,
+      27.3,
+      39.8
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 6,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "position:circle",
+     "expected": "center",
+     "actual": [
+      0.53,
+      0.26
+     ],
+     "pass": false,
+     "confidence": 0.6,
+     "method": "centroid",
+     "limitations": "single-blob assumption"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": "HTTP Error 402: Payment Required",
+   "rank": 1
+  },
+  {
+   "i": 1,
+   "seed": 107730,
+   "attempts": 2,
+   "backend": "procedural-fallback",
+   "backend_class": "PROCEDURAL_FALLBACK",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-1b6a83b378.jpg",
+   "sha256": "7071c22e1dc7673a17c681efd625adb86902f7da25c2ebcba8094d7436c9631d",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": 0.0,
+     "weight": 15,
+     "n": 1
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      25.5,
+      32.9,
+      48.1
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 7,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "position:circle",
+     "expected": "center",
+     "actual": [
+      0.5,
+      0.24
+     ],
+     "pass": false,
+     "confidence": 0.6,
+     "method": "centroid",
+     "limitations": "single-blob assumption"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": "HTTP Error 402: Payment Required",
+   "rank": 2
+  },
+  {
+   "i": 2,
+   "seed": 212459,
+   "attempts": 2,
+   "backend": "procedural-fallback",
+   "backend_class": "PROCEDURAL_FALLBACK",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-6a1abce400.jpg",
+   "sha256": "6a7a1677785ffc60adc482d73b18ee07308b98a9a5c3a7d65bd0a687106c2a40",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": 0.0,
+     "weight": 15,
+     "n": 1
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      17.3,
+      21.6,
+      38.9
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 8,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "position:circle",
+     "expected": "center",
+     "actual": [
+      0.03,
+      0.04
+     ],
+     "pass": false,
+     "confidence": 0.6,
+     "method": "centroid",
+     "limitations": "single-blob assumption"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": "HTTP Error 402: Payment Required",
+   "rank": 3
+  }
+ ],
+ "duration_s": 21.1,
+ "weights": {
+  "object_presence": 25,
+  "object_count": 20,
+  "position": 15,
+  "color_accuracy": 15,
+  "shape_accuracy": 10,
+  "spatial_relationship": 10,
+  "background": 5
+ },
+ "limitations": [
+  "color-mask counting merges adjacent same-color objects",
+  "shape classification is bbox heuristic, not semantic",
+  "procedural-fallback candidates are NOT neural generations",
+  "high score != verified correctness \u2014 critical failures stay visible"
+ ],
+ "ts": 1795747108.45535
+}

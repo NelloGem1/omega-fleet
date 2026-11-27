@@ -1,0 +1,98 @@
+{
+ "id": "sizes-f681f4c7ff",
+ "png": "sizes-f681f4c7ff.png",
+ "W": 480,
+ "H": 360,
+ "bg": "#f4f1ea",
+ "objects": [
+  {
+   "id": "s1",
+   "type": "circle",
+   "color": "#8a3ad4",
+   "cx": 100,
+   "cy": 100,
+   "size": 15,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    85,
+    85,
+    115,
+    115
+   ],
+   "clipped": false,
+   "centroid": [
+    99.51,
+    99.51
+   ],
+   "shape_centroid": [
+    100,
+    100
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "s2",
+   "type": "circle",
+   "color": "#8a3ad4",
+   "cx": 240,
+   "cy": 140,
+   "size": 45,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    195,
+    95,
+    285,
+    185
+   ],
+   "clipped": false,
+   "centroid": [
+    239.54,
+    139.54
+   ],
+   "shape_centroid": [
+    240,
+    140
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "s3",
+   "type": "circle",
+   "color": "#8a3ad4",
+   "cx": 380,
+   "cy": 240,
+   "size": 70,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    310,
+    170,
+    450,
+    310
+   ],
+   "clipped": false,
+   "centroid": [
+    379.46,
+    239.46
+   ],
+   "shape_centroid": [
+    380,
+    240
+   ],
+   "layer": 0,
+   "occluded_by": []
+  }
+ ],
+ "relations": [],
+ "spec": {
+  "bg": "#f4f1ea",
+  "id": "sizes-f681f4c7ff",
+  "n_objects": 3
+ },
+ "generator": "benchmark.py analytic shapes",
+ "ts": 1795770734.6784868
+}

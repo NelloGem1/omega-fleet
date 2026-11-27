@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "36881c64fb4da88a", "status": "verified", "results": {"36881c64fb4da88a:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "36881c64fb4da88a:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

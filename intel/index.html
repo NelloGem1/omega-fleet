@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Intel Core</title>
+<style>
+:root{--bg:#0a0e14;--card:#111827;--line:#243447;--tx:#d7e0ea;--dim:#8aa0b4;--acc:#7dd3fc;--grn:#4ade80;--red:#f87171;--ylw:#fbbf24;--pur:#a78bfa}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;margin:0;padding:20px;max-width:1000px;margin:auto}
+h1{color:var(--acc);font-size:1.5rem;margin:0}h2{color:var(--acc);font-size:1rem;margin:16px 0 8px}
+.sub{color:var(--dim);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+input,textarea,select{background:#0d1420;border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:7px;font-size:.9rem;width:100%}
+button{background:#1d3a5f;color:var(--acc);border:1px solid #3b82f6;padding:8px 16px;border-radius:7px;cursor:pointer;font-size:.85rem;font-weight:600}
+button:hover{background:#254a75}.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;background:#1b2a3d;color:#9fd0ff;border-radius:4px;padding:1px 7px;font-size:.7rem;margin:2px}
+.tag.ok{background:#14532d;color:#86efac}.tag.bad{background:#7f1d1d;color:#fca5a5}.tag.warn{background:#78350f;color:#fcd34d}.tag.pur{background:#4c1d95;color:#c4b5fd}
+pre{background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:.82rem;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+nav button.on{background:#1d3a5f;color:#fff}
+.msg{padding:8px 12px;border-radius:7px;margin:8px 0;font-size:.85rem}
+.msg.ok{background:#14532d33;border:1px solid #166534;color:#86efac}
+.msg.err{background:#7f1d1d33;border:1px solid #991b1b;color:#fca5a5}
+.msg.info{background:#1e3a5f33;border:1px solid #3b82f6;color:#93c5fd}
+.stat{display:inline-block;background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:4px;text-align:center;min-width:100px}
+.stat b{font-size:1.4rem;color:var(--acc);display:block}
+</style></head><body>
+<h1>🧠 OMEGA Intel Core</h1>
+<div class="sub">Universal intelligence prototype · problem → DAG → parallel solve → verify → memory · <span id="ms"></span></div>
+<nav>
+  <button class="on" data-t="solve" onclick="tab('solve',this)">Solve</button>
+  <button data-t="bench" onclick="tab('bench',this)">Benchmark</button>
+  <button data-t="lessons" onclick="tab('lessons',this)">Lessons</button>
+  <button data-t="audit" onclick="tab('audit',this)">Audit</button>
+  <button data-t="arch" onclick="tab('arch',this)">Architecture</button>
+</nav>
+<div id="view"></div>
+<script>
+async function api(p,o){const r=await fetch(p,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tab(t,b){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ if(t=='solve')vSolve();if(t=='bench')vBench();if(t=='lessons')vLessons();if(t=='audit')vAudit();if(t=='arch')vArch()}
+function vSolve(){document.getElementById('view').innerHTML=`<div class="card"><h2>Submit a Problem</h2>
+<div class="sub">The intake gate requires a <b>checkable objective</b> — "solved" must be verifiable. Vague problems are rejected honestly.</div>
+<textarea id="stmt" rows="3" placeholder="e.g. Compute: 12 + 30 * 4 and then Is 97 prime?"></textarea>
+<div class="row" style="margin:8px 0"><input id="dom" placeholder="domain (optional)" style="max-width:200px"><input id="obj" placeholder="objective (optional — auto-inferred)" style="max-width:300px"><button onclick="doSolve()">DECOMPOSE + SOLVE</button></div>
+<div id="out"></div></div>`}
+async function doSolve(){const stmt=document.getElementById('stmt').value.trim();if(!stmt)return;
+ document.getElementById('out').innerHTML='<div class="msg info">Decomposing → scheduling → solving → verifying…</div>';
+ const r=await api('/api/solve',{statement:stmt,domain:document.getElementById('dom').value,objective:document.getElementById('obj').value});
+ if(r.error){document.getElementById('out').innerHTML=`<div class="msg err">✗ ${esc(r.error)}</div>`;return}
+ let h=`<div class="msg ${r.status=='verified'?'ok':'info'}"><b>Status: ${r.status.toUpperCase()}</b> · ${r.verified}/${r.tasks} verified · ${r.solved} solved · ${r.latency}s</div><table><tr><th>Task</th><th>Solver</th><th>Result</th><th>Status</th></tr>`;
+ for(const[k,v]of Object.entries(r.results||{})){const t=k.split(':').pop();const ver=r.verifications?.[k]||{};
+  h+=`<tr><td>${esc(t)}</td><td>${esc(v.method||'?')}</td><td><code>${esc(JSON.stringify(v.result)?.slice(0,60))}</code></td><td><span class="tag ${ver.verified?'ok':'warn'}">${ver.verified?'VERIFIED':v.ok?'UNVERIFIED':'FAILED'}</span>${ver.independent===false?' <span class="tag bad">INDEP-CHECK-FAIL</span>':''}</td></tr>`}
+ document.getElementById('out').innerHTML=h+'</table>'}
+async function vBench(){const m=await api('/api/metrics');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Self-Benchmark — Evolution Loop</h2>
+ <div class="sub">Fixed 12-task suite. Measures solve-rate, verification, latency. Runs continuously to detect regressions.</div>
+ <div class="row" style="margin:10px 0"><button onclick="runBench()">RUN BENCHMARK</button><span id="bm" class="sub"></span></div>
+ <div id="bstat"></div></div>`;
+ if(m.benchmark_runs){document.getElementById('bstat').innerHTML=`<div class="stat"><b>${m.avg_benchmark}/12</b>avg solved</div><div class="stat"><b>${m.trend}</b>trend</div><div class="stat"><b>${m.benchmark_runs}</b>runs</div>`}}
+async function runBench(){document.getElementById('bm').textContent='running…';const r=await api('/api/benchmark',{});vBench()}
+async function vLessons(){const rows=await api('/api/lessons?limit=30');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Lessons Learned</h2><div class="sub">Every run — success AND failure — is preserved. Negative results are knowledge.</div>
+ <table><tr><th>Time</th><th>Problem</th><th>Outcome</th><th>Verified</th></tr>${rows.map(r=>`<tr><td>${new Date(r.ts*1000).toLocaleTimeString()}</td><td>${esc(r.problem.slice(0,70))}</td><td><span class="tag ${r.outcome=='verified'?'ok':r.outcome=='partial'?'warn':'bad'}">${r.outcome}</span></td><td>${r.verified}/${JSON.parse(r.lesson||'{}').total||'?'}</td></tr>`).join('')}</table></div>`}
+async function vAudit(){const rows=await api('/api/audit');
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Audit Trail</h2><table><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr>${rows.map(r=>`<tr><td>${new Date(r.ts*1000).toLocaleString()}</td><td>${esc(r.actor)}</td><td>${esc(r.action)}</td><td>${esc(r.detail)}</td></tr>`).join('')}</table></div>`}
+async function vArch(){const t=await (await fetch('/api/architecture')).text();
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Architecture Document</h2><pre>${esc(t)}</pre></div>`}
+(async()=>{const m=await api('/api/metrics');document.getElementById('ms').textContent=m.benchmark_runs?`benchmark avg ${m.avg_benchmark}/12 · ${m.trend}`:'no benchmarks yet';vSolve()})();
+</script></body></html>

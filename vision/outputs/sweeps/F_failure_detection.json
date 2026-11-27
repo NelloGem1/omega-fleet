@@ -1,0 +1,8 @@
+{
+ "id": "sweep-697186a6f7",
+ "status": "SPEC_CONFLICT",
+ "conflicts": [
+  "object 'circle': color red vs blue"
+ ],
+ "note": "contradictory requirements \u2014 no generation attempted"
+}

@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "46059f90cc25df1e", "status": "verified", "results": {"46059f90cc25df1e:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "46059f90cc25df1e:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

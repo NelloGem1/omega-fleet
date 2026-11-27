@@ -1,0 +1,125 @@
+{
+ "id": "boundary-01466b552e",
+ "png": "boundary-01466b552e.png",
+ "W": 480,
+ "H": 360,
+ "bg": "#f4f1ea",
+ "objects": [
+  {
+   "id": "e1",
+   "type": "circle",
+   "color": "#2ab8b0",
+   "cx": 10,
+   "cy": 10,
+   "size": 20,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    0.0,
+    0.0,
+    30,
+    30
+   ],
+   "clipped": true,
+   "centroid": [
+    13.09,
+    13.09
+   ],
+   "shape_centroid": [
+    10,
+    10
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "e2",
+   "type": "rect",
+   "color": "#e07a2a",
+   "cx": 470,
+   "cy": 350,
+   "size": 30,
+   "h": 40,
+   "rot": 0,
+   "bbox": [
+    455.0,
+    330.0,
+    480.0,
+    360.0
+   ],
+   "clipped": true,
+   "centroid": [
+    467.0,
+    344.0
+   ],
+   "shape_centroid": [
+    470.0,
+    350.0
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "e3",
+   "type": "circle",
+   "color": "#d44a8a",
+   "cx": 480,
+   "cy": 180,
+   "size": 25,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    455,
+    155,
+    480.0,
+    205
+   ],
+   "clipped": true,
+   "centroid": [
+    468.58,
+    179.48
+   ],
+   "shape_centroid": [
+    480,
+    180
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "e4",
+   "type": "triangle",
+   "color": "#1a3a7a",
+   "cx": 240,
+   "cy": 0,
+   "size": 30,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    213.0,
+    0.0,
+    267.0,
+    21.0
+   ],
+   "clipped": true,
+   "centroid": [
+    239.46,
+    11.06
+   ],
+   "shape_centroid": [
+    240.0,
+    4.0
+   ],
+   "layer": 0,
+   "occluded_by": []
+  }
+ ],
+ "relations": [],
+ "spec": {
+  "bg": "#f4f1ea",
+  "id": "boundary-01466b552e",
+  "n_objects": 4
+ },
+ "generator": "benchmark.py analytic shapes",
+ "ts": 1795770735.4749243
+}

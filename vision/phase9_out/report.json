@@ -1,0 +1,179 @@
+{
+ "ts": 1795762616.0731318,
+ "tests": [
+  {
+   "name": "validate_bird",
+   "pass": true,
+   "detail": "comps=9 rels=12 errs=[] warns=[]"
+  },
+  {
+   "name": "validate_human",
+   "pass": true,
+   "detail": "comps=6 rels=10 errs=[] warns=[]"
+  },
+  {
+   "name": "validate_vehicle",
+   "pass": true,
+   "detail": "comps=5 rels=8 errs=[] warns=[]"
+  },
+  {
+   "name": "validate_gear",
+   "pass": true,
+   "detail": "comps=4 rels=4 errs=[] warns=['sibling_overlap:teeth/rim', 'sibling_overlap:hub/rim']"
+  },
+  {
+   "name": "validate_building",
+   "pass": true,
+   "detail": "comps=6 rels=6 errs=[] warns=[]"
+  },
+  {
+   "name": "pose_bird_stand",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_bird_fly",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_bird_land",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_human_stand",
+   "pass": true,
+   "detail": "0ms"
+  },
+  {
+   "name": "pose_human_walk",
+   "pass": true,
+   "detail": "0ms"
+  },
+  {
+   "name": "pose_human_sit",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_vehicle_parked",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_vehicle_moving",
+   "pass": true,
+   "detail": "0ms"
+  },
+  {
+   "name": "pose_gear_idle",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_gear_spin",
+   "pass": true,
+   "detail": "0ms"
+  },
+  {
+   "name": "pose_building_day",
+   "pass": true,
+   "detail": "1ms"
+  },
+  {
+   "name": "pose_building_night",
+   "pass": true,
+   "detail": "0ms"
+  },
+  {
+   "name": "transform_preserves_structure",
+   "pass": true,
+   "detail": "errs=[]"
+  },
+  {
+   "name": "hide_removes_component",
+   "pass": true,
+   "detail": "flat 9->8"
+  },
+  {
+   "name": "detect_invalid_parent",
+   "pass": true,
+   "detail": "['invalid_parent:head->nonexistent']"
+  },
+  {
+   "name": "detect_missing_component",
+   "pass": true,
+   "detail": "['missing_component:beak', 'rel_missing_component:beak']"
+  },
+  {
+   "name": "detect_bad_scale",
+   "pass": true,
+   "detail": "['nonpositive_scale:body']"
+  },
+  {
+   "name": "detect_symmetry_violation",
+   "pass": true,
+   "detail": "['symmetry_violation:wing_l/wing_r']"
+  },
+  {
+   "name": "cinema_screenplay_input",
+   "pass": true,
+   "detail": "scene 1 'drift' env=violet figures=2"
+  }
+ ],
+ "renders": [
+  "bird_default.png",
+  "human_default.png",
+  "vehicle_default.png",
+  "gear_default.png",
+  "building_default.png",
+  "bird_stand.png",
+  "bird_fly.png",
+  "bird_land.png",
+  "human_stand.png",
+  "human_walk.png",
+  "human_sit.png",
+  "vehicle_parked.png",
+  "vehicle_moving.png",
+  "gear_idle.png",
+  "gear_spin.png",
+  "building_day.png",
+  "building_night.png",
+  "bird_edited.png"
+ ],
+ "cinema": {
+  "concept": "a courier races to deliver a message through the neon city",
+  "scene_idx": 1,
+  "beat": "drift",
+  "env": "violet",
+  "palette": "violet",
+  "figures": [
+   {
+    "figure": {
+     "x": 364.8,
+     "y": 349,
+     "s": 115,
+     "col": "#a8ffd8",
+     "pose": "stand"
+    },
+    "pose": "stand",
+    "file": "cine_fig_0.png"
+   },
+   {
+    "figure": {
+     "x": 595.2,
+     "y": 353,
+     "s": 100,
+     "col": "#e8e8ff",
+     "pose": "stand"
+    },
+    "pose": "stand",
+    "file": "cine_fig_1.png"
+   }
+  ],
+  "screenplay_logline": "a courier races to deliver a message through the neon city \u2014 a violet-noir short in 3 scenes."
+ },
+ "render_5objects_ms": 2,
+ "pass": true
+}

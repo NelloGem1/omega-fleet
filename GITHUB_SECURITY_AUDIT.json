@@ -1,0 +1,361 @@
+{
+ "root": "C:\\Users\\neilh\\fleet\\ghpub\\export",
+ "files_scanned": 309,
+ "files_skipped": 0,
+ "findings": [
+  {
+   "file": "FINANCIAL_SECURITY_POLICY.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "gateway.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "GITHUB_COLLAB.md",
+   "pattern": "marshal_key_file",
+   "count": 4,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_FREE_CHOICE_ARCHITECTURE.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_FREE_CHOICE_POLICY.md",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_FREE_CHOICE_SECURITY_AUDIT.md",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_FREE_CHOICE_TEST_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_RESOURCE_ACCOUNTING.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_STORE_SECURITY_AUDIT.md",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "OMEGA_WALLET_USER_GUIDE.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "orchestrator.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PAYMENT_AND_VERIFICATION_SECURITY.md",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PUBLICATION_CHECKLIST.md",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PUBLIC_API_DOCUMENTATION.md",
+   "pattern": "marshal_key_file",
+   "count": 4,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PUBLIC_DEPLOYMENT_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 3,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PUBLIC_SECURITY_AUDIT.md",
+   "pattern": "marshal_key_file",
+   "count": 7,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "PUBLIC_SERVICE_CLASSIFICATION.md",
+   "pattern": "marshal_key_file",
+   "count": 8,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "SECURITY_LAB_ACCESS_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "simba.js",
+   "pattern": "api_key_assign",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "WALLET_API_INTEGRATION.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "collab\\COLLAB_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 3,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "collab\\index.html",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "collab\\server.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "copyall\\export_conv.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "docs\\AUDIT.md",
+   "pattern": "marshal_key_file",
+   "count": 7,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "docs\\COMM_SPEC.md",
+   "pattern": "marshal_key_file",
+   "count": 4,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "docs\\ROADMAP.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "foundry\\raw\\43e5fe812e408c3c.py",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "intel\\ARCHITECTURE.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "lean\\index.html",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\00 - master-system.html",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\06 - defender-playbook.html",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\08 - flask-security-deep.html",
+   "pattern": "api_key_assign",
+   "count": 4,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\12 - exploits-attack-log.html",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\13 - audit-report.html",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "learning\\22 - crypto-applied.html",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "mesh\\mesh.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "presentation\\index.html",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "presentation\\PRESENTATION_AUDIT_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "presentation\\TECHNICAL_APPENDIX.md",
+   "pattern": "marshal_key_file",
+   "count": 3,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "presentation\\VERIFICATION_AND_DEMO.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "proof\\server.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "store\\CONTRIBUTIONS.md",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "store\\server.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_authz.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_collab.py",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_collab_store.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_copyall.py",
+   "pattern": "api_key_assign",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_copyall.py",
+   "pattern": "marshal_key_file",
+   "count": 5,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_fleet.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_lean.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "vision\\AUTHGW_REPORT.md",
+   "pattern": "marshal_key_file",
+   "count": 5,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "vision\\authz.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "vision\\ghsync.py",
+   "pattern": "marshal_key_file",
+   "count": 3,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "vision\\index.html",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "wallet\\index.html",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "wallet\\README.md",
+   "pattern": "marshal_key_file",
+   "count": 3,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "wallet\\server.py",
+   "pattern": "marshal_key_file",
+   "count": 2,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "whiteboard\\server.py",
+   "pattern": "marshal_key_file",
+   "count": 1,
+   "severity": "MEDIUM"
+  }
+ ]
+}

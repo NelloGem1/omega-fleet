@@ -1,0 +1,125 @@
+{
+ "id": "same_type_multi-c46d534a43",
+ "png": "same_type_multi-c46d534a43.png",
+ "W": 480,
+ "H": 360,
+ "bg": "#f4f1ea",
+ "objects": [
+  {
+   "id": "m1",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 80,
+   "cy": 90,
+   "size": 25,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    55,
+    65,
+    105,
+    115
+   ],
+   "clipped": false,
+   "centroid": [
+    79.54,
+    89.54
+   ],
+   "shape_centroid": [
+    80,
+    90
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "m2",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 200,
+   "cy": 130,
+   "size": 25,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    175,
+    105,
+    225,
+    155
+   ],
+   "clipped": false,
+   "centroid": [
+    199.54,
+    129.54
+   ],
+   "shape_centroid": [
+    200,
+    130
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "m3",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 330,
+   "cy": 100,
+   "size": 25,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    305,
+    75,
+    355,
+    125
+   ],
+   "clipped": false,
+   "centroid": [
+    329.54,
+    99.54
+   ],
+   "shape_centroid": [
+    330,
+    100
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "m4",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 410,
+   "cy": 200,
+   "size": 25,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    385,
+    175,
+    435,
+    225
+   ],
+   "clipped": false,
+   "centroid": [
+    409.54,
+    199.54
+   ],
+   "shape_centroid": [
+    410,
+    200
+   ],
+   "layer": 0,
+   "occluded_by": []
+  }
+ ],
+ "relations": [],
+ "spec": {
+  "bg": "#f4f1ea",
+  "id": "same_type_multi-c46d534a43",
+  "n_objects": 4
+ },
+ "generator": "benchmark.py analytic shapes",
+ "ts": 1795770736.352732
+}

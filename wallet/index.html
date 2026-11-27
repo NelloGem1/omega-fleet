@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Wallet — One Account. Every Service.</title>
+<style>
+:root{--navy:#0a0f1e;--card:#111a30;--line:#22304f;--gold:#d4af37;--ink:#eef1f8;--mut:#93a0bd;--green:#4ade80;--red:#f87171;--blue:#60a5fa}
+*{margin:0;padding:0;box-sizing:border-box}body{background:radial-gradient(100% 80% at 70% 0%,#101d3d,var(--navy));color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+a{color:#9fd0ff;text-decoration:none}nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,15,30,.92);backdrop-filter:blur(8px);z-index:10}
+.logo{font-size:1.3rem;letter-spacing:.08em}.logo b{color:var(--gold)}
+.navlinks a{margin-left:1.4rem;font-size:.9rem;color:var(--mut)}.navlinks a:hover{color:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:2.5rem 5vw}
+h1{font-weight:200;font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:.6rem}h2{font-weight:400;font-size:1.3rem;color:var(--gold);margin:1.8rem 0 .8rem}
+.sub{color:var(--mut);line-height:1.7;max-width:65ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.6rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.stat .v{font-size:1.9rem;font-weight:300}.stat .l{color:var(--mut);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--gold);color:#111;border:0;border-radius:8px;padding:.7rem 1.5rem;font-size:.95rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sm{padding:.4rem .9rem;font-size:.8rem}
+input,select{width:100%;padding:.7rem .9rem;border-radius:8px;border:1px solid var(--line);background:#0d1526;color:var(--ink);font-size:.95rem;margin:.35rem 0}
+label{font-size:.8rem;color:var(--mut);letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left;font-weight:300}
+th{color:var(--gold);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.pill{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.72rem;border:1px solid}
+.p-ok{color:var(--green);border-color:var(--green)}.p-warn{color:var(--gold);border-color:var(--gold)}.p-bad{color:var(--red);border-color:var(--red)}.p-mut{color:var(--mut);border-color:var(--mut)}
+form{max-width:420px}.row{display:flex;gap:.8rem;flex-wrap:wrap}.mut{color:var(--mut);font-size:.85rem}
+.err{color:var(--red);font-size:.88rem;margin:.5rem 0}.ok{color:var(--green);font-size:.88rem;margin:.5rem 0}
+.pkg{cursor:pointer;border:2px solid var(--line)}.pkg.sel{border-color:var(--gold)}.pkg .price{font-size:1.5rem;color:var(--gold)}
+footer{padding:2rem 5vw;color:#54607e;font-size:.78rem;border-top:1px solid var(--line);margin-top:3rem}
+@media(max-width:640px){.navlinks a{margin-left:.8rem;font-size:.8rem}.wrap{padding:1.5rem 4vw}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Ω <b>OMEGA WALLET</b></div><div class="navlinks" id="nav"></div></nav>
+<div class="wrap" id="app">Loading…</div>
+<footer>Ω OMEGA WALLET · credits are spendable only inside the OMEGA ecosystem · simulated payments only — no real money moves · marshal.key never leaves the server</footer>
+<script>
+const $=s=>document.querySelector(s), app=$('#app'), nav=$('#nav');
+let TOK=localStorage.getItem('omega_tok')||null, ME=null;
+const H=()=>TOK?{'Authorization':'Bearer '+TOK,'Content-Type':'application/json'}:{'Content-Type':'application/json'};
+async function api(p,b,m){const r=await fetch(p,{method:m||(b?'POST':'GET'),headers:H(),body:b?JSON.stringify(b):undefined});
+ const t=await r.text();let j;try{j=JSON.parse(t)}catch{j={raw:t}}
+ if(r.status===401&&TOK){logout()}return{status:r.status,...j}}
+function logout(){TOK=null;ME=null;localStorage.removeItem('omega_tok');go('#/')}
+function fmt(n){return (n||0).toLocaleString()}
+function dt(t){return t?new Date(t*1000).toLocaleString():'—'}
+const KIND={purchase:'Purchase',promo:'Promo',consume:'Spend',pending:'Hold',release:'Release',refund:'Refund'};
+const pill=k=>({purchase:'p-ok',promo:'p-mut',consume:'p-warn',pending:'p-warn',release:'p-mut',refund:'p-ok'})[k]||'p-mut';
+
+function shell(inner){app.innerHTML=inner;nav.innerHTML=TOK
+ ?`<a href="#/dashboard">Dashboard</a><a href="#/buy">Add Credits</a><a href="#/pricing">Pricing</a><a href="#/history">History</a><a href="#/authorize">Authorize Op</a><a href="#/" onclick="logout();return false">Sign out</a>`
+ :`<a href="#/">Home</a><a href="#/pricing">Pricing</a><a href="#/register">Register</a><a href="#/login">Sign in</a>`}
+
+const V={
+'#/':()=>shell(`
+ <h1>One account. <span style="color:var(--gold)">Every OMEGA service.</span></h1>
+ <p class="sub">OMEGA Wallet is your single account for the OMEGA ecosystem — generate images, verify proofs, produce films, and explore research with one balance. Start with free credits; no payment required to join.</p>
+ <div class="grid" style="margin-top:1.5rem">
+  <div class="stat"><div class="v" style="color:var(--gold)">Free</div><div class="l">Starter credits on signup</div></div>
+  <div class="stat"><div class="v">Per-op</div><div class="l">Pay only for what you run</div></div>
+  <div class="stat"><div class="v">Ledger</div><div class="l">Every credit accounted</div></div>
+ </div>
+ <div class="card"><h2 style="margin-top:0">How credits work</h2>
+  <p class="sub">Credits come from <b>promotions</b> (free starter grant) and <b>purchases</b> (simulated checkout for now). Every operation shows its estimated cost <i>before</i> you authorize it. Failed operations are refunded automatically. Purchased and promotional credits are tracked separately in your ledger.</p>
+  <p class="sub" style="margin-top:.6rem"><b>Honest status:</b> payment providers (GCash, Maya, cards) are <b>disabled</b> pending approval — checkout currently uses a clearly-labeled simulated provider. No real money moves.</p>
+  <div style="margin-top:1rem"><a class="btn" href="#/register">Create free account</a> <a class="btn sec" href="#/pricing">See pricing</a></div></div>
+ <div class="card"><h2 style="margin-top:0">Free forever</h2>
+  <p class="sub">Knowledge Archive search, Academy lessons, public demonstrations, and system status never cost credits. Education is not metered.</p></div>`),
+
+'#/register':()=>{if(TOK)return go('#/dashboard');shell(`
+ <h1>Create your OMEGA account</h1><p class="sub">Free starter credits included. No payment needed.</p>
+ <div class="card"><form id="rf">
+  <label>Username</label><input id="u" required maxlength="40">
+  <label>Email</label><input id="e" type="email" required>
+  <label>Password (min 8)</label><input id="p" type="password" required minlength="8">
+  <label>Confirm password</label><input id="p2" type="password" required>
+  <label style="display:flex;gap:.5rem;align-items:center;margin-top:.8rem"><input type="checkbox" id="c" style="width:auto"> I agree to the Terms &amp; Privacy Policy</label>
+  <div class="err" id="re"></div><button class="btn" style="margin-top:.8rem">Register</button></form></div>
+ <p class="mut">Email verification: delivery isn't configured yet — your account works immediately; verification status shows in your dashboard.</p>`);
+  $('#rf').onsubmit=async ev=>{ev.preventDefault();const e=$('#re');
+   if($('#p').value!==$('#p2').value)return e.textContent='Passwords do not match';
+   const r=await api('/api/register',{username:$('#u').value,email:$('#e').value,password:$('#p').value,consent:$('#c').checked});
+   if(r.token){TOK=r.token;localStorage.setItem('omega_tok',TOK);go('#/dashboard')}
+   else e.textContent=r.error||'Registration failed'}},
+
+'#/login':()=>{if(TOK)return go('#/dashboard');shell(`
+ <h1>Sign in</h1><div class="card"><form id="lf">
+  <label>Email</label><input id="e" type="email" required>
+  <label>Password</label><input id="p" type="password" required>
+  <div class="err" id="le"></div><button class="btn" style="margin-top:.8rem">Sign in</button></form></div>`);
+  $('#lf').onsubmit=async ev=>{ev.preventDefault();const r=await api('/api/login',{email:$('#e').value,password:$('#p').value});
+   if(r.token){TOK=r.token;localStorage.setItem('omega_tok',TOK);
+    const nx=sessionStorage.getItem('handoff_next');sessionStorage.removeItem('handoff_next');
+    if(nx){const r2=await api('/api/handoff',{});if(r2.code)location.href=nx.replace(/\/$/,'')+'/#/auth?code='+r2.code;else go('#/dashboard')}
+    else go('#/dashboard')}else $('#le').textContent=r.error||'Login failed'}},
+
+'#/dashboard':async()=>{if(!TOK)return go('#/login');ME=await api('/api/me');if(ME.error)return go('#/login');
+ shell(`
+ <h1>Dashboard ${ME.username?'· '+esc(ME.username):''}</h1>
+ <p class="sub">Wallet <code>${ME.wallet_id}</code> · Email: ${esc(ME.email||'—')} · Verification: <span class="pill ${ME.verified?'p-ok':'p-warn'}">${ME.verified?'VERIFIED':'UNVERIFIED'}</span></p>
+ <div class="grid">
+  <div class="stat"><div class="v" style="color:var(--green)">${fmt(ME.available)}</div><div class="l">Available credits</div></div>
+  <div class="stat"><div class="v" style="color:var(--gold)">${fmt(ME.pending)}</div><div class="l">Pending (authorized)</div></div>
+  <div class="stat"><div class="v">${fmt(ME.purchased_total)}</div><div class="l">Lifetime purchased</div></div>
+  <div class="stat"><div class="v">${fmt(ME.promo_total)}</div><div class="l">Lifetime promotional</div></div>
+ </div>
+ <div class="card"><h2 style="margin-top:0">Recent activity</h2><div id="recent"></div>
+  <a class="btn sec sm" href="#/history" style="margin-top:.6rem">Full history →</a></div>
+ <div class="card"><h2 style="margin-top:0">Security</h2>
+  <p class="sub">Session-based auth (bearer token, 7-day expiry). Passwords are PBKDF2-hashed server-side. <code>marshal.key</code> never reaches your browser. Field Marshal admin actions require the internal key — you cannot approve them.</p></div>`);
+ const l=await api('/api/ledger?limit=8');const rows=(l.ledger||[]);
+ $('#recent').innerHTML=rows.length?`<table><tr><th>When</th><th>Type</th><th>Amount</th><th>Balance</th><th>Reason</th></tr>`+
+  rows.map(r=>`<tr><td class="mut">${dt(r.created)}</td><td><span class="pill ${pill(r.kind)}">${KIND[r.kind]||r.kind}</span></td><td>${r.amount>0?'+':''}${fmt(r.amount)}</td><td>${fmt(r.balance_after)}</td><td class="mut">${esc(r.reason||'')}</td></tr>`).join('')+'</table>':'<p class="mut">No transactions yet.</p>'},
+
+'#/buy':async()=>{if(!TOK)return go('#/login');ME=await api('/api/me');
+ const pkgs=[50,100,500,1000];let sel=100,prov='simulated';
+ shell(`<h1>Add credits</h1><p class="sub">Simulated checkout — clearly labeled, no real money. Real providers (GCash, Maya, cards) are disabled pending approval.</p>
+ <div class="grid" id="pkgs">${pkgs.map(n=>`<div class="stat pkg ${n===sel?'sel':''}" data-n="${n}"><div class="l">${n} credits</div><div class="price">₱${n}.00</div><div class="mut">simulated</div></div>`).join('')}</div>
+ <div class="card"><h2 style="margin-top:0">Checkout</h2>
+  <label>Payment provider</label><select id="pv"><option value="simulated">Simulated (test)</option><option value="gcash" disabled>GCash — disabled pending approval</option><option value="maya" disabled>Maya — disabled</option><option value="card" disabled>Card — disabled</option></select>
+  <div class="mut" id="sum" style="margin:.8rem 0"></div>
+  <div class="err" id="be"></div><button class="btn" id="buy">Continue to checkout</button>
+  <div id="receipt"></div></div>`);
+ document.querySelectorAll('.pkg').forEach(d=>d.onclick=()=>{sel=+d.dataset.n;document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');sum()});
+ const sum=()=>$('#sum').innerHTML=`You are buying <b>${sel} credits</b> for <b>₱${sel}.00</b> via <b>${prov}</b> (simulated). Credits post only after server-side verification.`;
+ $('#pv').onchange=e=>{prov=e.target.value;sum()};sum();
+ $('#buy').onclick=async()=>{const r=await api('/api/purchase',{credits:sel,provider:prov});
+  if(r.error)return $('#be').textContent=r.error;
+  const pid=r.payment_id;
+  $('#receipt').innerHTML=`<div class="card" style="margin-top:1rem;border-color:var(--gold)"><h2 style="margin-top:0">Simulated checkout — ${sel} credits</h2>
+   <p class="sub">Payment ref: <code>${pid}</code> · Amount: ₱${sel}.00 · Status: awaiting confirmation</p>
+   <button class="btn" id="confirm">Simulate successful payment</button>
+   <button class="btn sec" id="cancel">Cancel</button><div id="cstat"></div></div>`;
+  $('#confirm').onclick=async()=>{const v=await api('/api/checkout/'+pid,{approve:true});
+   $('#cstat').innerHTML=v.credited?`<p class="ok">✅ Verified — ${v.credited} credits added (ledger ${v.ledger_id}). <a href="#/dashboard">View dashboard</a></p>`:`<p class="err">${v.error||'verification failed'}</p>`};
+  $('#cancel').onclick=()=>{$('#receipt').innerHTML=''};}},
+
+'#/pricing':async()=>{const p=await api('/api/pricing');const PR=p.pricing||{};
+ shell(`<h1>Service pricing</h1><p class="sub">Live from the pricing engine — never invented. Free services are marked FREE. Costs are estimated before you authorize an operation.</p>
+ <div class="card"><table><tr><th>Service</th><th>Operation</th><th>Model</th><th>Cost</th><th>Notes</th></tr>`+
+ Object.entries(PR).map(([k,v])=>`<tr><td>${k.split('.')[0]}</td><td>${k.split('.')[1]||'—'}</td>
+  <td>${v.model}</td><td>${v.model==='free'?'FREE':v.model==='per_candidate'?`${v.cost}cr / candidate`:`${v.cost}${v.cost_per_sec?'cr/sec':''}`}</td>
+  <td class="mut">${v.approval==='human'?'human approval required':''}${v.free_tier?'free-tier eligible':''}</td></tr>`).join('')+
+ `</table><p class="mut" style="margin-top:.8rem">Starter grant: ${p.freemium_credits} credits on registration (configurable). Failed operations are refunded. Purchases and promos are separate ledger categories.</p></div>`);},
+
+'#/history':async()=>{if(!TOK)return go('#/login');let kind='',off=0;const LIM=20;
+ async function draw(){const q=`/api/ledger?limit=${LIM}&offset=${off}${kind?'&kind='+kind:''}`;const l=await api(q);
+  shell(`<h1>Transaction history</h1>
+  <div class="row" style="margin-bottom:1rem"><select id="kf" style="width:auto"><option value="">All types</option>${Object.keys(KIND).map(k=>`<option ${k===kind?'selected':''} value="${k}">${KIND[k]}</option>`).join('')}</select>
+  <button class="btn sec sm" id="prev" ${off===0?'disabled':''}>← Newer</button><button class="btn sec sm" id="next" ${(l.ledger||[]).length<LIM?'disabled':''}>Older →</button>
+  <span class="mut">${l.total} transactions</span></div>
+  <div class="card"><table><tr><th>ID</th><th>Date</th><th>Type</th><th>Amount</th><th>Balance after</th><th>Status</th><th>Reference</th></tr>`+
+  (l.ledger||[]).map(r=>`<tr><td class="mut">${r.id.slice(0,14)}…</td><td class="mut">${dt(r.created)}</td><td><span class="pill ${pill(r.kind)}">${KIND[r.kind]||r.kind}</span></td><td>${r.amount>0?'+':''}${fmt(r.amount)}</td><td>${fmt(r.balance_after)}</td><td class="mut">${r.status}</td><td class="mut">${esc(r.ref||'—')}</td></tr>`).join('')+'</table></div>');
+  $('#kf').onchange=e=>{kind=e.target.value;off=0;draw()};$('#prev').onclick=()=>{off=Math.max(0,off-LIM);draw()};$('#next').onclick=()=>{off+=LIM;draw()}}
+ draw()},
+
+'#/authorize':async()=>{if(!TOK)return go('#/login');ME=await api('/api/me');
+ const svcs=[['vision','generate'],['vision','seed_sweep'],['lean','verify'],['intel','solve'],['cinema','produce'],['foundry','ingest']];
+ shell(`<h1>Authorize an operation</h1><p class="sub">Estimate first, confirm, then execute. Human-approval ops (cinema) stay pending until an admin approves — you cannot self-approve.</p>
+ <div class="card"><form id="af">
+  <label>Service</label><select id="s">${svcs.map(x=>`<option value="${x[0]}">${x[0]}</option>`).join('')}</select>
+  <label>Operation</label><select id="o"></select>
+  <label>Parameters (JSON, optional)</label><input id="pa" placeholder='{"candidates":3}' value="">
+  <div class="mut" style="margin:.8rem 0">Available: <b>${fmt(ME.available)}</b> credits</div>
+  <div class="err" id="ae"></div><button class="btn">Get estimate</button></form>
+  <div id="est"></div></div>`);
+ const ops={'vision':['generate','seed_sweep','construct','eval_spatial'],'lean':['verify'],'intel':['solve'],'cinema':['produce'],'foundry':['ingest']};
+ const fill=()=>{$('#o').innerHTML=ops[$('#s').value].map(o=>`<option>${o}</option>`).join('')};fill();$('#s').onchange=fill;
+ $('#af').onsubmit=async ev=>{ev.preventDefault();let pa={};try{pa=JSON.parse($('#pa').value||'{}')}catch{return $('#ae').textContent='Invalid JSON params'}
+  const r=await api('/api/authorize',{service:$('#s').value,op:$('#o').value,params:pa});
+  if(r.error)return $('#ae').textContent=r.error;
+  $('#est').innerHTML=`<div class="card" style="border-color:var(--gold)"><h2 style="margin-top:0">Authorization required</h2>
+   <p class="sub">Service: <b>${r.service||$('#s').value}.${r.op||$('#o').value}</b><br>Estimated cost: <b style="color:var(--gold)">${r.est_cost} credits</b> (${r.pricing_model})<br>
+   Approval: <span class="pill ${r.approval==='human'?'p-warn':'p-mut'}">${r.approval==='human'?'HUMAN APPROVAL REQUIRED':'auto'}</span><br>
+   Your balance: ${fmt(ME.available)} credits → ${r.est_cost>ME.available?'<span class="pill p-bad">INSUFFICIENT</span>':'<span class="pill p-ok">OK</span>'}</p>
+   <button class="btn" id="conf">Confirm &amp; execute</button> <button class="btn sec" id="cncl">Cancel</button>
+   <div id="opres"></div></div>`;
+  $('#cncl').onclick=()=>{$('#est').innerHTML=''};
+  $('#conf').onclick=async()=>{const f=await api('/api/op/finish',{op_id:r.op_id,final_cost:r.est_cost,success:true});
+   $('#opres').innerHTML=f.charged!==undefined?`<p class="ok">Op ${f.status} — charged ${f.charged} credits. <a href="#/dashboard">Dashboard</a></p>`:`<p class="err">${f.error||'failed'}</p>`}}},
+'#/handoff':async()=>{ // cross-origin auth handoff: ?next=<store-url>
+ const next=new URLSearchParams((location.hash.split('?')[1])||'').get('next')||'';
+ if(!TOK){sessionStorage.setItem('handoff_next',next);return shell(`<h1>Sign in to continue</h1><p class="sub">Authenticate here, then you'll be returned to the requesting app.</p><div class="card"><a class="btn" href="#/login">Sign in</a> <a class="btn sec" href="#/register">Register</a></div>`)}
+ const r=await api('/api/handoff',{});
+ if(r.code&&next){location.href=next.replace(/\/$/,'')+'/#/auth?code='+r.code}
+ else shell(`<h1>Handoff failed</h1><p class="err">${esc(r.error||'could not create handoff code')}</p>`)},
+};
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function go(h){location.hash=h;route()}
+function route(){const h=(location.hash||'#/').split('?')[0];(V[h]?V[h]:'#/')();window.scrollTo(0,0)}
+window.onhashchange=route;route();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Security Labs — Private Training Environment</title>
+<style>body{background:#0a0f1e;color:#eef1f8;font-family:system-ui;padding:6vh 8vw;max-width:900px;margin:auto}
+h1{font-weight:200;letter-spacing:.06em}.g{color:#d4af37}
+.warn{background:#2a1a10;border:1px solid #d4af37;border-radius:10px;padding:1rem 1.2rem;margin:1.5rem 0;font-size:.9rem;line-height:1.6}
+.lab{background:#111a30;border:1px solid #22304f;border-radius:12px;padding:1.4rem;margin:1rem 0}
+.lab h3{color:#d4af37;margin-bottom:.4rem}.lab p{color:#93a0bd;font-size:.88rem;line-height:1.6}
+a.btn{display:inline-block;background:#d4af37;color:#111;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:600;margin-top:.8rem;font-size:.85rem}
+a.btn2{border:1px solid #d4af37;color:#d4af37;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;margin-top:.8rem;font-size:.85rem;margin-left:.6rem}
+code{background:#0d1526;padding:.15rem .5rem;border-radius:4px;font-size:.85rem}
+</style></head><body>
+<h1><span class="g">Ω</span> OMEGA SECURITY LABS</h1>
+<p style="color:#93a0bd">Private hands-on security training. <b>Tailnet-only access</b> — these intentionally vulnerable applications are never exposed to the public internet.</p>
+<div class="warn">⚠ These are <b>deliberately vulnerable</b> training apps. Only attack them inside the OMEGA tailnet. They contain real exploits by design — keep them private.</div>
+<div class="lab"><h3>DVWA — Damn Vulnerable Web Application</h3>
+<p>PHP/MySQL security training: SQL injection, XSS, CSRF, file upload, command injection — classic OWASP Top 10 exercises with graduated difficulty.</p>
+<p>Access (tailnet only): <code>https://nellogem.tailab4c04.ts.net:8443</code> · local: <code>http://localhost:4280</code> · default login admin/password</p>
+<a class="btn" href="https://nellogem.tailab4c04.ts.net:8443">Open DVWA (tailnet)</a></div>
+<div class="lab"><h3>OWASP Juice Shop</h3>
+<p>Modern vulnerable SPA: JWT flaws, NoSQL injection, SSRF, XXE, broken access control — 100+ challenges across difficulty tiers.</p>
+<p>Access (tailnet only): <code>https://nellogem.tailab4c04.ts.net:10000</code> · local: <code>http://localhost:3000</code></p>
+<a class="btn" href="https://nellogem.tailab4c04.ts.net:10000">Open Juice Shop (tailnet)</a></div>
+<div class="lab"><h3>WebGoat</h3>
+<p>OWASP WebGoat — lesson-based security training server. Localhost only, never proxied.</p>
+<p>Access: <code>http://localhost:18081/WebGoat</code> (this machine only)</p>
+<a class="btn2" href="http://localhost:18081/WebGoat">Open WebGoat (localhost)</a></div>
+<p style="color:#54607e;font-size:.8rem;margin-top:2rem">Access requires Tailscale tailnet membership (WireGuard-authenticated). Public funnel exposure is disabled and verified. <a href="/academy" style="color:#9fd0ff">← Back to OMEGA Academy</a></p>
+</body></html>

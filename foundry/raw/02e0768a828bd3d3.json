@@ -1,0 +1,36 @@
+{
+ "artifact": "sieve_of_eratosthenes educational animation",
+ "production_id": "edu-sieve-eratosthenes",
+ "source": {
+  "file": "cinema/scenes/sieve.py",
+  "sha256": "5941127a422ae5d9e22c17bcb65106c740526f9b92db84b31da127453e4e644a",
+  "manim": "0.22.1",
+  "python": "3.12.10"
+ },
+ "output": {
+  "file": "cinema/education/sieve_of_eratosthenes.mp4",
+  "sha256": "0dc28ac4ec6291a98886adfc4769d03acf9db97ba307e75ef521371e85db3805",
+  "spec": "854x480 h264 15fps 18.598s 807252 bytes 279 frames"
+ },
+ "input_spec": {
+  "range": [
+   2,
+   50
+  ],
+  "algorithm": "sieve of Eratosthenes",
+  "expected_primes": 15
+ },
+ "verification": {
+  "code_audit": "sieve.py elimination logic re-implemented independently \u2014 34 composites crossed, 15 survivors",
+  "trial_division": "cinema/audit_evidence/edu/intel_trial_division.json \u2014 independent algorithm, list verified",
+  "lean4": "fleet/lean_lab/Prime50.lean \u2014 6 kernel-checked decide proofs PASSED (1.5s, Lean 4.36.0)",
+  "intel_service": "status=verified but opaque result semantics \u2014 DISPUTED in edu_comparison.json",
+  "video_spotcheck": "final frame ~15 green-highlighted cells (blob count approximate under compression)"
+ },
+ "comparison": "cinema/audit_evidence/edu/edu_comparison.json \u2014 3 agreements, 2 disagreements recorded",
+ "known_limitations": [
+  "manim scene claims verified via code audit + bounded Lean encoding, not frame-by-frame video proof",
+  "intel service semantics opaque for list objectives",
+  "blob-count visual check is approximate"
+ ]
+}

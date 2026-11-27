@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+  "description": "OMEGA Proof of Capability — universal competency taxonomy. Each skill has prerequisites; mastery requires demonstrated evidence, not claims.",
+  "domains": {
+    "mathematics": {
+      "name": "Mathematics",
+      "skills": {
+        "math.arithmetic":        {"name": "Arithmetic & Number Sense", "prereqs": [], "levels": ["counting", "operations", "fluency", "applied"]},
+        "math.algebra":           {"name": "Algebra", "prereqs": ["math.arithmetic"], "levels": ["expressions", "equations", "systems", "abstract"]},
+        "math.geometry":          {"name": "Geometry", "prereqs": ["math.arithmetic"], "levels": ["shapes", "proofs", "coordinate", "advanced"]},
+        "math.calculus":          {"name": "Calculus", "prereqs": ["math.algebra", "math.geometry"], "levels": ["limits", "derivatives", "integrals", "multivariable"]},
+        "math.statistics":        {"name": "Statistics & Probability", "prereqs": ["math.algebra"], "levels": ["descriptives", "distributions", "inference", "bayesian"]},
+        "math.discrete":          {"name": "Discrete Mathematics", "prereqs": ["math.algebra"], "levels": ["logic", "sets", "graphs", "combinatorics"]},
+        "math.number_theory":     {"name": "Number Theory", "prereqs": ["math.algebra", "math.discrete"], "levels": ["divisibility", "modular", "primes", "advanced"]},
+        "math.linear_algebra":    {"name": "Linear Algebra", "prereqs": ["math.algebra", "math.calculus"], "levels": ["vectors", "matrices", "eigen", "tensor"]}
+      }
+    },
+    "programming": {
+      "name": "Programming & Software",
+      "skills": {
+        "prog.fundamentals":      {"name": "Programming Fundamentals", "prereqs": [], "levels": ["syntax", "control-flow", "functions", "debugging"]},
+        "prog.data_structures":   {"name": "Data Structures", "prereqs": ["prog.fundamentals"], "levels": ["arrays", "lists", "trees", "graphs"]},
+        "prog.algorithms":         {"name": "Algorithms", "prereqs": ["prog.data_structures", "math.discrete"], "levels": ["search", "sort", "complexity", "optimization"]},
+        "prog.python":            {"name": "Python", "prereqs": ["prog.fundamentals"], "levels": ["basics", "stdlib", "ecosystem", "advanced"]},
+        "prog.javascript":        {"name": "JavaScript / Web", "prereqs": ["prog.fundamentals"], "levels": ["syntax", "dom", "async", "frameworks"]},
+        "prog.systems":           {"name": "Systems Programming", "prereqs": ["prog.fundamentals", "math.discrete"], "levels": ["memory", "concurrency", "os", "performance"]},
+        "prog.testing":           {"name": "Testing & QA", "prereqs": ["prog.fundamentals"], "levels": ["unit", "integration", "property", "mutation"]},
+        "prog.devops":            {"name": "DevOps & Infrastructure", "prereqs": ["prog.fundamentals"], "levels": ["scripting", "ci-cd", "containers", "orchestration"]},
+        "prog.databases":         {"name": "Databases", "prereqs": ["prog.fundamentals"], "levels": ["sql", "modeling", "transactions", "distributed"]},
+        "prog.security_code":     {"name": "Secure Coding", "prereqs": ["prog.fundamentals", "cyber.web_security"], "levels": ["input-validation", "auth", "crypto-use", "audit"]}
+      }
+    },
+    "engineering": {
+      "name": "Engineering",
+      "skills": {
+        "eng.mechanics":          {"name": "Mechanical Engineering", "prereqs": ["math.physics"], "levels": ["statics", "dynamics", "materials", "design"]},
+        "eng.electrical":         {"name": "Electrical Engineering", "prereqs": ["math.physics", "eng.fundamentals"], "levels": ["circuits", "signals", "power", "electronics"]},
+        "eng.civil":              {"name": "Civil Engineering", "prereqs": ["math.physics", "eng.fundamentals"], "levels": ["structures", "materials", "soils", "construction"]},
+        "eng.chemical":           {"name": "Chemical Engineering", "prereqs": ["math.chemistry"], "levels": ["thermo", "fluid", "reactors", "process"]},
+        "eng.aerospace":          {"name": "Aerospace Engineering", "prereqs": ["eng.mechanics", "eng.electrical"], "levels": ["aerodynamics", "propulsion", "structures", "avionics"]},
+        "eng.fundamentals":       {"name": "Engineering Fundamentals", "prereqs": ["math.physics"], "levels": ["units", "drawings", "measurement", "tolerances"]},
+        "eng.simulation":         {"name": "Simulation & Modeling", "prereqs": ["eng.fundamentals", "prog.fundamentals"], "levels": ["cad", "fea", "cfD", "model-validation"]},
+        "eng.project_management": {"name": "Engineering Project Management", "prereqs": ["eng.fundamentals"], "levels": ["planning", "scheduling", "risk", "delivery"]}
+      }
+    },
+    "science": {
+      "name": "Science",
+      "skills": {
+        "sci.physics":            {"name": "Physics", "prereqs": ["math.calculus"], "levels": ["mechanics", "em", "quantum", "statmech"]},
+        "sci.chemistry":          {"name": "Chemistry", "prereqs": ["math.algebra"], "levels": ["atoms", "bonding", "reactions", "organic"]},
+        "sci.biology":            {"name": "Biology", "prereqs": [], "levels": ["cells", "genetics", "physiology", "ecology"]},
+        "sci.scientific_method":  {"name": "Scientific Method", "prereqs": [], "levels": ["observation", "hypothesis", "experiment", "analysis"]},
+        "sci.lab_skills":         {"name": "Laboratory Skills", "prereqs": ["sci.scientific_method"], "levels": ["safety", "measurement", "protocols", "documentation"]},
+        "math.physics":           {"name": "Physics Mathematics", "prereqs": ["math.calculus"], "levels": ["vectors", "fields", "differential-eq"]},
+        "math.chemistry":         {"name": "Chemistry Mathematics", "prereqs": ["math.algebra"], "levels": ["stoichiometry", "equilibrium", "kinetics"]}
+      }
+    },
+    "medicine": {
+      "name": "Medicine & Health",
+      "skills": {
+        "med.anatomy":            {"name": "Anatomy", "prereqs": ["sci.biology"], "levels": ["gross", "histology", "developmental", "clinical"]},
+        "med.physiology":         {"name": "Physiology", "prereqs": ["sci.biology"], "levels": ["cells", "systems", "homeostasis", "pathophysiology"]},
+        "med.pharmacology":       {"name": "Pharmacology", "prereqs": ["med.physiology", "sci.chemistry"], "levels": ["pk-dynamics", "drug-classes", "interactions", "toxicology"]},
+        "med.diagnostics":        {"name": "Clinical Diagnostics", "prereqs": ["med.physiology", "med.anatomy"], "levels": ["history", "examination", "imaging", "labs"]},
+        "med.emergency":          {"name": "Emergency Medicine", "prereqs": ["med.diagnostics"], "levels": ["triage", "resuscitation", "trauma", "critical-care"]},
+        "med.public_health":      {"name": "Public Health", "prereqs": ["sci.biology", "math.statistics"], "levels": ["epidemiology", "biostatistics", "policy", "prevention"]},
+        "med.nursing":            {"name": "Nursing Practice", "prereqs": ["med.anatomy", "med.physiology"], "levels": ["care-planning", "medication", "assessment", "advocacy"]},
+        "med.health_tech":        {"name": "Health Informatics", "prereqs": ["med.public_health", "prog.databases"], "levels": ["ehr", "interoperability", "analytics", "telehealth"]}
+      }
+    },
+    "cybersecurity": {
+      "name": "Cybersecurity",
+      "skills": {
+        "cyber.fundamentals":     {"name": "Security Fundamentals", "prereqs": ["prog.fundamentals"], "levels": ["cia-triad", "threat-modeling", "risk", "controls"]},
+        "cyber.network":          {"name": "Network Security", "prereqs": ["cyber.fundamentals"], "levels": ["tcp-ip", "firewalls", "ids-ips", "segmentation"]},
+        "cyber.web_security":     {"name": "Web Application Security", "prereqs": ["cyber.fundamentals", "prog.javascript"], "levels": ["owasp", "injection", "auth", "api-security"]},
+        "cyber.crypto":           {"name": "Cryptography", "prereqs": ["math.discrete", "cyber.fundamentals"], "levels": ["symmetric", "asymmetric", "hashes", "protocols"]},
+        "cyber.offensive":        {"name": "Offensive Security", "prereqs": ["cyber.network", "cyber.web_security"], "levels": ["recon", "exploitation", "post-ex", "reporting"]},
+        "cyber.defensive":        {"name": "Defensive Operations", "prereqs": ["cyber.network", "cyber.offensive"], "levels": ["detection", "response", "forensics", "hardening"]},
+        "cyber.cloud":            {"name": "Cloud Security", "prereqs": ["cyber.fundamentals", "prog.devops"], "levels": ["iam", "container-security", "cis-benchmarks", "incident-response"]},
+        "cyber.incident_response":{"name": "Incident Response", "prereqs": ["cyber.defensive"], "levels": ["triage", "containment", "eradication", "lessons-learned"]},
+        "cyber.social_engineering":{"name": "Social Engineering Defense", "prereqs": ["cyber.fundamentals"], "levels": ["phishing", "pretexting", "physical", "awareness"]},
+        "cyber.governance":       {"name": "Security Governance", "prereqs": ["cyber.fundamentals"], "levels": ["policies", "compliance", "audit", "risk-management"]}
+      }
+    },
+    "ai_ml": {
+      "name": "AI & Machine Learning",
+      "skills": {
+        "ai.fundamentals":        {"name": "AI Fundamentals", "prereqs": ["math.statistics"], "levels": ["concepts", "history", "taxonomy", "ethics"]},
+        "ai.programming":         {"name": "AI Programming", "prereqs": ["ai.fundamentals", "prog.python"], "levels": ["tensors", "autograd", "frameworks", "deployment"]},
+        "ai.ml_classical":        {"name": "Classical Machine Learning", "prereqs": ["ai.fundamentals", "math.statistics"], "levels": ["regression", "classification", "clustering", "evaluation"]},
+        "ai.deep_learning":       {"name": "Deep Learning", "prereqs": ["ai.ml_classical", "math.linear_algebra"], "levels": ["nn-basics", "cnn", "rnn-transformer", "optimization"]},
+        "ai.nlp":                 {"name": "Natural Language Processing", "prereqs": ["ai.deep_learning"], "levels": ["tokenization", "embeddings", "transformers", "llm-fine-tuning"]},
+        "ai.vision":              {"name": "Computer Vision", "prereqs": ["ai.deep_learning"], "levels": ["classification", "detection", "segmentation", "generative"]},
+        "ai.reinforcement":       {"name": "Reinforcement Learning", "prereqs": ["ai.ml_classical", "math.statistics"], "levels": ["mdp", "q-learning", "policy-gradient", "rlhf"]},
+        "ai.mlops":               {"name": "MLOps", "prereqs": ["ai.programming", "prog.devops"], "levels": ["pipelines", "experiments", "monitoring", "scaling"]},
+        "ai.ethics_safety":       {"name": "AI Ethics & Safety", "prereqs": ["ai.fundamentals"], "levels": ["bias", "fairness", "alignment", "governance"]},
+        "ai.research":            {"name": "AI Research Methods", "prereqs": ["ai.fundamentals", "sci.scientific_method"], "levels": ["literature", "experimentation", "reproducibility", "publication"]}
+      }
+    },
+    "research": {
+      "name": "Research & Scholarship",
+      "skills": {
+        "res.methodology":        {"name": "Research Methodology", "prereqs": ["sci.scientific_method"], "levels": ["question", "design", "ethics", "analysis"]},
+        "res.literature":         {"name": "Literature Review", "prereqs": ["res.methodology"], "levels": ["search", "synthesis", "critique", "gap-analysis"]},
+        "res.writing":            {"name": "Academic Writing", "prereqs": ["res.methodology"], "levels": ["structure", "citation", "revision", "peer-review"]},
+        "res.data_analysis":      {"name": "Data Analysis", "prereqs": ["math.statistics", "res.methodology"], "levels": ["exploration", "modeling", "visualization", "inference"]},
+        "res.experimentation":    {"name": "Experimental Design", "prereqs": ["res.methodology", "sci.lab_skills"], "levels": ["controls", "variables", "replication", "statistics"]},
+        "res.reproducibility":    {"name": "Reproducibility", "prereqs": ["res.experimentation"], "levels": ["versioning", "containers", "documentation", "verification"]},
+        "res.peer_review":        {"name": "Peer Review", "prereqs": ["res.writing"], "levels": ["evaluation", "feedback", "ethics", "meta-review"]}
+      }
+    },
+    "creative": {
+      "name": "Creative & Design",
+      "skills": {
+        "cre.visual_design":      {"name": "Visual Design", "prereqs": [], "levels": ["principles", "typography", "layout", "brand"]},
+        "cre.ux":                 {"name": "UX / Product Design", "prereqs": ["cre.visual_design"], "levels": ["research", "wireframes", "prototyping", "testing"]},
+        "cre.writing":            {"name": "Creative Writing", "prereqs": [], "levels": ["fiction", "nonfiction", "poetry", "editing"]},
+        "cre.music":              {"name": "Music Theory & Production", "prereqs": ["math.arithmetic"], "levels": ["theory", "harmony", "production", "composition"]},
+        "cre.film":               {"name": "Film & Video", "prereqs": [], "levels": ["storytelling", "cinematography", "editing", "sound"]},
+        "cre.game_design":        {"name": "Game Design", "prereqs": ["cre.visual_design", "prog.fundamentals"], "levels": ["mechanics", "level-design", "narrative", "balance"]},
+        "cre.architecture":       {"name": "Architecture & Spatial Design", "prereqs": ["cre.visual_design", "eng.civil"], "levels": ["space-planning", "history", "materials", "sustainability"]}
+      }
+    },
+    "practical": {
+      "name": "Practical & Vocational",
+      "skills": {
+        "prac.electrical":        {"name": "Electrical Installation", "prereqs": ["eng.fundamentals"], "levels": ["wiring", "safety", "code", "troubleshooting"]},
+        "prac.plumbing":          {"name": "Plumbing", "prereqs": [], "levels": ["fixtures", "piping", "drainage", "code"]},
+        "prac.carpentry":         {"name": "Carpentry & Woodworking", "prereqs": [], "levels": ["tools", "joinery", "finishing", "structures"]},
+        "prac.auto_mechanics":    {"name": "Automotive Mechanics", "prereqs": ["eng.mechanics"], "levels": ["diagnostics", "engine", "electrical", "hvac"]},
+        "prac.cooking":           {"name": "Culinary Arts", "prereqs": [], "levels": ["techniques", "flavor", "nutrition", "presentation"]},
+        "prac.agriculture":       {"name": "Agriculture & Farming", "prereqs": ["sci.biology"], "levels": ["soil", "crops", "livestock", "sustainability"]},
+        "prac.machining":         {"name": "Machining & Fabrication", "prereqs": ["eng.fundamentals"], "levels": ["lathe", "mill", "welding", "cnc"]},
+        "prac.first_aid":         {"name": "First Aid & Emergency Response", "prereqs": [], "levels": ["cpR", "wound-care", "triage", "certification"]}
+      }
+    }
+  }
+}

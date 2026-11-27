@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>OMEGA Lean Engine</title>
+<style>body{background:#05070f;color:#e8ecf4;font-family:'Segoe UI',system-ui,sans-serif;padding:32px;max-width:960px;margin:auto}
+h1{font-size:26px;letter-spacing:4px;background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px;margin:12px 0}
+.acc{color:#34d399}.rej{color:#f87171}.pend{color:#fbbf24}
+.tag{font-family:monospace;font-size:11px;background:rgba(125,211,252,.12);padding:3px 9px;border-radius:12px;color:#7dd3fc}
+input,textarea{background:#0b1020;color:#e8ecf4;border:1px solid #2a3550;border-radius:8px;padding:8px;width:100%;font-family:monospace;font-size:12px}
+button{background:linear-gradient(90deg,#7dd3fc33,#a78bfa33);border:1px solid #7dd3fc55;color:#e8ecf4;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;font-size:11px;color:#8b98ad;max-height:300px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:monospace}td,th{padding:5px;border-bottom:1px solid #1e293b;text-align:left}
+</style></head><body>
+<h1>Ω OMEGA LEAN ENGINE</h1>
+<div style="color:#7c8aa5;margin-bottom:14px">AI proposes · Lean 4 kernel verifies · OMEGA preserves evidence · :8906</div>
+<div class="card"><b>Toolchain</b><div id="tc"></div></div>
+<div class="card"><b>Submit Claim</b><br>
+<textarea id="claim" rows="3" placeholder="e.g. 17 is prime  ·  or  2 + 2 = 4  ·  or  for all n, n + 0 = n"></textarea><br>
+key <input id="key" type="password" placeholder="marshal.key" style="width:220px;display:inline-block;margin-top:8px">
+<br><br><button onclick="sub()">▶ VERIFY WITH LEAN 4</button> <span id="msg"></span></div>
+<div class="card"><b>Verification</b><div id="v"></div></div>
+<div class="card"><b>Archive</b><div id="a"></div></div>
+<div class="card"><b>Lessons (error → strategy)</b><div id="l"></div></div>
+<script>
+async function j(u,o){const r=await fetch(u,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+async function tc(){const d=await j('/api/toolchain');document.getElementById('tc').innerHTML=
+ `<span class="tag">lean: ${d.lean||'?'}</span> <span class="tag">lake: ${d.lake||'?'}</span> <span class="tag">mathlib: ${d.mathlib}</span>`}
+async function arch(){const d=await j('/api/archive?limit=20');
+ const sc=s=>s=='PROOF_ACCEPTED'?'acc':(s=='PROOF_REJECTED'||s=='CORRECTION_FAILED'?'rej':'pend');
+ document.getElementById('a').innerHTML=`<table><tr><th>id</th><th>claim</th><th>class</th><th>status</th></tr>`+
+ d.verifications.map(v=>`<tr><td>${v.id}</td><td>${(v.claim||'').slice(0,50)}</td><td>${v.classification}</td><td class="${sc(v.status)}">${v.status}</td></tr>`).join('')+'</table>'}
+async function les(){const d=await j('/api/lessons?limit=15');
+ document.getElementById('l').innerHTML=`<table><tr><th>error</th><th>strategy</th><th>worked</th></tr>`+
+ d.lessons.map(x=>`<tr><td>${x.error_class}</td><td>${x.strategy}</td><td class="${x.worked?'acc':'rej'}">${x.worked?'YES':'no'}</td></tr>`).join('')+'</table>'}
+async function show(vid){const v=await j('/api/verification/'+vid);
+ document.getElementById('v').innerHTML=`<span class="tag ${v.status=='PROOF_ACCEPTED'?'acc':v.status.includes('REJECT')?'rej':'pend'}">${v.status}</span>
+ <pre>${JSON.stringify({formal:v.formal,assumptions:v.assumptions,report:v.report},null,1).slice(0,3000)}</pre>`}
+async function sub(){const r=await j('/api/verify',{key:document.getElementById('key').value,claim:document.getElementById('claim').value});
+ document.getElementById('msg').textContent=JSON.stringify(r);
+ if(r.verification_id){let n=0;const iv=setInterval(async()=>{n++;const v=await j('/api/verification/'+r.verification_id);
+  if(!['PENDING_FORMALIZATION','READY_FOR_VERIFICATION','VERIFICATION_RUNNING','CORRECTION_IN_PROGRESS'].includes(v.status)||n>60){clearInterval(iv);show(r.verification_id);arch();les()}},2000)}}
+tc();arch();les();setInterval(()=>{arch();les()},8000)
+</script></body></html>

@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "efd59c58e31de55f", "status": "verified", "results": {"efd59c58e31de55f:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "efd59c58e31de55f:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

@@ -1,0 +1,1171 @@
+{
+ "ts": 1795768215.6874797,
+ "tests": [
+  {
+   "name": "s1_declared_supported_by",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_no_false_above",
+   "pass": true,
+   "detail": "whole-object above correctly absent: []",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_geom_consistent",
+   "pass": true,
+   "detail": "{'consistent': True, 'metric': {'x_overlap': 1.0, 'gap': 2.0}}",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_contact_overlap",
+   "pass": true,
+   "detail": "bbox contact/near inferred",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_declared_attached",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_geom_overlap",
+   "pass": true,
+   "detail": "rider bbox intersects bike bbox",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_road_supported",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s3_above_road",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s3_supported_declared",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s4_supported_by",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s4_geom_supported",
+   "pass": true,
+   "detail": "inferred supported_by from bbox contact (raw inference, pre-merge)",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s5_occlusion_detected",
+   "pass": true,
+   "detail": "[{'occluder': 'building', 'occluded': 'pedestrian', 'frac': 0.697}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s5_no_invented_behind",
+   "pass": true,
+   "detail": "behind is not a scene-graph relation type; none emitted",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t1_identity_tracked",
+   "pass": true,
+   "detail": "frames=5",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t2_velocity_positive_x",
+   "pass": true,
+   "detail": "velocity=[90.0, 0.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t3_direction_unit",
+   "pass": true,
+   "detail": "dir=[1.0, 0.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t4_moving_toward_building",
+   "pass": true,
+   "detail": "[{'a': 'truck', 'b': 'road', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}, {'a': 'truck', 'b': 'building', 'type': 'moving_toward', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t5_moving_away_from_branch",
+   "pass": true,
+   "detail": "[{'a': 'bird', 'b': 'branch', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t6_occlusion_varies",
+   "pass": true,
+   "detail": "occlusion counts=[0, 0, 1, 0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t7_transition_detected",
+   "pass": true,
+   "detail": "11 transitions",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v1_object_ids",
+   "pass": true,
+   "detail": "oids match construction metadata",
+   "status": "EXECUTION_PASS"
+  },
+  {
+   "name": "v2_bbox_accuracy",
+   "pass": true,
+   "detail": "stored=(670.6, 231.19999999999996, 729.4000000000001, 274.4) recomputed=(670.6, 231.19999999999996, 729.4000000000001, 274.4)",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v3_declared_provenance",
+   "pass": true,
+   "detail": "5 declared rels",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v4_hierarchy_integrity",
+   "pass": true,
+   "detail": "all scene objects pass vstruct.validate",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v5_transform_chain",
+   "pass": true,
+   "detail": "head world pos=(713.8000000000001, 246.79999999999998) (bird centroid=(700.0, 252.79999999999995))",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v6_track_monotonic",
+   "pass": true,
+   "detail": "xs=[200.0, 290.0, 380.0, 470.0, 560.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v7_temporal_consistent",
+   "pass": true,
+   "detail": "direction aligns with net displacement",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v8_status_separation",
+   "pass": true,
+   "detail": "eval fail != exec fail",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v9_semantic_unavailable",
+   "pass": true,
+   "detail": "no neural recognition; semantic labels = construction metadata only",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "name": "i1_cinema_integration",
+   "pass": true,
+   "detail": "scene 'danger' env=forest figs=2",
+   "status": "EVALUATION_PASS"
+  }
+ ],
+ "renders": [
+  "s1_bird_branch.png",
+  "s2_person_bicycle.png",
+  "s3_vehicle_road.png",
+  "s4_cube_table.png",
+  "s5_person_behind.png",
+  "t_vehicle_mid.png",
+  "i_cinema_world.png"
+ ],
+ "scenes": {
+  "bird_on_branch": {
+   "name": "bird_on_branch",
+   "W": 960,
+   "H": 540,
+   "t": 0.0,
+   "meta": {},
+   "objects": {
+    "branch": {
+     "kind": "branch",
+     "category": "perch",
+     "bbox": [
+      646.0,
+      258.0,
+      754.0,
+      330.0
+     ],
+     "centroid": [
+      700.0,
+      294.0
+     ],
+     "depth": 0,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 3,
+     "hierarchy_ok": true
+    },
+    "bird": {
+     "kind": "bird",
+     "category": "animal",
+     "bbox": [
+      670.6,
+      231.2,
+      729.4,
+      274.4
+     ],
+     "centroid": [
+      700.0,
+      252.8
+     ],
+     "depth": 1,
+     "pose": "stand",
+     "visible": true,
+     "provenance": "constructed",
+     "components": 9,
+     "hierarchy_ok": true
+    }
+   },
+   "relations": [
+    {
+     "a": "bird",
+     "b": "branch",
+     "type": "supported_by",
+     "note": "perched on limb",
+     "provenance": "declared_spec",
+     "b_comp": "limb",
+     "confidence": 1.0,
+     "geom_check": {
+      "consistent": true,
+      "metric": {
+       "x_overlap": 1.0,
+       "gap": 2.0
+      }
+     }
+    },
+    {
+     "a": "branch",
+     "b": "bird",
+     "type": "near",
+     "confidence": 0.83,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "branch",
+     "b": "bird",
+     "type": "overlaps",
+     "confidence": 1.0,
+     "provenance": "inferred_bbox"
+    }
+   ],
+   "occlusion": [],
+   "counts": {
+    "objects": 2,
+    "relations": 3
+   }
+  },
+  "person_riding_bicycle": {
+   "name": "person_riding_bicycle",
+   "W": 960,
+   "H": 540,
+   "t": 0.0,
+   "meta": {},
+   "objects": {
+    "road": {
+     "kind": "road",
+     "category": "surface",
+     "bbox": [
+      0.0,
+      484.0,
+      960.0,
+      500.0
+     ],
+     "centroid": [
+      480.0,
+      492.0
+     ],
+     "depth": 0,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 2,
+     "hierarchy_ok": true
+    },
+    "bike": {
+     "kind": "bicycle",
+     "category": "vehicle",
+     "bbox": [
+      456.2,
+      457.2,
+      503.8,
+      492.0
+     ],
+     "centroid": [
+      480.0,
+      474.6
+     ],
+     "depth": 1,
+     "pose": "rolling",
+     "visible": true,
+     "provenance": "constructed",
+     "components": 5,
+     "hierarchy_ok": true
+    },
+    "rider": {
+     "kind": "human",
+     "category": "person",
+     "bbox": [
+      448.6,
+      434.5,
+      491.8,
+      475.6
+     ],
+     "centroid": [
+      470.2,
+      455.0
+     ],
+     "depth": 2,
+     "pose": "sit",
+     "visible": true,
+     "provenance": "constructed",
+     "components": 6,
+     "hierarchy_ok": true
+    }
+   },
+   "relations": [
+    {
+     "a": "bike",
+     "b": "rider",
+     "type": "near",
+     "confidence": 0.91,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "bike",
+     "b": "rider",
+     "type": "overlaps",
+     "confidence": 1.0,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "bike",
+     "b": "road",
+     "type": "supported_by",
+     "note": "wheels on road",
+     "provenance": "declared_spec",
+     "confidence": 1.0,
+     "geom_check": {
+      "consistent": true,
+      "metric": {
+       "x_overlap": 1.0,
+       "gap": 8.0
+      }
+     }
+    },
+    {
+     "a": "rider",
+     "b": "bike",
+     "type": "attached_to",
+     "note": "seated on saddle",
+     "provenance": "declared_spec",
+     "confidence": 1.0,
+     "geom_check": {
+      "consistent": true,
+      "metric": {
+       "centroid_dist": 21.9
+      }
+     }
+    },
+    {
+     "a": "rider",
+     "b": "road",
+     "type": "above",
+     "confidence": 0.228,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "road",
+     "b": "bike",
+     "type": "near",
+     "confidence": 0.928,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "road",
+     "b": "bike",
+     "type": "overlaps",
+     "confidence": 0.69,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "road",
+     "b": "rider",
+     "type": "near",
+     "confidence": 0.842,
+     "provenance": "inferred_bbox"
+    }
+   ],
+   "occlusion": [
+    {
+     "occluder": "rider",
+     "occluded": "bike",
+     "frac": 0.396
+    }
+   ],
+   "counts": {
+    "objects": 3,
+    "relations": 8
+   }
+  },
+  "vehicle_on_road": {
+   "name": "vehicle_on_road",
+   "W": 960,
+   "H": 540,
+   "t": 0.0,
+   "meta": {},
+   "objects": {
+    "road": {
+     "kind": "road",
+     "category": "surface",
+     "bbox": [
+      0.0,
+      484.0,
+      960.0,
+      500.0
+     ],
+     "centroid": [
+      480.0,
+      492.0
+     ],
+     "depth": 0,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 2,
+     "hierarchy_ok": true
+    },
+    "truck": {
+     "kind": "vehicle",
+     "category": "vehicle",
+     "bbox": [
+      268.0,
+      406.0,
+      332.0,
+      440.0
+     ],
+     "centroid": [
+      300.0,
+      423.0
+     ],
+     "depth": 1,
+     "pose": "moving",
+     "visible": true,
+     "provenance": "constructed",
+     "components": 5,
+     "hierarchy_ok": true
+    }
+   },
+   "relations": [
+    {
+     "a": "road",
+     "b": "truck",
+     "type": "near",
+     "confidence": 0.204,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "truck",
+     "b": "road",
+     "type": "above",
+     "confidence": 0.426,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "truck",
+     "b": "road",
+     "type": "supported_by",
+     "note": "",
+     "provenance": "declared_spec",
+     "confidence": 1.0,
+     "geom_check": {
+      "consistent": false,
+      "metric": {
+       "x_overlap": 1.0,
+       "gap": 44.0
+      }
+     }
+    }
+   ],
+   "occlusion": [],
+   "counts": {
+    "objects": 2,
+    "relations": 3
+   }
+  },
+  "cube_on_table": {
+   "name": "cube_on_table",
+   "W": 960,
+   "H": 540,
+   "t": 0.0,
+   "meta": {},
+   "objects": {
+    "table": {
+     "kind": "table",
+     "category": "furniture",
+     "bbox": [
+      416.0,
+      312.4,
+      544.0,
+      420.0
+     ],
+     "centroid": [
+      480.0,
+      366.2
+     ],
+     "depth": 0,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 3,
+     "hierarchy_ok": true
+    },
+    "cube": {
+     "kind": "cube",
+     "category": "object",
+     "bbox": [
+      447.0,
+      251.0,
+      513.0,
+      311.0
+     ],
+     "centroid": [
+      480.0,
+      281.0
+     ],
+     "depth": 1,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 3,
+     "hierarchy_ok": true
+    }
+   },
+   "relations": [
+    {
+     "a": "cube",
+     "b": "table",
+     "type": "above",
+     "confidence": 0.526,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "cube",
+     "b": "table",
+     "type": "supported_by",
+     "note": "",
+     "provenance": "declared_spec",
+     "confidence": 1.0,
+     "geom_check": {
+      "consistent": true,
+      "metric": {
+       "x_overlap": 1.0,
+       "gap": 1.4
+      }
+     }
+    },
+    {
+     "a": "table",
+     "b": "cube",
+     "type": "near",
+     "confidence": 0.648,
+     "provenance": "inferred_bbox"
+    }
+   ],
+   "occlusion": [],
+   "counts": {
+    "objects": 2,
+    "relations": 3
+   }
+  },
+  "person_behind_building": {
+   "name": "person_behind_building",
+   "W": 960,
+   "H": 540,
+   "t": 0.0,
+   "meta": {},
+   "objects": {
+    "building": {
+     "kind": "building",
+     "category": "structure",
+     "bbox": [
+      564.8,
+      182.0,
+      635.2,
+      380.0
+     ],
+     "centroid": [
+      600.0,
+      281.0
+     ],
+     "depth": 1,
+     "pose": null,
+     "visible": true,
+     "provenance": "constructed",
+     "components": 6,
+     "hierarchy_ok": true
+    },
+    "pedestrian": {
+     "kind": "human",
+     "category": "person",
+     "bbox": [
+      561.5,
+      332.7,
+      582.5,
+      390.0
+     ],
+     "centroid": [
+      572.0,
+      361.4
+     ],
+     "depth": 0,
+     "pose": "walk",
+     "visible": true,
+     "provenance": "constructed",
+     "components": 6,
+     "hierarchy_ok": true
+    }
+   },
+   "relations": [
+    {
+     "a": "building",
+     "b": "pedestrian",
+     "type": "near",
+     "confidence": 0.649,
+     "provenance": "inferred_bbox"
+    },
+    {
+     "a": "building",
+     "b": "pedestrian",
+     "type": "overlaps",
+     "confidence": 1.0,
+     "provenance": "inferred_bbox"
+    }
+   ],
+   "occlusion": [
+    {
+     "occluder": "building",
+     "occluded": "pedestrian",
+     "frac": 0.697
+    }
+   ],
+   "counts": {
+    "objects": 2,
+    "relations": 2
+   }
+  }
+ },
+ "temporal": {
+  "frames": 12,
+  "tracks": {
+   "road": {
+    "kind": "road",
+    "frames": 5,
+    "velocity": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "direction": null
+   },
+   "truck": {
+    "kind": "vehicle",
+    "frames": 5,
+    "velocity": [
+     90.0,
+     0.0
+    ],
+    "speed": 90.0,
+    "direction": [
+     1.0,
+     0.0
+    ]
+   },
+   "building": {
+    "kind": "building",
+    "frames": 9,
+    "velocity": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "direction": [
+     -0.999,
+     -0.041
+    ]
+   },
+   "branch": {
+    "kind": "branch",
+    "frames": 3,
+    "velocity": [
+     0.0,
+     0.0
+    ],
+    "speed": 0.0,
+    "direction": null
+   },
+   "bird": {
+    "kind": "bird",
+    "frames": 3,
+    "velocity": [
+     -70.0,
+     -30.0
+    ],
+    "speed": 76.16,
+    "direction": [
+     -0.919,
+     -0.394
+    ]
+   },
+   "pedestrian": {
+    "kind": "human",
+    "frames": 4,
+    "velocity": [
+     120.0,
+     0.0
+    ],
+    "speed": 120.0,
+    "direction": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "events": [
+   {
+    "t": 0.0,
+    "type": "appearance",
+    "oid": "road"
+   },
+   {
+    "t": 0.0,
+    "type": "appearance",
+    "oid": "truck"
+   },
+   {
+    "t": 0.0,
+    "type": "appearance",
+    "oid": "building"
+   },
+   {
+    "t": 5.0,
+    "type": "appearance",
+    "oid": "branch"
+   },
+   {
+    "t": 5.0,
+    "type": "appearance",
+    "oid": "bird"
+   },
+   {
+    "t": 5.0,
+    "type": "disappearance",
+    "oid": "road"
+   },
+   {
+    "t": 5.0,
+    "type": "disappearance",
+    "oid": "truck"
+   },
+   {
+    "t": 5.0,
+    "type": "disappearance",
+    "oid": "building"
+   },
+   {
+    "t": 8.0,
+    "type": "appearance",
+    "oid": "building"
+   },
+   {
+    "t": 8.0,
+    "type": "appearance",
+    "oid": "pedestrian"
+   },
+   {
+    "t": 8.0,
+    "type": "disappearance",
+    "oid": "branch"
+   },
+   {
+    "t": 8.0,
+    "type": "disappearance",
+    "oid": "bird"
+   }
+  ],
+  "transitions": [
+   {
+    "between": [
+     0,
+     1
+    ],
+    "t": 1.0,
+    "mean_disp": 30.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     1,
+     2
+    ],
+    "t": 2.0,
+    "mean_disp": 30.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     2,
+     3
+    ],
+    "t": 3.0,
+    "mean_disp": 30.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     3,
+     4
+    ],
+    "t": 4.0,
+    "mean_disp": 30.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     4,
+     5
+    ],
+    "t": 5.0,
+    "mean_disp": 0.0,
+    "set_change": 5,
+    "kind": "cut"
+   },
+   {
+    "between": [
+     5,
+     6
+    ],
+    "t": 6.0,
+    "mean_disp": 38.1,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     6,
+     7
+    ],
+    "t": 7.0,
+    "mean_disp": 38.1,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     7,
+     8
+    ],
+    "t": 8.0,
+    "mean_disp": 0.0,
+    "set_change": 4,
+    "kind": "cut"
+   },
+   {
+    "between": [
+     8,
+     9
+    ],
+    "t": 9.0,
+    "mean_disp": 35.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     9,
+     10
+    ],
+    "t": 10.0,
+    "mean_disp": 50.0,
+    "set_change": 0,
+    "kind": "whip"
+   },
+   {
+    "between": [
+     10,
+     11
+    ],
+    "t": 11.0,
+    "mean_disp": 60.0,
+    "set_change": 0,
+    "kind": "whip"
+   }
+  ]
+ },
+ "cinema": null,
+ "integration": {
+  "vision_server": {
+   "ok": true,
+   "service": "vision",
+   "backend": "pollinations+procedural"
+  },
+  "cinema": {
+   "scene_idx": 1,
+   "beat": "danger",
+   "env": "forest",
+   "figures": [
+    {
+     "oid": "cine_fig_0",
+     "pose": "walk",
+     "bbox": [
+      352,
+      304,
+      378,
+      370
+     ]
+    },
+    {
+     "oid": "cine_fig_1",
+     "pose": "stand",
+     "bbox": [
+      583,
+      349,
+      608,
+      400
+     ]
+    }
+   ],
+   "screenplay": "a courier races through the neon city at dusk \u2014 a forest-noir short in 3 scenes.",
+   "relations": 2
+  },
+  "foundry": "mesh.emit ok",
+  "orchestrator": {
+   "ok": true,
+   "service": "orchestrator",
+   "schema": 1
+  }
+ },
+ "acceptance": {
+  "generated": 1795768215.951055,
+  "module": "vworld",
+  "tests": [
+   {
+    "name": "s1_declared_supported_by",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s1_no_false_above",
+    "pass": true,
+    "detail": "whole-object above correctly absent: []",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s1_geom_consistent",
+    "pass": true,
+    "detail": "{'consistent': True, 'metric': {'x_overlap': 1.0, 'gap': 2.0}}",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s1_contact_overlap",
+    "pass": true,
+    "detail": "bbox contact/near inferred",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s2_declared_attached",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s2_geom_overlap",
+    "pass": true,
+    "detail": "rider bbox intersects bike bbox",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s2_road_supported",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s3_above_road",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s3_supported_declared",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s4_supported_by",
+    "pass": true,
+    "detail": "",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s4_geom_supported",
+    "pass": true,
+    "detail": "inferred supported_by from bbox contact (raw inference, pre-merge)",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s5_occlusion_detected",
+    "pass": true,
+    "detail": "[{'occluder': 'building', 'occluded': 'pedestrian', 'frac': 0.697}]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "s5_no_invented_behind",
+    "pass": true,
+    "detail": "behind is not a scene-graph relation type; none emitted",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t1_identity_tracked",
+    "pass": true,
+    "detail": "frames=5",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t2_velocity_positive_x",
+    "pass": true,
+    "detail": "velocity=[90.0, 0.0]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t3_direction_unit",
+    "pass": true,
+    "detail": "dir=[1.0, 0.0]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t4_moving_toward_building",
+    "pass": true,
+    "detail": "[{'a': 'truck', 'b': 'road', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}, {'a': 'truck', 'b': 'building', 'type': 'moving_toward', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t5_moving_away_from_branch",
+    "pass": true,
+    "detail": "[{'a': 'bird', 'b': 'branch', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t6_occlusion_varies",
+    "pass": true,
+    "detail": "occlusion counts=[0, 0, 1, 0]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "t7_transition_detected",
+    "pass": true,
+    "detail": "11 transitions",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v1_object_ids",
+    "pass": true,
+    "detail": "oids match construction metadata",
+    "status": "EXECUTION_PASS"
+   },
+   {
+    "name": "v2_bbox_accuracy",
+    "pass": true,
+    "detail": "stored=(670.6, 231.19999999999996, 729.4000000000001, 274.4) recomputed=(670.6, 231.19999999999996, 729.4000000000001, 274.4)",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v3_declared_provenance",
+    "pass": true,
+    "detail": "5 declared rels",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v4_hierarchy_integrity",
+    "pass": true,
+    "detail": "all scene objects pass vstruct.validate",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v5_transform_chain",
+    "pass": true,
+    "detail": "head world pos=(713.8000000000001, 246.79999999999998) (bird centroid=(700.0, 252.79999999999995))",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v6_track_monotonic",
+    "pass": true,
+    "detail": "xs=[200.0, 290.0, 380.0, 470.0, 560.0]",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v7_temporal_consistent",
+    "pass": true,
+    "detail": "direction aligns with net displacement",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v8_status_separation",
+    "pass": true,
+    "detail": "eval fail != exec fail",
+    "status": "EVALUATION_PASS"
+   },
+   {
+    "name": "v9_semantic_unavailable",
+    "pass": true,
+    "detail": "no neural recognition; semantic labels = construction metadata only",
+    "status": "UNAVAILABLE"
+   },
+   {
+    "name": "i1_cinema_integration",
+    "pass": true,
+    "detail": "scene 'danger' env=forest figs=2",
+    "status": "EVALUATION_PASS"
+   }
+  ],
+  "pass": true,
+  "passed": 30,
+  "total": 30,
+  "statuses": {
+   "EXECUTION_PASS": 1,
+   "EVALUATION_PASS": 28,
+   "EVALUATION_FAIL": 0,
+   "HUMAN_REVIEW": 0,
+   "UNAVAILABLE": 1
+  }
+ }
+}

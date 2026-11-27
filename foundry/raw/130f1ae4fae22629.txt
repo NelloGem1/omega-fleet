@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "531423617208f7e6", "status": "verified", "results": {"531423617208f7e6:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "531423617208f7e6:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

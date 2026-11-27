@@ -1,0 +1,82 @@
+{
+ "extract": {
+  "documents": 43,
+  "records": 273,
+  "relationships": 5526,
+  "extraction_failures": [],
+  "by_class": {
+   "CORRECTION": 5,
+   "EXPERIMENT": 27,
+   "FAILURE": 47,
+   "FORMAL_PROOF": 6,
+   "HYPOTHESIS": 12,
+   "OBSERVATION": 127,
+   "RESULT": 8,
+   "SOLUTION": 41
+  },
+  "by_domain": {
+   "advml": 15,
+   "ai_network": 4,
+   "bio": 20,
+   "cs": 21,
+   "formal": 10,
+   "general": 22,
+   "lean": 8,
+   "math": 24,
+   "ml": 21,
+   "movie_moments": 44,
+   "physics": 15,
+   "scene_craft": 10,
+   "social": 22,
+   "stats": 23,
+   "visual_lab": 6,
+   "vit": 8
+  }
+ },
+ "tests": {
+  "passed": 8,
+  "total": 8,
+  "tests": [
+   {
+    "test": "1_search_failed_experiment",
+    "pass": true,
+    "detail": "4 FAILURE records; e.g. Lesson"
+   },
+   {
+    "test": "2_retrieve_source",
+    "pass": true,
+    "detail": "advml/REPORT.md sha256=e338a6ebc13f4b1e..."
+   },
+   {
+    "test": "3_find_correction",
+    "pass": true,
+    "detail": "6 correction links from Lesson"
+   },
+   {
+    "test": "4_related_experiments",
+    "pass": true,
+    "detail": "10 related records"
+   },
+   {
+    "test": "5_distinguish_status",
+    "pass": true,
+    "detail": "HYPOTHESIS=12 RESULT=8 unverified-flagged=0"
+   },
+   {
+    "test": "6_lean_proof_source",
+    "pass": true,
+    "detail": "The Prime Sieve, Level 2 \u2014 mod 210 @ lean/PrimeSieve210.lean"
+   },
+   {
+    "test": "7_trace_provenance",
+    "pass": true,
+    "detail": "repo=omega-ai-network path=advml/REPORT.md kid=61f2d0bce236196f"
+   },
+   {
+    "test": "8_fts_keyword",
+    "pass": true,
+    "detail": "21 hits for \"adversarial\""
+   }
+  ]
+ }
+}

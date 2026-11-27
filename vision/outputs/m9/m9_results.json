@@ -1,0 +1,139 @@
+{
+ "total": 8,
+ "passed": 8,
+ "results": [
+  {
+   "test": "F1_red_circle",
+   "status": "PASS",
+   "file": "f1_circle.png",
+   "eval_status": "PASS",
+   "eval": {
+    "file": "f1_circle.png",
+    "dims": [
+     960,
+     540
+    ],
+    "objects": {
+     "circle": {
+      "count": 1,
+      "frac": 0.0739,
+      "centroid": [
+       0.5,
+       0.5
+      ],
+      "count_ok": true,
+      "frac_ok": true
+     }
+    },
+    "relations": [],
+    "failures": [],
+    "status": "PASS",
+    "note": "centroid/blob metrics are approximate; ambiguous counts -> HUMAN_REVIEW"
+   },
+   "ms": 81
+  },
+  {
+   "test": "F2_blue_cube_perspective",
+   "status": "PASS",
+   "file": "f2_cube_persp.png",
+   "eval_status": "HUMAN_REVIEW",
+   "ms": 360
+  },
+  {
+   "test": "F3_bird_components",
+   "status": "PASS",
+   "file": "f3_bird.png",
+   "components": [
+    "body",
+    "head",
+    "wing",
+    "beak",
+    "eye"
+   ],
+   "ms": 8
+  },
+  {
+   "test": "F4_human_figure",
+   "status": "PASS",
+   "file": "f4_human.png",
+   "components": [
+    "head",
+    "torso",
+    "2 arms",
+    "2 legs"
+   ],
+   "ms": 9
+  },
+  {
+   "test": "F5_city_scene",
+   "status": "PASS",
+   "file": "f5_city.png",
+   "objects": 8,
+   "ms": 1084
+  },
+  {
+   "test": "F6_animated_object",
+   "status": "PASS",
+   "file": "f6_vehicle.mp4",
+   "duration_s": 2.5,
+   "frames": 30,
+   "pass": true,
+   "ms": 7496
+  },
+  {
+   "test": "F7_reconstruct_reference",
+   "status": "PASS",
+   "file": "f7_reference.png",
+   "spec": {
+    "objects": [
+     {
+      "name": "red_circle",
+      "color": "#e02424",
+      "expect_single": true
+     },
+     {
+      "name": "blue_square",
+      "color": "#3a6fd8",
+      "expect_single": true
+     }
+    ],
+    "relations": [
+     {
+      "a": "red_circle",
+      "b": "blue_square",
+      "rel": "above"
+     }
+    ]
+   },
+   "eval_status": "PASS",
+   "relations": [
+    {
+     "a": "red_circle",
+     "b": "blue_square",
+     "rel": "above",
+     "pass": true,
+     "dx": 0.001,
+     "dy": 0.391
+    }
+   ],
+   "ms": 128
+  },
+  {
+   "test": "F8_compare_images",
+   "status": "PASS",
+   "file_a": "f1_circle.png",
+   "file_b": "f2_cube_persp.png",
+   "diff_pixels": 518400,
+   "diff_frac": 1.0,
+   "diff_bbox": [
+    0,
+    0,
+    959,
+    539
+   ],
+   "mean_abs_diff": 159.29,
+   "interpretation": "images differ in ~100.0% of pixels; bbox localizes change region",
+   "ms": 119
+  }
+ ]
+}

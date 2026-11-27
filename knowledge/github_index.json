@@ -1,0 +1,108 @@
+{
+  "index_version": "1.0",
+  "generated": "2026-11-28",
+  "audit_method": "gh api repo enumeration + recursive git tree + README/REPORT extraction. Read-only. No repos modified.",
+  "account": "NelloGem1 (gh auth: repo, gist, read:org, delete_repo scopes)",
+  "repos": [
+    {
+      "repo": "NelloGem1/omega-ai-network",
+      "url": "https://github.com/NelloGem1/omega-ai-network",
+      "description": "Experiment Vault — everything built with Devin. Lean 4 prime theorems, Prime Discovery video pipeline, RSA crypto, crypto+cert research, YouTube automation, science labs.",
+      "language": "Python, Lean 4, JavaScript, HTML",
+      "size_mb": 553,
+      "license": "NONE — no LICENSE file. All rights reserved by default; treat as proprietary.",
+      "entries": [
+        {"path": "README.md", "topic": "meta", "concepts": ["experiment vault", "manifest", "restore guide"], "verification": "doc"},
+        {"path": "MANIFEST.md", "topic": "meta", "concepts": ["published vs private inventory"], "verification": "doc"},
+        {"path": "RESTORE.md", "topic": "ops", "concepts": ["rebuild guide", "secrets checklist"], "verification": "doc"},
+        {"path": "ai_network/", "topic": "AI", "concepts": ["agent bus", "proofledger", "rank", "protocol", "agents"], "deps": ["sqlite"], "verification": "code present; partially duplicated under ai_network/ai_network/", "notes": "bus.db/proofledger.db binaries committed"},
+        {"path": "science/lab/formal/lean_lab/", "topic": "mathematics", "concepts": ["Lean 4 project", "prime theorems", "FormalLab modules", "lake build artifacts (.olean)"], "deps": ["Lean toolchain"], "verification": "lakefile.olean.trace present = project was built; NO mathlib package — own modules only"},
+        {"path": "lean_lab/LeanLab/", "topic": "mathematics", "concepts": ["PrimeSieve.lean", "GapClaims.lean", "PrimeDigits.lean", "Basic/Check/More"], "verification": "sources present, standalone (no lakefile at this level)"},
+        {"path": "science/lab/advml/", "topic": "ML/adversarial", "concepts": ["MNIST adversarial examples", "FGSM/PGD autopsy", "eval_strong", "results json + logs"], "deps": ["numpy (implied)", "MNIST raw data committed"], "verification": "reports + autopsy_verify.py + results*.json"},
+        {"path": "science/lab/{bio,cs,math,ml,physics,social,stats,vit}/", "topic": "science", "concepts": ["experiment reports", "autopsies", "corrections", "per-domain labs"], "verification": "REPORT.md + AUTOPSY.md + CORRECTIONS.md per domain — honest self-correction culture"},
+        {"path": "science/data-collection/lab/", "topic": "CS/data-science", "concepts": ["sorting/BST/hashtable/DP/graph/stringmatch/BigO benchmark suite", "exp1-7 csv+logs"], "verification": "code + measured csv outputs"},
+        {"path": "crypto_research/", "topic": "cryptography", "concepts": ["RSA", "folder-lock", "~20k words research"], "verification": "research docs + code"},
+        {"path": "cyber_knowledge/", "topic": "cybersecurity", "concepts": ["knowledge base"], "verification": "docs"},
+        {"path": "websec/", "topic": "cybersecurity", "concepts": ["battle reports", "lab app", "bounty ops", "MONZO_CORS_REPORT"], "verification": "audit reports present"},
+        {"path": "compress_lab/", "topic": "engineering", "concepts": ["compression experiments"], "verification": "REPORT.html"},
+        {"path": "visual_lab/", "topic": "computer vision", "concepts": ["visual experiments"], "verification": "code present"},
+        {"path": "prime_video/", "topic": "video generation", "concepts": ["Prime Discovery video pipeline", "slides"], "verification": "pipeline code; fleet cinema engine descends from this lineage"},
+        {"path": "autonomous_purchasing/", "topic": "AI agents", "concepts": ["alloc core", "architecture doc"], "verification": "ARCHITECTURE.md"},
+        {"path": "downloads_archive/", "topic": "meta", "concepts": ["encrypted .enc files (GapClaims.lean.txt.enc etc.)", "admin scripts"], "verification": "contents encrypted — NOT readable; excluded from index"},
+        {"path": "learning-library/ + learning_archive/", "topic": "education", "concepts": ["learning system", "DESIGN.md"], "verification": "docs"},
+        {"path": "os_catalog/, polyglot/, youtube_tool_scripts/, guides/", "topic": "tooling", "concepts": ["OS catalog", "polyglot code", "YT automation", "tool guides"], "verification": "code+docs"}
+      ]
+    },
+    {
+      "repo": "NelloGem1/scene-forge",
+      "url": "https://github.com/NelloGem1/scene-forge",
+      "description": "Prompt-to-video scene pipeline. Image vault of 784 webp assets (already ingested into Vision dataset).",
+      "language": "Python",
+      "size_mb": 66,
+      "license": "NONE",
+      "entries": [
+        {"path": "scene_forge.py", "topic": "video generation", "concepts": ["scene construction", "prompt-to-video"], "verification": "code; ancestor of fleet cinema engine"},
+        {"path": "SCENE_CRAFT.md", "topic": "cinematography", "concepts": ["shot taxonomy: ECU/CU/MS/WS/EWS", "angle/lens/move/duration axes", "frame-by-frame dossier"], "verification": "structured doc — extracted into knowledge"},
+        {"path": "vault/ (784 webp)", "topic": "image dataset", "concepts": ["visual asset library"], "verification": "ingested into vision/image_dataset/raw (787 total), train_eligible=0 per policy"},
+        {"path": "dna/, image_vault.py, fetch_footage.py, fetch_stock.py", "topic": "asset pipeline", "concepts": ["scene DNA records", "stock footage fetch"], "verification": "code"}
+      ]
+    },
+    {
+      "repo": "NelloGem1/movie-moments-studio",
+      "url": "https://github.com/NelloGem1/movie-moments-studio",
+      "description": "Video factory — whisper transcription, emotional analysis, avatar/short-video builders, batch editing.",
+      "language": "Python, shell",
+      "size_mb": 99,
+      "license": "NONE",
+      "entries": [
+        {"path": "EMOTIONAL_ANALYSIS.md + assets/EMOTIONAL_ANALYSIS.md", "topic": "affective computing", "concepts": ["emotion triggers", "viewer engagement psychology", "sound design analysis"], "verification": "detailed analysis doc of reference short"},
+        {"path": "assets/ (build_avatar*.py, analyze_short*.py, batch_edits.py, whisper caches)", "topic": "video/audio processing", "concepts": ["avatar scene builder", "whisper STT", "batch edit pipeline", "thumbnail generation"], "deps": ["whisper", "ffmpeg"], "verification": "code + intermediate assets committed"},
+        {"path": "AGENTS.md", "topic": "meta", "concepts": ["agent operating notes"], "verification": "doc"}
+      ]
+    },
+    {
+      "repo": "NelloGem1/omega-deck",
+      "url": "https://github.com/NelloGem1/omega-deck",
+      "description": "Ops deck + academy — 130+ HTML security learning modules, pentest playbooks, crypto/cert guides.",
+      "language": "HTML, Python",
+      "size_mb": 0.77,
+      "license": "NONE",
+      "entries": [
+        {"path": "academy/ (00-49+ HTML modules)", "topic": "cybersecurity education", "concepts": ["web vulns", "flask security", "race/logic", "juice-shop solves", "docker/lab setup", "CLI toolkit", "crypto theory+applied+advanced", "certificates free/other", "GPG/veracrypt/cryptomator/keepassxc/bitwarden/hashcat/network/tor/PKI guides"], "verification": "structured curriculum; mirrors fleet Downloads/Learning vault"},
+        {"path": "README.md", "topic": "meta", "concepts": ["deck overview"], "verification": "doc"}
+      ]
+    },
+    {
+      "repo": "NelloGem1/simscale-bug-bounty-recon",
+      "url": "https://github.com/NelloGem1/simscale-bug-bounty-recon",
+      "description": "Bug bounty recon data — SimScale API surface map.",
+      "language": "none (data/docs)",
+      "size_mb": 1.6,
+      "license": "NONE",
+      "entries": [
+        {"path": "SIMSCALE_RECON.md", "topic": "cybersecurity", "concepts": ["attack surface mapping", "HAL+JSON Spring API", "136 endpoints", "two-account authz testing", "bug bounty methodology"], "verification": "report — negative result honestly recorded (no vuln found, authz held)"},
+        {"path": "simscale_openapi.json", "topic": "API spec", "concepts": ["full OpenAPI spec captured"], "verification": "data artifact"},
+        {"path": "dash.js", "topic": "recon artifact", "concepts": ["SPA bundle analysis output"], "verification": "data artifact"}
+      ]
+    },
+    {
+      "repo": "NelloGem1/prime-visual-proof",
+      "url": "https://github.com/NelloGem1/prime-visual-proof",
+      "description": "Prime number visual proofs — interactive HTML.",
+      "language": "HTML",
+      "size_mb": 0.03,
+      "license": "NONE",
+      "entries": [
+        {"path": "index.html, verify.html", "topic": "mathematics/visualization", "concepts": ["prime visual proofs", "interactive verification"], "verification": "self-contained HTML; feeds prime_video lineage"}
+      ]
+    }
+  ],
+  "cross_repo_findings": {
+    "licenses": "NO repo has a LICENSE file. Default copyright applies — personal use fine, redistribution not. Flag before any public reuse.",
+    "secrets": "README claims zero secrets; .enc files in downloads_archive are encrypted blobs — contents unknown, excluded.",
+    "fleet_overlap": "scene-forge vault already in Vision dataset; cinema engine descends from prime_video lineage; omega-deck academy mirrors local Learning vault; ai_network bus/proofledger conceptually prefigures fleet orchestrator+mesh.",
+    "verification_culture": "science/lab REPORT+AUTOPSY+CORRECTIONS pattern = honest self-correction; SIMSCALE_RECON records a clean negative result."
+  },
+  "topics_covered": ["AI", "ML", "deep learning (adversarial)", "computer vision", "image generation (pipeline, not model)", "video generation", "mathematics (Lean 4)", "physics", "engineering", "programming", "cybersecurity", "data science"],
+  "topics_missing": ["diffusion model implementations", "transformer architectures", "VAE", "LoRA code", "image captioning", "object detection models", "segmentation"]
+}

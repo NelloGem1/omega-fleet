@@ -1,0 +1,408 @@
+{
+ "audit": "creative-intelligence-v1",
+ "date": "2026-11-28",
+ "film": "prod-last-broadcast",
+ "repro": "prod-repro-audit",
+ "hashes": "bf39432fb1ed061cdc0a0502f68320e2f9354447e98ce8b6bbe6ba9f571f8abd *cinema/renders/prod-last-broadcast/movie_graded.mp4\n4210ab4a431e83f59dbac7d30be71505a6f6e6b59b9107fec1a85b7f1ea7b1ae *cinema/renders/prod-repro-audit/movie_graded.mp4\n",
+ "agents": {
+  "cd_proposal.json": {
+   "agent": "creative-director",
+   "role": "propose film concept->screenplay",
+   "concept": "the last broadcast \u2014 a retired deep-space relay AI sends its final transmission before silent deorbit",
+   "seed": 7,
+   "n_scenes": 8,
+   "screenplay": {
+    "logline": "the last broadcast \u2014 a retired deep-space relay AI sends its final transmission before silent deorbit \u2014 a forest-noir short in 8 scenes.",
+    "genre": "forest",
+    "characters": [
+     {
+      "name": "the keeper",
+      "desc": "steady, protective, few words",
+      "col": "#a8ffd8",
+      "pose": "stand"
+     },
+     {
+      "name": "the wanderer",
+      "desc": "quiet, observant, carrying an old map",
+      "col": "#e8e8ff",
+      "pose": "stand"
+     }
+    ],
+    "acts": [
+     {
+      "name": "I",
+      "scenes": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "II",
+      "scenes": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "III",
+      "scenes": [
+       6,
+       7
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "idx": 0,
+      "act": "I",
+      "beat": "discovery",
+      "title": "DISCOVERY \u2014 SCENE 1",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pull-back",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 113,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "Follow the light."
+       }
+      ],
+      "narration": "In the distance, something moves."
+     },
+     {
+      "idx": 1,
+      "act": "I",
+      "beat": "danger",
+      "title": "DANGER \u2014 SCENE 2",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pan-right",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 115,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the wanderer",
+        "text": "The signal is closer than it looks."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 2,
+      "act": "I",
+      "beat": "alliance",
+      "title": "ALLIANCE \u2014 SCENE 3",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pull-back",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 113,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "I saw it move between the buildings."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 3,
+      "act": "II",
+      "beat": "escape",
+      "title": "ESCAPE \u2014 SCENE 4",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pull-back",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 118,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "We don't have much time."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 4,
+      "act": "II",
+      "beat": "discovery",
+      "title": "DISCOVERY \u2014 SCENE 5",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pull-back",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 121,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "If this fails, there is no second chance."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 5,
+      "act": "II",
+      "beat": "danger",
+      "title": "DANGER \u2014 SCENE 6",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "static",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 145,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "Follow the light."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 6,
+      "act": "III",
+      "beat": "alliance",
+      "title": "ALLIANCE \u2014 SCENE 7",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pull-back",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 137,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the keeper",
+        "text": "We begin at dawn."
+       }
+      ],
+      "narration": ""
+     },
+     {
+      "idx": 7,
+      "act": "III",
+      "beat": "escape",
+      "title": "ESCAPE \u2014 SCENE 8",
+      "env": "forest",
+      "palette": "forest",
+      "camera": "pan-left",
+      "duration": 7.5,
+      "figures": [
+       {
+        "x": 364.8,
+        "y": 349,
+        "s": 125,
+        "col": "#a8ffd8",
+        "pose": "stand"
+       },
+       {
+        "x": 595.2,
+        "y": 353,
+        "s": 100,
+        "col": "#e8e8ff",
+        "pose": "stand"
+       }
+      ],
+      "dialogue": [
+       {
+        "speaker": "the wanderer",
+        "text": "Follow the light."
+       }
+      ],
+      "narration": "Every frame is a decision. Every cut is a sentence."
+     }
+    ]
+   },
+   "claims": [
+    "8 scenes x 7.5s = 60.0s target",
+    "genre auto-matched: forest",
+    "characters: the keeper, the wanderer"
+   ],
+   "known_weaknesses": [
+    "template dialogue (no LLM)",
+    "archetype pool of 4",
+    "genre match is keyword-based"
+   ],
+   "execution_ms": 1
+  },
+  "ir_review.json": {
+   "agent": "independent-reviewer",
+   "role": "adversarial evidence check",
+   "claims_tested": {
+    "duration_60.083": true,
+    "video_720_frames": true,
+    "video_12fps": true,
+    "resolution_960x540": true,
+    "codec_h264": true,
+    "audio_aac": true,
+    "file_size_500962": true
+   },
+   "blackdetect_hits": [
+    "[Parsed_blackdetect_0 @ 000001f1f8201840] black_start:22.583333 black_end:30.083333 black_duration:7.5",
+    "[Parsed_blackdetect_0 @ 000001f1f8201840] black_start:59 black_end:60 black_duration:1"
+   ],
+   "blackdetect_note": "d=0.4s threshold; earlier QA used different params",
+   "frame_count_on_disk": 720,
+   "integrity": {
+    "sha256": "bf39432fb1ed061cdc0a0502f68320e2f9354447e98ce8b6bbe6ba9f571f8abd"
+   },
+   "disputes": [],
+   "verified": [
+    "duration_60.083 OK",
+    "video_720_frames OK",
+    "video_12fps OK",
+    "resolution_960x540 OK",
+    "codec_h264 OK",
+    "audio_aac OK",
+    "file_size_500962 OK"
+   ],
+   "execution_ms": 402,
+   "mean_luma_yavg": 4.27,
+   "luma_verdict": "CRITICALLY DARK \u2014 active-area mean <5/255; watchability failure",
+   "luma_method": "PIL mean of sampled storyboard frames (every ~7.5s)"
+  },
+  "td_feasibility.json": {
+   "agent": "technical-director",
+   "role": "feasibility + risk assessment",
+   "verdict": "FEASIBLE_WITH_CONDITIONS",
+   "findings": {
+    "renderer": "PIL procedural: palettes, parallax skyline, figure(), camera transforms",
+    "fps_capable": true,
+    "has_physics_engine": false,
+    "has_neural_video_model": false,
+    "ffmpeg": true,
+    "ffprobe": true,
+    "est_frames": 720.0,
+    "est_render_min": 0.6
+   },
+   "risks": [
+    "edge-tts requires network; failure -> silent scene risk",
+    "no GPU: runtime bounded by CPU PIL rendering",
+    "duration override (7.5s flat) bypasses story() natural pacing",
+    "noir/forest palettes render near-black (mean luma ~4/255) \u2014 visibility risk"
+   ],
+   "conditions": [
+    "keep scenes <=8",
+    "expect ~2min render",
+    "verify audio stream non-silent",
+    "post-render luma check recommended"
+   ],
+   "execution_ms": 260
+  }
+ },
+ "findings": [
+  "720 frames on disk (log said 576 \u2014 corrected)",
+  "decoded 721 frames vs nb_frames 720",
+  "mean luma ~4.2/255 critically dark",
+  "blackdetect 7.5s scene + 1.17s tail",
+  "reproduction bit-identical frames",
+  "prod-last-broadcast NOT in cinema.db (bypass record)"
+ ]
+}

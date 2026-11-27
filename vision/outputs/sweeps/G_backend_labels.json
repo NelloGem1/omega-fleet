@@ -1,0 +1,289 @@
+{
+ "id": "sweep-1de3d2d5d0",
+ "prompt": "a red circle on white",
+ "spec": {
+  "objects": [
+   {
+    "type": "circle",
+    "color": "red",
+    "count": 1
+   }
+  ],
+  "background": "white"
+ },
+ "status": "done",
+ "candidates_requested": 3,
+ "candidates_generated": 3,
+ "provider_requests": 3,
+ "failed_requests": 0,
+ "seed_start": 2000,
+ "seed_step": 104729,
+ "width": 512,
+ "height": 512,
+ "backend_pref": "procedural",
+ "seed_determinism": "pollinations accepts seed param; reproducibility NOT guaranteed by provider",
+ "best": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-5f65708e4e.jpg",
+ "worst": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-20a12c041f.jpg",
+ "results": [
+  {
+   "i": 0,
+   "seed": 2000,
+   "backend": "procedural",
+   "backend_class": "PROCEDURAL_RENDERER",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-5f65708e4e.jpg",
+   "sha256": "75f3ef1e1e6116d292cf64855dd392e9f6c0688c2cc493d44d2ecba447bb069f",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      33.7,
+      35.1,
+      42.9
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 7,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": null,
+   "rank": 1
+  },
+  {
+   "i": 1,
+   "seed": 106729,
+   "backend": "procedural",
+   "backend_class": "PROCEDURAL_RENDERER",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-6c54bbf73a.jpg",
+   "sha256": "04bb403ab96904b9d7f3c43e979b5ad05adc62a2f7ad3381ed88f722fe7ddd95",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      14.8,
+      34.2,
+      51.2
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 7,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": null,
+   "rank": 2
+  },
+  {
+   "i": 2,
+   "seed": 211458,
+   "backend": "procedural",
+   "backend_class": "PROCEDURAL_RENDERER",
+   "path": "C:\\Users\\neilh\\fleet\\vision\\image_dataset\\generated\\gen-20a12c041f.jpg",
+   "sha256": "711d4d22a3f8e0347fc38834335fcf6d00e3cfeb892403ee74e63bb3b7dfbca4",
+   "score": 0.0,
+   "score_detail": {
+    "object_presence": {
+     "score": null,
+     "weight": 25,
+     "note": "no metrics"
+    },
+    "object_count": {
+     "score": 0.0,
+     "weight": 20,
+     "n": 1
+    },
+    "position": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "color_accuracy": {
+     "score": null,
+     "weight": 15,
+     "note": "no metrics"
+    },
+    "shape_accuracy": {
+     "score": 0.0,
+     "weight": 10,
+     "n": 1
+    },
+    "spatial_relationship": {
+     "score": null,
+     "weight": 10,
+     "note": "no metrics"
+    },
+    "background": {
+     "score": 0.0,
+     "weight": 5,
+     "n": 1
+    }
+   },
+   "metrics": [
+    {
+     "metric": "background",
+     "expected": "bright/white",
+     "actual": [
+      13.5,
+      19.4,
+      41.1
+     ],
+     "pass": false,
+     "confidence": 0.9,
+     "method": "border-pixel-mean",
+     "limitations": "uniform bg assumed"
+    },
+    {
+     "metric": "count:circle:red",
+     "expected": 1,
+     "actual": 6,
+     "pass": false,
+     "confidence": 0.5,
+     "method": "color-mask blob count",
+     "limitations": "blobs merge when objects touch/similar colors"
+    },
+    {
+     "metric": "shape:circle",
+     "expected": "circle",
+     "actual": "irregular",
+     "pass": false,
+     "confidence": 0.55,
+     "method": "bbox-fill heuristic",
+     "limitations": "cannot distinguish cube/3D; semantic ID impossible"
+    }
+   ],
+   "error": null,
+   "rank": 3
+  }
+ ],
+ "duration_s": 3.4,
+ "weights": {
+  "object_presence": 25,
+  "object_count": 20,
+  "position": 15,
+  "color_accuracy": 15,
+  "shape_accuracy": 10,
+  "spatial_relationship": 10,
+  "background": 5
+ },
+ "limitations": [
+  "color-mask counting merges adjacent same-color objects",
+  "shape classification is bbox heuristic, not semantic",
+  "procedural-fallback candidates are NOT neural generations",
+  "high score != verified correctness \u2014 critical failures stay visible"
+ ],
+ "ts": 1795747010.055414
+}

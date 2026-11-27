@@ -1,0 +1,19 @@
+{
+ "module": "visual-intelligence-m9",
+ "date": "2026-11-28",
+ "geo": "points/lines/polys/circles/ellipses/rects/arcs/bezier-curves/transforms/perspective-grid",
+ "objects": "10 kinds: tree bird building vehicle chair human cube_iso gear circle square",
+ "eval": "veval.eval_spatial \u2014 counts, centroids, above/below/left/right relations, HUMAN_REVIEW flag",
+ "vlm": "interface built; pollinations text-api UNAVAILABLE (402 payment / 400 no image support); fallback pixel-eval+HUMAN_REVIEW",
+ "acceptance": "outputs/m9/m9_results.json \u2014 8/8 executed, eval_status propagated",
+ "bugs_found": [
+  "eval_spatial relation sign inverted (fixed)",
+  "f1 spec min_frac too strict (spec error, not engine)",
+  "rec() masked eval FAILs (fixed to propagate)"
+ ],
+ "integration": [
+  "/api/eval_spatial",
+  "/api/vlm",
+  "orchestrator routes vision.construct/objects/eval_spatial/vlm"
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "passed": 6,
+ "total": 7,
+ "tests": [
+  {
+   "test": "A_red_circle",
+   "status": "PASS",
+   "detail": {
+    "id": "sweep-6cba9f718e",
+    "best_score": 35.0,
+    "backends": [
+     "pollinations",
+     "procedural-fallback"
+    ],
+    "wall_s": 12.5
+   }
+  },
+  {
+   "test": "B_spatial_two_object",
+   "status": "PASS",
+   "detail": {
+    "id": "sweep-299b615ce8",
+    "best": "d\\gen-fbd4a60b82.jpg",
+    "relation_metrics": [
+     {
+      "metric": "relation:circle-above-square",
+      "expected": "above",
+      "actual": {
+       "dx": -0.04,
+       "dy": 0.24
+      },
+      "pass": true,
+      "confidence": 0.6,
+      "method": "centroid geometry",
+      "limitations": "centroid!=extent; overlapping objects ambiguous"
+     },
+     {
+      "metric": "relation:circle-above-square",
+      "expected": "above",
+      "actual": {
+       "dx": -0.04,
+       "dy": 0.24
+      },
+      "pass": true,
+      "confidence": 0.6,
+      "method": "centroid geometry",
+      "limitations": "centroid!=extent; overlapping objects ambiguous"
+     }
+    ],
+    "wall_s": 7.1
+   }
+  },
+  {
+   "test": "C_blue_cube",
+   "status": "PASS",
+   "detail": {
+    "id": "sweep-1bbbe8c932",
+    "best_score": 20.0,
+    "wall_s": 6.2
+   }
+  },
+  {
+   "test": "D_three_trees",
+   "status": "PASS",
+   "detail": {
+    "id": "sweep-7c9a73f14e",
+    "tree_counts": [
+     [
+      2
+     ],
+     [
+      2
+     ],
+     [
+      2
+     ],
+     [
+      2
+     ]
+    ],
+    "wall_s": 6.2
+   }
+  },
+  {
+   "test": "E_bird_branch",
+   "status": "PASS",
+   "detail": {
+    "id": "sweep-f3db0e347b",
+    "note": "position/branch semantics likely UNVERIFIED \u2014 honest ceiling",
+    "wall_s": 7.0
+   }
+  },
+  {
+   "test": "F_failure_detection",
+   "status": "FAIL",
+   "error": "run_sweep() got multiple values for argument 'candidates'"
+  },
+  {
+   "test": "G_backend_failure_honesty",
+   "status": "PASS",
+   "detail": {
+    "classes": [
+     "PROCEDURAL_RENDERER"
+    ],
+    "all_procedural": true,
+    "id": "sweep-1de3d2d5d0",
+    "wall_s": 3.5
+   }
+  }
+ ]
+}

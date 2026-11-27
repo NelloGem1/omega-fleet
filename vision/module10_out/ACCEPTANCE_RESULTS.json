@@ -1,0 +1,196 @@
+{
+ "generated": 1795768215.951055,
+ "module": "vworld",
+ "tests": [
+  {
+   "name": "s1_declared_supported_by",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_no_false_above",
+   "pass": true,
+   "detail": "whole-object above correctly absent: []",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_geom_consistent",
+   "pass": true,
+   "detail": "{'consistent': True, 'metric': {'x_overlap': 1.0, 'gap': 2.0}}",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s1_contact_overlap",
+   "pass": true,
+   "detail": "bbox contact/near inferred",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_declared_attached",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_geom_overlap",
+   "pass": true,
+   "detail": "rider bbox intersects bike bbox",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s2_road_supported",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s3_above_road",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s3_supported_declared",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s4_supported_by",
+   "pass": true,
+   "detail": "",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s4_geom_supported",
+   "pass": true,
+   "detail": "inferred supported_by from bbox contact (raw inference, pre-merge)",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s5_occlusion_detected",
+   "pass": true,
+   "detail": "[{'occluder': 'building', 'occluded': 'pedestrian', 'frac': 0.697}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "s5_no_invented_behind",
+   "pass": true,
+   "detail": "behind is not a scene-graph relation type; none emitted",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t1_identity_tracked",
+   "pass": true,
+   "detail": "frames=5",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t2_velocity_positive_x",
+   "pass": true,
+   "detail": "velocity=[90.0, 0.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t3_direction_unit",
+   "pass": true,
+   "detail": "dir=[1.0, 0.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t4_moving_toward_building",
+   "pass": true,
+   "detail": "[{'a': 'truck', 'b': 'road', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}, {'a': 'truck', 'b': 'building', 'type': 'moving_toward', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t5_moving_away_from_branch",
+   "pass": true,
+   "detail": "[{'a': 'bird', 'b': 'branch', 'type': 'moving_away_from', 'confidence': 1.0, 'provenance': 'temporal_track'}]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t6_occlusion_varies",
+   "pass": true,
+   "detail": "occlusion counts=[0, 0, 1, 0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "t7_transition_detected",
+   "pass": true,
+   "detail": "11 transitions",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v1_object_ids",
+   "pass": true,
+   "detail": "oids match construction metadata",
+   "status": "EXECUTION_PASS"
+  },
+  {
+   "name": "v2_bbox_accuracy",
+   "pass": true,
+   "detail": "stored=(670.6, 231.19999999999996, 729.4000000000001, 274.4) recomputed=(670.6, 231.19999999999996, 729.4000000000001, 274.4)",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v3_declared_provenance",
+   "pass": true,
+   "detail": "5 declared rels",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v4_hierarchy_integrity",
+   "pass": true,
+   "detail": "all scene objects pass vstruct.validate",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v5_transform_chain",
+   "pass": true,
+   "detail": "head world pos=(713.8000000000001, 246.79999999999998) (bird centroid=(700.0, 252.79999999999995))",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v6_track_monotonic",
+   "pass": true,
+   "detail": "xs=[200.0, 290.0, 380.0, 470.0, 560.0]",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v7_temporal_consistent",
+   "pass": true,
+   "detail": "direction aligns with net displacement",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v8_status_separation",
+   "pass": true,
+   "detail": "eval fail != exec fail",
+   "status": "EVALUATION_PASS"
+  },
+  {
+   "name": "v9_semantic_unavailable",
+   "pass": true,
+   "detail": "no neural recognition; semantic labels = construction metadata only",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "name": "i1_cinema_integration",
+   "pass": true,
+   "detail": "scene 'danger' env=forest figs=2",
+   "status": "EVALUATION_PASS"
+  }
+ ],
+ "pass": true,
+ "passed": 30,
+ "total": 30,
+ "statuses": {
+  "EXECUTION_PASS": 1,
+  "EVALUATION_PASS": 28,
+  "EVALUATION_FAIL": 0,
+  "HUMAN_REVIEW": 0,
+  "UNAVAILABLE": 1
+ }
+}

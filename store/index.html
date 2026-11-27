@@ -1,0 +1,221 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Mini Store — Universal Access Economy (Simulation)</title>
+<style>
+:root{--navy:#0a0f1e;--card:#111a30;--line:#22304f;--gold:#d4af37;--ink:#eef1f8;--mut:#93a0bd;--green:#4ade80;--red:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}body{background:radial-gradient(100% 80% at 70% 0%,#101d3d,var(--navy));color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.2rem;letter-spacing:.08em}.logo b{color:var(--gold)}.navlinks a{color:var(--mut);margin-left:1.2rem;font-size:.88rem;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:2rem 5vw}
+h1{font-weight:200;font-size:2rem}h2{color:var(--gold);font-size:1.1rem;margin:1.5rem 0 .7rem}
+.sub{color:var(--mut);line-height:1.6;max-width:65ch;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem}
+.prod .emoji{font-size:2.4rem}.prod h3{margin:.5rem 0 .2rem;font-size:1.05rem}.prod .price{color:var(--gold);font-size:1.4rem;font-weight:600}
+.btn{background:var(--gold);color:#111;border:0;border-radius:8px;padding:.6rem 1.3rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
+.btn.sec{background:transparent;color:var(--gold);border:1px solid var(--gold)}.btn.sm{padding:.35rem .8rem;font-size:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem}td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:left;font-weight:300}
+th{color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.pill{padding:.15rem .65rem;border-radius:99px;font-size:.7rem;border:1px solid}
+.sim{color:var(--gold);border-color:var(--gold)}.ok{color:var(--green);border-color:var(--green)}.bad{color:var(--red);border-color:var(--red)}
+.mut{color:var(--mut);font-size:.82rem}.err{color:var(--red)}.ok2{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem;margin:1rem 0}
+footer{padding:1.5rem 5vw;color:#54607e;font-size:.78rem;border-top:1px solid var(--line);margin-top:2rem}
+</style></head><body>
+<nav><div class="logo">Ω <b>OMEGA MINI STORE</b></div><div class="navlinks" id="nav"></div></nav>
+<div class="wrap" id="app">Loading…</div>
+<footer>SIMULATION ONLY — demonstration credits, not real money or real goods. 1 credit = ₱1 demo value. No real deliveries occur.</footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav');
+const IS_REMOTE=location.hostname.includes('ts.net');
+const WAL=IS_REMOTE?`https://${location.hostname}:8909`:'http://127.0.0.1:8909';
+const SELF=location.origin;
+let TOK=localStorage.getItem('omega_tok')||null;
+let CART={},PRODS={},ME=null;
+const STAGES=['ORDER_CREATED','PAYMENT_CONFIRMED','PREPARING','READY_FOR_DELIVERY','OUT_FOR_DELIVERY','DELIVERED'];
+const EMOJI={juice:'🧃',candy:'🍬',bread:'🍞',eggs:'🥚'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(n||0).toLocaleString();
+async function api(base,p,b){
+ const opt={method:b?'POST':'GET',headers:{'Content-Type':'application/json'}};
+ if(TOK)opt.headers['Authorization']='Bearer '+TOK;
+ const r=await fetch(base+p,{...opt,body:b?JSON.stringify(b):undefined});
+ const t=await r.text();try{return{status:r.status,...JSON.parse(t)}}catch{return{status:r.status,raw:t.slice(0,200)}}}
+function shell(h){app.innerHTML=h;
+ nav.innerHTML=TOK?`<a href="#/">Store</a><a href="#/free">Free Choice</a><a href="#/collab">Collaborate</a><a href="#/orders">My Orders</a><a href="#/wallet">Wallet</a><a href="#/" id="lo">Sign out</a>`
+  :`<a href="${WAL}/#/login">Sign in</a> <a href="${WAL}/#/register">Register</a>`;
+ const lo=document.getElementById('lo');if(lo)lo.onclick=e=>{e.preventDefault();localStorage.removeItem('omega_tok');TOK=null;route()}}
+function go(h){if(location.hash===h)route();else location.hash=h}
+
+/* ---------- views ---------- */
+async function vStore(){
+ if(!TOK)return vLogin();
+ const [pr,me]=await Promise.all([api('','/api/products'),api(WAL,'/api/me')]);
+ if(me.error){localStorage.removeItem('omega_tok');TOK=null;return vLogin()}
+ ME=me;PRODS={};(pr.products||[]).forEach(p=>PRODS[p.sku]=p);
+ const paid=Object.entries(PRODS).filter(([s,p])=>!p.free_only); // free_only catalog entries stay out of the paid cart
+ const cn=Object.values(CART).reduce((a,b)=>a+b,0),ct=Object.entries(CART).reduce((a,[s,q])=>a+(PRODS[s]?PRODS[s].price*q:0),0);
+ shell(`<h1>OMEGA Mini Store</h1>
+ <p class="sub">Demonstration marketplace — prices in OMEGA credits (1cr = ₱1 demo value). Delivery: <b>FREE — SIMULATED</b>. Balance: <b>${fmt(me.available)}</b> credits · <a href="${WAL}/#/dashboard">wallet dashboard</a></p>
+ ${me.verified?'':'<p class="mut">ℹ️ Email unverified — shopping still works.</p>'}
+ <div class="grid">${paid.map(([s,p])=>`<div class="prod"><div class="emoji">${EMOJI[s]||'📦'}</div>
+  <h3>${esc(p.name)}</h3><div class="mut">${esc(p.desc)}</div>
+  <div class="price">${p.price} cr</div><div class="mut">demo stock: ${p.stock}</div>
+  <div style="margin-top:.7rem"><button class="btn sm" onclick="add('${s}')">Add to cart</button></div></div>`).join('')||'<p class="mut">Catalog unavailable.</p>'}</div>
+ <div class="card"><h2 style="margin-top:0">Cart ${cn?`(${cn} items — ${ct} cr)`:''}</h2>
+  ${cn?`<table><tr><th>Item</th><th>Qty</th><th>Price</th></tr>${Object.entries(CART).filter(([s])=>PRODS[s]).map(([s,q])=>`<tr><td>${esc(PRODS[s].name)}</td><td>${q}</td><td>${PRODS[s].price*q} cr</td></tr>`).join('')}</table>
+  <p class="mut">Delivery: FREE — SIMULATED · Total: <b>${ct} cr</b></p>
+  <button class="btn" id="co">Checkout</button> <button class="btn sec sm" id="cc">Clear</button>`:'<p class="mut">Add products above.</p>'}
+  <div id="msg"></div></div>`);
+ document.getElementById('cc')?.addEventListener('click',()=>{CART={};vStore()});
+ document.getElementById('co')?.addEventListener('click',checkout)}
+
+async function checkout(){
+ const items=Object.entries(CART).filter(([s])=>PRODS[s]).map(([sku,qty])=>({sku,qty}));
+ if(!items.length)return;
+ const idem='cart-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+ const m=document.getElementById('msg');if(m)m.innerHTML='<p class="mut">Processing…</p>';
+ const r=await api('','/api/checkout',{items,idem_key:idem});
+ if(r.order_id){CART={};vStore();
+  setTimeout(()=>{const d=document.getElementById('msg');if(d)d.innerHTML=`<p class="ok2">✅ Order <code>${r.order_id}</code> — ${r.total} cr charged · delivery FREE (simulated). <a href="#/order/${r.order_id}">Receipt →</a></p>`},50)}
+ else if(m)m.innerHTML=`<p class="err">❌ ${esc(r.error||'checkout failed')} — no credits charged.</p>`}
+
+async function vOrders(){
+ if(!TOK)return vLogin();
+ const r=await api('','/api/orders');
+ const rows=(r.orders||[]);
+ shell(`<h1>My orders</h1><div class="card">${rows.length?`<table><tr><th>Order</th><th>Status</th><th>Total</th><th>When</th><th></th></tr>${rows.map(o=>`<tr><td><code>${o.id}</code></td><td><span class="pill ${o.status==='DELIVERED'?'ok':o.status==='CANCELLED'?'bad':'sim'}">${o.status}</span></td><td>${o.total} cr</td><td class="mut">${new Date(o.created*1000).toLocaleString()}</td><td><a href="#/order/${o.id}">details</a></td></tr>`).join('')}</table>`:'<p class="mut">No orders yet. <a href="#/">← Shop</a></p>'}</div>`)}
+
+async function vOrder(oid){
+ if(!TOK)return vLogin();
+ const r=await api('','/api/orders/'+oid);const o=r.order;
+ if(!o){shell(`<p><a href="#/orders">← Orders</a></p><p class="err">Order not found.</p>`);return}
+ let items='';try{const it=JSON.parse(o.items);items=Object.entries(it).map(([s,q])=>`${q}× ${PRODS[s]?PRODS[s].name:s}`).join(', ')||o.items}catch{items=o.items}
+ const ev=(r.events||[]).map(e=>`<tr><td class="mut">${new Date(e[2]*1000).toLocaleString()}</td><td><span class="pill sim">${e[0]}</span></td><td class="mut">${esc(e[1]||'')}</td></tr>`).join('');
+ const i=STAGES.indexOf(o.status);
+ const canAdv=i>=0&&i<STAGES.length-1&&o.status!=='CANCELLED';
+ const canCxl=!['DELIVERED','CANCELLED'].includes(o.status);
+ shell(`<p><a href="#/orders">← Orders</a></p><h1>Order <code>${o.id}</code></h1>
+ <div class="card"><p>Status: <span class="pill ${o.status==='DELIVERED'?'ok':o.status==='CANCELLED'?'bad':'sim'}">${o.status}</span> · Total: <b>${o.total} cr</b> · Delivery: FREE — SIMULATED</p>
+ <p class="mut">Items: ${esc(items)} · Product: ${o.product_total}cr · Delivery: ${o.delivery_cost}cr (${o.subsidy}) · Merchant payable: ${o.merchant_payable}cr (sim)</p>
+ <div>${canAdv?`<button class="btn sm" id="adv">Advance → ${STAGES[i+1]}</button> `:''}${canCxl?`<button class="btn sec sm" id="cxl">Cancel + refund</button>`:''}</div><div id="omsg"></div></div>
+ <h2>Audit trail</h2><div class="card"><table><tr><th>Time</th><th>State</th><th>Note</th></tr>${ev}</table></div>`);
+ document.getElementById('adv')?.addEventListener('click',async()=>{await api('','/api/orders/'+oid+'/advance',{});vOrder(oid)});
+ document.getElementById('cxl')?.addEventListener('click',async()=>{if(!confirm('Cancel and refund credits?'))return;const rr=await api('','/api/orders/'+oid+'/cancel',{});vOrder(oid)})}
+
+function vWallet(){
+ if(!TOK)return vLogin();
+ api(WAL,'/api/me').then(m=>shell(`<h1>Wallet</h1><div class="card">
+ <p>Available: <b>${fmt(m.available)}</b> · Pending: ${fmt(m.pending)} · Purchased lifetime: ${fmt(m.purchased_total)} · Promo lifetime: ${fmt(m.promo_total)}</p>
+ <button class="btn sm" id="pr">Claim daily promo (10cr)</button> <a class="btn sec sm" href="${WAL}/#/history">Full ledger</a></div>`));
+ setTimeout(()=>{const b=document.getElementById('pr');if(b)b.onclick=async()=>{const r=await api(WAL,'/api/promo',{amount:10});alert(r.granted?`+${r.granted} daily promo credits`:(r.error||'failed'));vWallet()}},30)}
+
+function vLogin(){
+ shell(`<h1>OMEGA Mini Store</h1><p class="sub">Sign in with your OMEGA Wallet account — the store never sees your password. New accounts get free starter credits.</p>
+ <div class="card"><a class="btn" id="si" href="${WAL}/#/handoff?next=${encodeURIComponent(SELF)}">Sign in via OMEGA Wallet</a>
+ <p class="mut" style="margin-top:.8rem">You'll be redirected to the Wallet to authenticate, then returned here securely.</p></div>`)}
+
+async function redeemCode(code){
+ app.innerHTML='<div class="wrap"><p class="mut">Exchanging secure login code…</p></div>';
+ const r=await api('','/api/auth',{code});
+ if(r.token){TOK=r.token;localStorage.setItem('omega_tok',TOK);location.hash='#/';route()}
+ else{shell(`<h1>Login failed</h1><p class="err">${esc(r.error||'invalid or expired code')}</p><p><a href="#/">Try again</a></p>`)}}
+
+let FREESEL=[],FREEORD=null;
+async function vFree(){
+ if(!TOK)return vLogin();
+ const [pr,fo]=await Promise.all([api('','/api/products'),api('','/api/free/orders')]);
+ PRODS={};(pr.products||[]).forEach(p=>PRODS[p.sku]=p);
+ const pol=await api('','/api/free/policy');
+ const mine=(fo.orders||[])[0];
+ const freeCat=Object.keys(PRODS); // Free Choice catalog = full catalog (4 products)
+ shell(`<h1>Free Choice — pick any 2 of ${freeCat.length}</h1>
+ <p class="sub"><b>CHOOSE ANY TWO OF THE ${freeCat.length} FREE PRODUCTS.</b> All ${freeCat.length} are FREE — ₱0.00, zero credits deducted. OMEGA covers product+delivery cost <i>if verified resources exist</i>; otherwise your order waits in RESOURCE_PENDING — you are never charged.</p>
+ <div class="card" style="border-color:var(--gold)"><span style="color:var(--gold);font-size:.8rem;letter-spacing:.06em">🥚 FOURTH PRODUCT PROPOSED BY CHATGPT — COLLABORATIVE CONTRIBUTION TO OMEGA. Catalog entry only: no physical inventory or delivery is claimed for Eggs.</span></div>
+ <div class="card"><h2 style="margin-top:0">Selection: <span id="cnt">${FREESEL.length} / ${freeCat.length} SELECTED</span> <span class="mut">(max 2)</span></h2>
+ <div class="grid">${freeCat.map(s=>{const p=PRODS[s]||{};const on=FREESEL.includes(s);
+  return `<div class="prod" style="border-color:${on?'var(--gold)':'var(--line)'};cursor:pointer" onclick="fsel('${s}')">
+  <div class="emoji">${EMOJI[s]||'📦'}</div><h3>${esc(p.name||s)}</h3>
+  <div class="price" style="color:var(--green)">FREE</div><div class="mut">${on?'✓ selected':'tap to select'}</div></div>`}).join('')}</div>
+ <div id="fdel" style="margin-top:1rem"></div><div id="fmsg"></div></div>
+ ${mine?`<div class="card"><h2 style="margin-top:0">Your latest free order</h2><p><code>${mine.id}</code> — <span class="pill ${mine.status==='DELIVERED'?'ok':mine.status==='CANCELLED'?'bad':'sim'}">${mine.status}</span> · est. cost ${mine.cost_estimate} (OMEGA-side) · <a href="#/">paid orders</a></p></div>`:''}`);
+ maybeInjectForm()}
+window.fsel=async s=>{const i=FREESEL.indexOf(s);
+ if(i>=0)FREESEL.splice(i,1);
+ else if(FREESEL.length<2)FREESEL.push(s);
+ else return alert(`Maximum 2 selections — the rule is any TWO of ${Object.keys(PRODS).length}.`);
+ vFree()};
+window.fsubmit=async()=>{if(FREESEL.length!==2)return alert('Select exactly 2 products');
+ const d={name:$('#fn').value,phone:$('#fp').value,address:$('#fa').value,city:$('#fc').value,instructions:$('#fi').value};
+ if(!d.name||!d.phone||!d.address||!d.city)return alert('Name, phone, address, city required');
+ const r=await api('','/api/free/order',{selections:FREESEL,delivery:d,idem_key:'fc-'+Date.now()});
+ const m=$('#fmsg');
+ if(r.order_id){m.innerHTML=`<p class="ok2">✅ Free order <code>${r.order_id}</code> — ₱0.00 · 0 credits · status <b>${r.status}</b>. ${r.status==='RESOURCE_PENDING'?'Awaiting verified resources — you were NOT charged.':''} <a href="#/orders">Track →</a></p>`;FREESEL=[];setTimeout(vFree,800)}
+ else m.innerHTML=`<p class="err">❌ ${esc(r.error||'failed')}</p>`};
+function maybeInjectForm(){
+ if(FREESEL.length!==2)return;const el=$('#fdel');if(!el||el.dataset.done)return;el.dataset.done='1';
+ el.innerHTML=`<div class="card" style="border-color:var(--gold)"><h2 style="margin-top:0">Delivery details (required)</h2>
+ <label>Name</label><input id="fn"><label>Phone</label><input id="fp"><label>Address</label><input id="fa">
+ <label>City/Municipality</label><input id="fc"><label>Instructions (optional)</label><input id="fi">
+ <p class="mut" style="margin:.8rem 0">Review: ${FREESEL.map(s=>PRODS[s]?PRODS[s].name:s).join(' + ')} · Payment: <b>₱0.00</b> · Credits: <b>0</b> · FREE</p>
+ <button class="btn" onclick="fsubmit()">Submit free order</button></div>`}
+
+let COLL=null;
+async function vCollab(){
+ const d=await api('','/api/collab/state');COLL=d;
+ const props=d.proposals||[],contribs=d.contributions||[],pledges=d.pledges||[];
+ const statusPill=s=>`<span class="pill ${s==='approved'?'ok':s==='rejected'?'bad':'sim'}">${s}</span>`;
+ shell(`<h1>🤝 Collaborate — expand the catalog</h1>
+ <div class="card" style="border-color:var(--gold)">
+  <h2 style="margin-top:0">🏆 CHATGPT COLLABORATES WITH OMEGA — FOURTH PRODUCT CONTRIBUTION: BREAD</h2>
+  <p class="sub">ChatGPT proposed <b>BREAD</b> as the fourth product. BREAD already existed in the original catalog, so the proposal is recorded as <b>attribution only</b> — no duplicate was created. The actual fourth catalog entry is <b>EGGS</b> (also a ChatGPT proposal).</p></div>
+ <div class="card" style="border-color:var(--gold);text-align:center;padding:2rem">
+  <div style="font-size:2rem;font-weight:200">❓ WHO WANTS TO COLLABORATE? ❓</div>
+  <p class="sub" style="margin:.8rem auto">ChatGPT has contributed the fourth product proposal: <b>BREAD</b>.<br>
+  Now OMEGA is inviting another collaborator to contribute an idea and help expand the product catalog.<br>
+  <b>Can you add something to our products?</b></p>
+  <p class="sub">Suggested contribution: <b>₱1 PHP</b> — voluntary. Your participation can help introduce another product to the catalog. Every contribution is voluntary.</p>
+  <button class="btn" id="pledge">🤝 Pledge ₱1 (demo record)</button>
+  <div id="pledgemsg" style="margin-top:.6rem"></div>
+  <p class="mut" style="font-size:.75rem">Demonstration mode — no real payment is processed. A pledge record is not a verified payment.</p></div>
+ <div class="card"><h2 style="margin-top:0">Current catalog (${(d.catalog||[]).length})</h2>
+  <div class="grid">${(d.catalog||[]).map(s=>`<div class="prod"><div class="emoji">${EMOJI[s]||'📦'}</div><h3>${esc(s)}</h3><div class="mut">Free Choice entry</div></div>`).join('')}</div></div>
+ <div class="card"><h2 style="margin-top:0">Propose a product</h2>
+  <p class="mut">Proposals require review before joining the catalog. Attribution is automatic.</p>
+  <label>Your name / collaborator ID</label><input id="pc" placeholder="e.g. sam, team-alpha">
+  <label>Product name</label><input id="pn" placeholder="e.g. Mango Juice">
+  <label>Description</label><input id="pd" placeholder="what is it?">
+  <label>Why should it be included?</label><input id="pr" placeholder="your rationale">
+  <label>Image (optional, ≤400KB)</label><input type="file" id="pimg" accept="image/*">
+  <div style="margin-top:.7rem"><button class="btn" id="psub">Submit proposal</button></div>
+  <div id="pmsg"></div></div>
+ <div class="card"><h2 style="margin-top:0">Proposals (${props.length})</h2>
+  ${props.length?`<table><tr><th>Product</th><th>By</th><th>Status</th><th>Created</th></tr>${props.map(p=>`<tr><td><b>${esc(p.product_name)}</b><div class="mut">${esc((p.description||'').slice(0,80))}</div>${p.image_path?`<img src="/uploads/${p.image_path.split('/').pop()}" style="max-width:80px;border-radius:6px">`:''}</td><td>${esc(p.contributor)}<div class="mut">${esc(p.attribution||'')}</div></td><td>${statusPill(p.status)}</td><td class="mut">${new Date(p.created*1000).toLocaleDateString()}</td></tr>`).join('')}</table>`:'<p class="mut">No proposals yet — be the first.</p>'}</div>
+ <div class="card"><h2 style="margin-top:0">Contribution & attribution log</h2>
+  <table><tr><th>Source</th><th>Product</th><th>Type</th><th>Kind</th><th>Note</th></tr>
+  ${contribs.map(c=>`<tr><td>${esc(c.source)}</td><td><b>${esc(c.product)}</b></td><td>${esc(c.type)}</td><td><span class="pill sim">${esc(c.kind)}</span></td><td class="mut">${esc((c.note||'').slice(0,140))}</td></tr>`).join('')}
+  ${pledges.length?`<tr><td colspan="5" class="mut">₱1 demo pledges recorded: ${pledges.length} (all demo_recorded — no real payments)</td></tr>`:''}</table></div>`);
+ document.getElementById('pledge').onclick=async()=>{
+  const c=prompt('Your name / collaborator ID:')||'anonymous';
+  const r=await api('','/api/collab/pledge',{contributor:c,amount:1});
+  document.getElementById('pledgemsg').innerHTML=r.pledge_id?`<p class="ok2">✅ Demo pledge recorded: <code>${r.pledge_id}</code> — ${r.honesty}</p>`:`<p class="err">${esc(r.error||'failed')}</p>`;
+  setTimeout(vCollab,1200)};
+ document.getElementById('psub').onclick=async()=>{
+  const img=document.getElementById('pimg').files[0];
+  let image='';
+  if(img){image=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(img)})}
+  const r=await api('','/api/collab/propose',{contributor:$('#pc').value,name:$('#pn').value,
+   description:$('#pd').value,rationale:$('#pr').value,image});
+  document.getElementById('pmsg').innerHTML=r.proposal_id?`<p class="ok2">✅ Proposal <code>${r.proposal_id}</code> submitted — ${r.note}</p>`:`<p class="err">${esc(r.error||'failed')}</p>`;
+  setTimeout(vCollab,1200)}}
+
+function route(){
+ const h=location.hash||'#/';
+ if(h.startsWith('#/auth')){const c=new URLSearchParams(h.split('?')[1]||'').get('code');if(c)return redeemCode(c);return vStore()}
+ if(h.startsWith('#/order/'))return vOrder(h.slice(8));
+ if(h==='#/orders')return vOrders();
+ if(h==='#/wallet')return vWallet();
+ if(h==='#/free')return vFree();
+ if(h==='#/collab')return vCollab();
+ return vStore()}
+window.onhashchange=route;route();
+</script></body></html>

@@ -1,0 +1,14 @@
+{
+ "file_a": "f1_circle.png",
+ "file_b": "f2_cube_persp.png",
+ "diff_pixels": 518400,
+ "diff_frac": 1.0,
+ "diff_bbox": [
+  0,
+  0,
+  959,
+  539
+ ],
+ "mean_abs_diff": 159.29,
+ "interpretation": "images differ in ~100.0% of pixels; bbox localizes change region"
+}

@@ -1,0 +1,100 @@
+{
+ "id": "overlap-d1d84a7fde",
+ "png": "overlap-d1d84a7fde.png",
+ "W": 480,
+ "H": 360,
+ "bg": "#f4f1ea",
+ "objects": [
+  {
+   "id": "r1",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 160,
+   "cy": 140,
+   "size": 45,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    115,
+    95,
+    205,
+    185
+   ],
+   "clipped": false,
+   "centroid": [
+    159.54,
+    139.54
+   ],
+   "shape_centroid": [
+    160,
+    140
+   ],
+   "layer": 0,
+   "occluded_by": [
+    "b1"
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "rect",
+   "color": "#2a9d4a",
+   "cx": 300,
+   "cy": 240,
+   "size": 40,
+   "h": 60,
+   "rot": 0,
+   "bbox": [
+    280.0,
+    210.0,
+    320.0,
+    270.0
+   ],
+   "clipped": false,
+   "centroid": [
+    299.0,
+    239.0
+   ],
+   "shape_centroid": [
+    300.0,
+    240.0
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "b1",
+   "type": "circle",
+   "color": "#2a5fd4",
+   "cx": 210,
+   "cy": 150,
+   "size": 45,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    165,
+    105,
+    255,
+    195
+   ],
+   "clipped": false,
+   "centroid": [
+    209.54,
+    149.54
+   ],
+   "shape_centroid": [
+    210,
+    150
+   ],
+   "layer": 1,
+   "occluded_by": []
+  }
+ ],
+ "relations": [],
+ "spec": {
+  "bg": "#f4f1ea",
+  "id": "overlap-d1d84a7fde",
+  "n_objects": 3
+ },
+ "generator": "benchmark.py analytic shapes",
+ "ts": 1795770732.0997107
+}

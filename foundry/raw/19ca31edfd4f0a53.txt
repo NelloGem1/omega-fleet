@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "beaae62a2e1a6b16", "status": "verified", "results": {"beaae62a2e1a6b16:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "beaae62a2e1a6b16:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

@@ -1,0 +1,1 @@
+INTEL RESULT {"problem": "e400797f521dacd7", "status": "verified", "results": {"e400797f521dacd7:solve": {"ok": true, "result": 42, "method": "ast_eval"}, "e400797f521dacd7:verify": {"ok": false, "result": null, "method": "none", "error": "no solver for domain/text: "}}}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ω TEXT CONTINUITY — Zero-Gap Capture Buffer</title>
+<style>
+:root{--bg:#0a0c14;--panel:#12151fdd;--edge:#2a3350;--txt:#dfe6ff;--dim:#8a93b8;
+      --acc:#4cc9ff;--ok:#39d98a;--warn:#ffd23c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:12px 18px;border-bottom:1px solid var(--edge);display:flex;gap:14px;align-items:center}
+h1{font-size:16px;letter-spacing:2px}h1 .om{color:var(--acc)}
+.badge{font-size:10px;padding:2px 8px;border:1px solid var(--edge);border-radius:10px;color:var(--dim)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;gap:12px;padding:12px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px;overflow:auto}
+.card h2{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+#add{width:100%;min-height:140px;background:#0d101a;color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:10px;font:12px/1.4 monospace;resize:vertical}
+.row{display:flex;gap:8px;margin-top:8px}
+button{background:#1c2233;border:1px solid var(--edge);color:var(--txt);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+button:hover{border-color:var(--acc)}button.primary{background:#0d2b3d;border-color:var(--acc)}
+label.chk{font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:center;margin:8px 0}
+#stats{font:11px/1.6 monospace;color:var(--dim);white-space:pre-wrap}
+#stats b{color:var(--ok)}
+#out{width:100%;height:100%;background:#070910;color:var(--txt);border:1px solid var(--edge);border-radius:8px;padding:14px;font:13px/1.6 monospace;white-space:pre-wrap;overflow:auto}
+#caps{font:10px/1.5 monospace;color:var(--dim);max-height:180px;overflow:auto}
+footer{padding:8px 18px;font-size:10px;color:#556;border-top:1px solid var(--edge)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="om">Ω</span> TEXT CONTINUITY BUFFER</h1>
+  <span class="badge">zero artificial gaps · boundary dedupe · formatting preserved</span>
+  <span class="badge" id="modebadge">strict edge policy</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Add a capture</h2>
+    <textarea id="add" placeholder="Paste a copied section here — or press Ctrl+V anywhere on this page to auto-capture clipboard text."></textarea>
+    <div class="row">
+      <button class="primary" id="btn_add">＋ Append capture</button>
+      <button id="btn_clear">Clear buffer</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="opt_para"> Preserve paragraph break at capture edges (keepEdgeBreaks)</label>
+    <h2 style="margin-top:14px">Join statistics</h2>
+    <div id="stats">no captures yet</div>
+    <h2 style="margin-top:14px">Capture log</h2>
+    <div id="caps"></div>
+  </section>
+  <section class="card">
+    <h2>Continuous output</h2>
+    <div id="out"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="btn_copy">Copy continuous text</button>
+      <button id="btn_dl">Download .txt</button>
+    </div>
+  </section>
+</main>
+<footer>textjoin.js · edge blank-lines are treated as capture artifacts by default · interior whitespace, indentation and intentional breaks are never modified · missing text between non-contiguous captures cannot be recovered — overlap dedupe only removes duplication</footer>
+<script src="textjoin.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let acc='',caps=[];
+function opts(){return {keepEdgeBreaks:$('opt_para').checked};}
+function render(){
+  $('out').textContent=acc||'— buffer empty —';
+  $('caps').innerHTML=caps.map((c,i)=>`#${i+1} ${c.chars}ch · ov=${c.overlap} · ${c.dupe?'DUPLICATE':c.empty?'empty':'joined'}`).join('\n')||'—';
+  $('modebadge').textContent=opts().keepEdgeBreaks?'keepEdgeBreaks ON':'strict edge policy';
+}
+function addCapture(raw,src){
+  const r=TextJoiner.join(acc,raw,opts());
+  caps.push({chars:String(raw).length,overlap:r.stats.overlap,dupe:r.stats.duplicate,empty:r.stats.emptyCapture});
+  acc=r.text;render();
+  const s=r.stats;
+  $('stats').innerHTML=`captures: <b>${caps.length}</b>\nchars: <b>${acc.length}</b>\nlast join: overlap=${s.overlap} ${s.duplicate?'· DUPLICATE (skipped)':s.emptyCapture?'· empty (skipped)':'· +'+(r.text.length-(acc.length-s.overlap)-0)+'ch'}\nedge blanks trimmed: lead=${s.trimmedLead} trail=${s.trimmedTrail}`;
+}
+$('btn_add').onclick=()=>{const v=$('add').value;if(!v.trim())return;addCapture(v,'manual');$('add').value='';};
+$('btn_clear').onclick=()=>{acc='';caps=[];render();$('stats').textContent='no captures yet';};
+$('opt_para').onchange=render;
+/* auto-capture: any paste into the page appends to buffer (not the textarea) */
+document.addEventListener('paste',e=>{
+  if(e.target===$('add'))return;             // manual paste goes to textarea
+  const t=e.clipboardData&&e.clipboardData.getData('text');
+  if(t){e.preventDefault();addCapture(t,'clipboard-paste');}
+});
+$('btn_copy').onclick=()=>navigator.clipboard.writeText(acc).then(()=>{$('stats').textContent+='\ncopied ✓';});
+$('btn_dl').onclick=()=>{const b=new Blob([acc],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='continuous-capture.txt';a.click();};
+render();
+</script>
+</body>
+</html>

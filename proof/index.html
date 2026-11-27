@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMEGA Proof — Capability Verification</title>
+<style>
+:root{--bg:#0a0e14;--card:#111827;--line:#243447;--tx:#d7e0ea;--dim:#8aa0b4;--acc:#7dd3fc;--grn:#4ade80;--red:#f87171;--ylw:#fbbf24;--pur:#a78bfa}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;margin:0;padding:20px;max-width:1100px;margin:auto}
+h1{color:var(--acc);font-size:1.5rem;margin:0}h2{color:var(--acc);font-size:1.05rem;margin:18px 0 8px}
+.sub{color:var(--dim);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+input,textarea,select{background:#0d1420;border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:7px;font-size:.9rem;width:100%}
+button{background:#1d3a5f;color:var(--acc);border:1px solid #3b82f6;padding:8px 16px;border-radius:7px;cursor:pointer;font-size:.85rem;font-weight:600}
+button:hover{background:#254a75}.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.skill{background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem}
+.skill .lv{color:var(--grn);font-weight:700}.skill .pr{color:var(--dim);font-size:.72rem}
+.lv0{color:#64748b}.lv1{color:var(--ylw)}.lv2{color:#4ade80}.lv3{color:var(--acc)}.lv4{color:var(--pur)}
+.tag{display:inline-block;background:#1b2a3d;color:#9fd0ff;border-radius:4px;padding:1px 7px;font-size:.7rem;margin:2px}
+.tag.ok{background:#14532d;color:#86efac}.tag.bad{background:#7f1d1d;color:#fca5a5}.tag.warn{background:#78350f;color:#fcd34d}
+pre{background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:.82rem;white-space:pre-wrap}
+.choices button{display:block;width:100%;text-align:left;margin:4px 0;background:#16202e}
+.msg{padding:8px 12px;border-radius:7px;margin:8px 0;font-size:.85rem}
+.msg.ok{background:#14532d33;border:1px solid #166534;color:#86efac}
+.msg.err{background:#7f1d1d33;border:1px solid #991b1b;color:#fca5a5}
+.msg.info{background:#1e3a5f33;border:1px solid #3b82f6;color:#93c5fd}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.dom{margin-bottom:14px}.dom h3{color:var(--pur);font-size:.95rem;margin:6px 0}
+nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+nav button.on{background:#1d3a5f;color:#fff}
+small{color:var(--dim)}
+</style></head><body>
+<h1>⚖️ OMEGA Proof of Capability</h1>
+<div class="sub">Evidence-based competency verification · demonstration over memorization · <span id="stats"></span></div>
+<div class="row" style="margin:10px 0">
+  <input id="learner" placeholder="Learner ID (e.g. neilbert)" style="max-width:260px">
+  <button onclick="setLearner()">SET IDENTITY</button>
+  <span id="who" class="sub"></span>
+</div>
+<nav>
+  <button class="on" data-t="dash" onclick="tab('dash',this)">Dashboard</button>
+  <button data-t="assess" onclick="tab('assess',this)">Assess</button>
+  <button data-t="evidence" onclick="tab('evidence',this)">Evidence</button>
+  <button data-t="creds" onclick="tab('creds',this)">Credentials</button>
+  <button data-t="verify" onclick="tab('verify',this)">Verify</button>
+  <button data-t="discover" onclick="tab('discover',this)">Discover</button>
+  <button data-t="audit" onclick="tab('audit',this)">Audit</button>
+</nav>
+<div id="view"></div>
+<script>
+let L=localStorage.getItem('proof_learner')||'';
+let TAX=null, PROFILE=null, SESSION=null, PROB=null;
+document.getElementById('learner').value=L;
+if(L){document.getElementById('who').textContent='acting as '+L;loadProfile()}
+async function api(p,o){const r=await fetch(p,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+async function loadProfile(){PROFILE=await api('/api/profile?id='+encodeURIComponent(L));renderDash()}
+function setLearner(){L=document.getElementById('learner').value.trim()||'anonymous';localStorage.setItem('proof_learner',L);document.getElementById('who').textContent='acting as '+L;loadProfile()}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function lv(n){return `<span class="lv lv${n}">${'★'.repeat(n)||'·'}${n}/4</span>`}
+async function getTax(){if(!TAX)TAX=await api('/api/taxonomy');return TAX}
+function tab(t,btn){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===btn));
+ if(t=='dash')renderDash();if(t=='assess')renderAssess();if(t=='evidence')renderEvidence();
+ if(t=='creds')renderCreds();if(t=='verify')renderVerify();if(t=='discover')renderDiscover();if(t=='audit')renderAudit()}
+
+async function renderDash(){
+ const t=await getTax();const v=document.getElementById('view');
+ const skills=PROFILE?.skills||{};
+ let mastered=0,total=0,html='';
+ for(const[d,dom]of Object.entries(t.domains)){
+  html+=`<div class="dom"><h3>${dom.name}</h3><div class="grid">`;
+  for(const[sid,s]of Object.entries(dom.skills)){
+   total++;const cur=skills[sid]?.level||0;if(cur>0)mastered++;
+   const canTest=Object.keys(skills).length>=0; // prereqs enforced server-side
+   html+=`<div class="skill"><b>${esc(s.name)}</b> ${lv(cur)}
+    <div class="pr">${esc(s.prereqs.join(', ')||'no prereqs')}</div>
+    <button class="ghost" style="margin-top:4px;font-size:.72rem;padding:3px 8px" onclick="assessSkill('${sid}')">ASSESS</button></div>`;
+  }
+  html+='</div></div>';
+ }
+ v.innerHTML=`<div class="card"><b>Competency Profile</b> — ${mastered}/${total} skills demonstrated · confidence-weighted, evidence-backed
+ <div class="sub">Levels: ★ basic → ★★★★ mastery. Assessment is adaptive; evidence submissions go through a 4-examiner panel.</div></div>`+html;
+}
+
+let curSkill=null;
+async function assessSkill(sid){curSkill=sid;SESSION=null;PROB=null;
+ const r=await api('/api/assess/start',{learner:L,skill:sid});
+ if(r.error){alert(r.error+(r.missing?'\nMissing: '+r.missing.join(', '):''));return}
+ SESSION=r.session;PROB=r.problem;renderProblem()}
+function renderProblem(){
+ const v=document.getElementById('view');const p=PROB;
+ let input='';
+ if(p.kind=='choice'){input='<div class="choices">'+p.choices.map((c,i)=>`<button onclick="answer('${String.fromCharCode(65+i)}')">${String.fromCharCode(65+i)}. ${esc(c)}</button>`).join('')+'</div>'}
+ else if(p.kind=='code'){input=`<textarea id="ans" rows="8" placeholder="Write your code here — hidden tests will verify…"></textarea>`}
+ else if(p.kind=='evidence'){input=`<div class="msg info">This skill is evidence-assessed. Submit an artifact in the Evidence tab, or describe it here:</div><textarea id="ans" rows="5"></textarea>`}
+ else{input=`<input id="ans" placeholder="Your answer">`}
+ v.innerHTML=`<div class="card"><h2>Assessment — ${esc(p.skill)}</h2>
+ <div class="sub">Level ${p.level} · kind: ${p.kind}</div>
+ <pre>${esc(p.prompt)}</pre>${input}
+ <div class="row" style="margin-top:10px"><button onclick="submitAns()">SUBMIT</button>
+ <button class="ghost" onclick="tab('dash',document.querySelector('nav button'))">← Dashboard</button></div>
+ <div id="verdict"></div></div>`;
+}
+async function submitAns(){const a=document.getElementById('ans');const ans=a?a.value:window._lastChoice||'';
+ if(!ans)return;const r=await api('/api/assess/answer',{session:SESSION,answer:ans,learner:L});
+ document.getElementById('verdict').innerHTML=`<div class="msg ${r.correct?'ok':'err'}">${r.correct?'✓ Correct':'✗ '+esc(r.detail)} — ${r.correct_count}/${r.asked} at this level</div>`;
+ if(r.done){document.getElementById('verdict').innerHTML+=`<div class="msg ${r.done.outcome=='mastered'?'ok':'info'}">Level ${r.done.level} · accuracy ${(r.done.accuracy*100).toFixed(0)}% · next: ${r.done.next||'taxonomy frontier reached'}</div>`;
+  if(r.credential)document.getElementById('verdict').innerHTML+=`<div class="msg ok">🏅 Credential issued! See Credentials tab.</div>`;
+  SESSION=null;return}
+ if(r.next_problem){PROB=r.next_problem;renderProblem()}
+}
+function answer(ch){window._lastChoice=ch;submitAns()}
+
+async function renderEvidence(){
+ const t=await getTax();const v=document.getElementById('view');
+ let opts='';for(const[d,dom]of Object.entries(t.domains))for(const[sid,s]of Object.entries(dom.skills))opts+=`<option value="${sid}">${dom.name} — ${esc(s.name)}</option>`;
+ const list=await api('/api/evidence?id='+encodeURIComponent(L));
+ v.innerHTML=`<div class="card"><h2>Submit Evidence</h2>
+ <div class="sub">Projects, experiments, code, demonstrations. Four examiners score it: Theorist, Practitioner, Skeptic, Reproducer.</div>
+ <div class="row" style="margin:8px 0"><select id="eskill" style="max-width:340px">${opts}</select>
+ <select id="ekind" style="max-width:140px"><option value="document">document</option><option value="code">code</option><option value="link">link</option><option value="video">video</option><option value="image">image</option></select></div>
+ <input id="etitle" placeholder="Title" style="margin:4px 0"><input id="eurl" placeholder="URL (optional)">
+ <textarea id="ebody" rows="6" placeholder="Describe the artifact: what you built, how it works, results, reproduction steps…" style="margin:4px 0"></textarea>
+ <button onclick="submitEvidence()">SUBMIT FOR EXAMINATION</button></div>
+ <div class="card"><h2>My Evidence</h2>${list.map(e=>{const r=JSON.parse(e.scores||'{}');return `<div class="skill">${esc(e.skill)} · ${e.kind} · <span class="tag ${e.status=='accepted'?'ok':e.status=='rejected'?'bad':'warn'}">${e.status}</span> consensus ${r.consensus??'—'} ${r.flags?.length?'flags: '+r.flags.join(','):''}</div>`}).join('')||'<small>none yet</small>'}</div>`;
+}
+async function submitEvidence(){
+ const body={learner:L,skill:document.getElementById('eskill').value,kind:document.getElementById('ekind').value,title:document.getElementById('etitle').value,url:document.getElementById('eurl').value,body:document.getElementById('ebody').value};
+ const r=await api('/api/evidence/submit',body);
+ alert(`Status: ${r.status}\nConsensus: ${r.report.consensus}\nFlags: ${r.report.flags.join(', ')||'none'}\nNeeds human: ${r.report.needs_human}`);
+ renderEvidence();loadProfile();
+}
+
+async function renderCreds(){
+ const list=await api('/api/credentials?id='+encodeURIComponent(L));const v=document.getElementById('view');
+ v.innerHTML=`<div class="card"><h2>Credentials</h2><div class="sub">Digitally signed, independently verifiable. Anyone can check a token without trusting us.</div>
+ ${list.map(c=>`<div class="skill"><b>${esc(c.payload.skill_name)}</b> — Level ${c.payload.level} · score ${c.payload.score}<br>
+ <small>id ${c.payload.id} · ${new Date(c.payload.issued*1000).toLocaleDateString()}</small><br>
+ <button class="ghost" style="font-size:.7rem;padding:2px 8px;margin-top:4px" onclick="navigator.clipboard.writeText('${c.token}')">COPY TOKEN</button></div>`).join('')||'<small>no credentials yet — reach level 2+ in any skill</small>'}</div>`;
+}
+function renderVerify(){
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Verify a Credential</h2>
+ <div class="sub">Paste a full credential token (payload.signature) — verification is cryptographic, no account needed.</div>
+ <textarea id="tok" rows="4" placeholder="eyJ…signature"></textarea>
+ <button onclick="doVerify()">VERIFY</button><div id="vres"></div></div>`;
+}
+async function doVerify(){const t=document.getElementById('tok').value.trim();const r=await api('/api/verify?token='+encodeURIComponent(t));
+ document.getElementById('vres').innerHTML=r.valid?`<div class="msg ok">✓ VALID — ${esc(r.payload.skill_name)} Level ${r.payload.level} · ${esc(r.payload.learner)} · issued ${new Date(r.payload.issued*1000).toLocaleString()}</div>`:`<div class="msg err">✗ INVALID — ${esc(r.error)}</div>`}
+
+async function renderDiscover(){
+ document.getElementById('view').innerHTML=`<div class="card"><h2>Capability Discovery</h2>
+ <div class="sub">Organizations can find people by demonstrated capability — not resumes.</div>
+ <div class="row"><select id="dskill"><option value="">any skill</option></select><input id="dlevel" type="number" value="2" min="1" max="4" style="max-width:80px"><button onclick="doDiscover()">SEARCH</button></div>
+ <div id="dres"></div></div>`;
+ const t=await getTax();let opts='';for(const[d,dom]of Object.entries(t.domains))for(const[sid,s]of Object.entries(dom.skills))opts+=`<option value="${sid}">${dom.name} — ${esc(s.name)}</option>`;
+ document.getElementById('dskill').innerHTML+=opts;
+}
+async function doDiscover(){const s=document.getElementById('dskill').value,l=document.getElementById('dlevel').value;
+ const r=await api('/api/capabilities?skill='+encodeURIComponent(s)+'&level='+l);
+ document.getElementById('dres').innerHTML=`<table><tr><th>Learner</th><th>Demonstrated skills (L${l}+)</th></tr>${r.matches.map(m=>`<tr><td>${esc(m.learner)}</td><td>${Object.entries(m.skills).map(([k,v])=>`<span class="tag">${k.split('.').pop()} L${v}</span>`).join(' ')}</td></tr>`).join('')}</table>`;
+}
+async function renderAudit(){
+ const rows=await api('/api/audit');const v=document.getElementById('view');
+ v.innerHTML=`<div class="card"><h2>Assessment Audit Trail</h2><div class="sub">Every action logged: answers, evidence, credentials, appeals.</div>
+ <table><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr>${rows.map(r=>`<tr><td>${new Date(r.ts*1000).toLocaleString()}</td><td>${esc(r.actor)}</td><td>${esc(r.action)}</td><td>${esc(r.detail)}</td></tr>`).join('')}</table></div>`;
+}
+async function renderAssess(){
+ const t=await getTax();const f=await api('/api/frontier?id='+encodeURIComponent(L));const v=document.getElementById('view');
+ let opts='';for(const[d,dom]of Object.entries(t.domains))for(const[sid,s]of Object.entries(dom.skills))opts+=`<option value="${sid}">${dom.name} — ${esc(s.name)}</option>`;
+ v.innerHTML=`<div class="card"><h2>Adaptive Assessment</h2>
+ <div class="sub">System picks your frontier skill automatically, or choose one manually. 3 questions per level, ≥66% advances.</div>
+ <div class="row" style="margin:10px 0"><select id="pskill" style="max-width:340px">${opts}</select>
+ <button onclick="startPick()">START ASSESSMENT</button></div>
+ ${f.skill?`<div class="msg info">Recommended frontier: <b>${esc(f.meta.name)}</b> (${f.skill})</div>`:'<div class="msg info">No assessable skills — taxonomy frontier reached or prerequisites missing.</div>'}</div>`;
+}
+async function startPick(){const s=document.getElementById('pskill').value;
+ if(s){await assessSkill(s)}else{const f=await api('/api/frontier?id='+encodeURIComponent(L));if(f.skill)await assessSkill(f.skill)}}
+renderDash();
+</script></body></html>

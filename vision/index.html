@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>OMEGA Vision</title>
+<style>body{background:#05070f;color:#e8ecf4;font-family:'Segoe UI',system-ui,sans-serif;padding:32px;max-width:1000px;margin:auto}
+h1{font-size:26px;letter-spacing:4px;background:linear-gradient(90deg,#34d399,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px;margin:12px 0}
+.tag{font-family:monospace;font-size:11px;background:rgba(52,211,153,.12);padding:3px 9px;border-radius:12px;color:#34d399}
+input,textarea{background:#0b1020;color:#e8ecf4;border:1px solid #2a3550;border-radius:8px;padding:8px;width:100%;font-family:monospace;font-size:12px}
+button{background:linear-gradient(90deg,#34d39933,#7dd3fc33);border:1px solid #34d39955;color:#e8ecf4;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid img{width:100%;border-radius:8px;border:1px solid #1e293b}
+pre{white-space:pre-wrap;font-size:11px;color:#8b98ad;max-height:250px;overflow:auto}
+#a2{position:fixed;top:16px;right:16px;width:360px;max-height:80vh;overflow:auto;z-index:50;
+ background:rgba(8,12,24,.92);border:1px solid #34d39955;border-radius:14px;padding:14px;
+ backdrop-filter:blur(8px);font-size:12px}
+#a2 h3{margin:0 0 8px;font-size:13px;letter-spacing:2px;color:#34d399}
+.a2req{border:1px solid #2a3550;border-radius:10px;padding:8px;margin:8px 0;background:#0b1020}
+.a2req .op{color:#7dd3fc;font-weight:600}
+.a2req .meta{color:#8b98ad;font-size:11px;margin:4px 0}
+.a2req .cost{color:#fbbf24;font-family:monospace}
+.a2btns button{padding:4px 10px;font-size:11px;margin-right:6px;border-radius:7px}
+.b-auth{border-color:#34d39988;background:#34d39918;color:#34d399}
+.b-rej{border-color:#f8717188;background:#f8717118;color:#f87171}
+.b-can{border-color:#64748b88;background:#64748b18;color:#94a3b8}
+.a2st{font-family:monospace;font-size:10px;padding:1px 6px;border-radius:8px}
+.st-pending{background:#fbbf2418;color:#fbbf24}.st-approved{background:#34d39918;color:#34d399}
+.st-rejected,.st-cancelled,.st-expired{background:#64748b18;color:#94a3b8}.st-used{background:#7dd3fc18;color:#7dd3fc}
+</style></head><body>
+<div id="a2"><h3>🔐 AUTHORIZATION GATEWAY</h3>
+ <div style="color:#7c8aa5;font-size:11px;margin-bottom:6px">human approval required for privileged ops · approvals single-use &amp; expire</div>
+ <div id="a2list"><span style="color:#64748b">loading…</span></div></div>
+<h1>👁 Ω OMEGA VISION</h1>
+<div style="color:#7c8aa5;margin-bottom:14px">Image intelligence · pollinations pretrained backend + procedural fallback + honest eval · :8908</div>
+<div class="card"><b>Capabilities (audited)</b><div id="cap"></div></div>
+<div class="card"><b>Generate</b><br>
+<textarea id="p" rows="2" placeholder="a lone astronaut silhouette before a giant ringed planet, cinematic"></textarea><br>
+<input id="key" type="password" placeholder="marshal.key" style="width:220px;display:inline-block;margin-top:8px">
+<button onclick="gen()" style="margin-left:8px">▶ GENERATE</button> <span id="msg"></span></div>
+<div class="card"><b>Improve Loop</b><br>
+<input id="idea" placeholder="idea + spec: {\"prompt\":\"...\",\"colors\":[\"red\",\"blue\"]}" style="width:70%;display:inline-block">
+<button onclick="imp()">▶ IMPROVE ×3</button><pre id="imp"></pre></div>
+<div class="card"><b>Dataset</b><div id="ds"></div><div class="grid" id="imgs"></div></div>
+<div class="card"><b>Concepts</b><div id="cc"></div></div>
+<script>
+async function j(u,o){const r=await fetch(u,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+async function cap(){const d=await j('/api/capabilities');document.getElementById('cap').innerHTML=
+ Object.entries(d).map(([k,v])=>`<span class="tag">${k}</span> <span style="color:#8b98ad;font-size:12px">${v}</span><br>`).join('')}
+async function ds(){const d=await j('/api/dataset');
+ document.getElementById('ds').innerHTML=`<span class="tag">${d.total} images</span> `+
+ Object.entries(d.by_dataset||{}).map(([k,v])=>`<span class="tag">${k}: ${v.count} (${v.train_eligible} train-ok)</span>`).join(' ');
+ const im=await j('/api/images');
+ document.getElementById('imgs').innerHTML=(im.images||[]).slice(0,12).map(i=>{
+  const src=i.path?(i.path.includes('image_dataset')?'/file/image_dataset/'+i.path.split('image_dataset')[1].replace(/\\/g,'/').replace(/^\//,''):i.path):'';
+  return src?`<a href="${src}" target="_blank"><img src="${src}" loading="lazy"></a>`:''}).join('')}
+async function cc(){const d=await j('/api/concepts');document.getElementById('cc').innerHTML=
+ Object.entries(d.concepts).map(([k,v])=>`<span class="tag">${k}</span>`).join(' ')}
+async function gen(){const r=await j('/api/generate',{key:document.getElementById('key').value,prompt:document.getElementById('p').value,variations:2});
+ document.getElementById('msg').textContent=r.generations?('backend: '+r.generations[0].backend):JSON.stringify(r).slice(0,150);
+ if(r.generations&&r.generations[0].path){const g=r.generations[0];
+  document.getElementById('imgs').innerHTML+=`<a href="/file/image_dataset/generated/${g.id}.jpg" target="_blank"><img src="/file/image_dataset/generated/${g.id}.jpg"></a>`}ds()}
+async function imp(){const idea=document.getElementById('idea').value;
+ let spec={};try{spec=JSON.parse(idea.split('{')[1].split('}')[0]?'{'+idea.split('{')[1].split('}')[0]+'}':'{}')}catch(e){}
+ spec.prompt=spec.prompt||idea.split('{')[0].trim();
+ const r=await j('/api/improve',{key:document.getElementById('key').value,idea:spec.prompt,spec:spec,max_iter:3});
+ document.getElementById('imp').textContent=JSON.stringify(r.history?r.history.map(h=>({i:h.iter,p:h.prompt.slice(0,60),score:h.eval.score})):r,null,1)}
+async function a2pending(){
+ const k=document.getElementById('key').value;
+ if(!k){document.getElementById('a2list').innerHTML='<span style="color:#64748b">enter marshal.key to view requests</span>';return}
+ const d=await j('/api/auth/pending',{key:k});
+ const rs=d.requests||[];
+ if(!rs.length){document.getElementById('a2list').innerHTML='<span style="color:#64748b">no pending requests</span>';return}
+ document.getElementById('a2list').innerHTML=rs.map(r=>{
+  const exp=r.status==='pending'?Math.max(0,Math.round(r.expires_ts-Date.now()/1000))+'s left':'decided';
+  const dl=r.exec_deadline?Math.max(0,Math.round(r.exec_deadline-Date.now()/1000))+'s to execute':'';
+  const btns=r.status==='pending'?`<div class="a2btns">
+   <button class="b-auth" onclick="a2decide('${r.id}','authorize')">AUTHORIZE</button>
+   <button class="b-rej" onclick="a2decide('${r.id}','reject')">REJECT</button>
+   <button class="b-can" onclick="a2decide('${r.id}','cancel')">CANCEL</button></div>`
+   :(r.status==='approved'?`<div class="meta">approved — agent has ${dl} to execute</div>`:'');
+  return `<div class="a2req"><span class="a2st st-${r.status}">${r.status}</span>
+   <span class="op">${r.operation}</span> <span class="meta">by ${r.agent}</span><br>
+   <span class="meta">perm: ${r.permission||'—'} · provider: ${r.provider||'—'}</span><br>
+   <span class="cost">est. cost: ${r.cost_display} (external charge, NOT an authorization payment)</span><br>
+   <span class="meta">params: ${JSON.stringify(r.params).slice(0,120)} · expires ${exp}</span>${btns}
+   ${r.result?`<pre>${JSON.stringify(r.result).slice(0,300)}</pre>`:''}</div>`}).join('')}
+}
+async function a2decide(id,decision){
+ const k=document.getElementById('key').value;
+ const r=await j('/api/auth/decide',{key:k,request_id:id,decision,approver:'human-dash'});
+ if(r.error)alert(r.error);a2pending()}
+cap();ds();cc();a2pending();setInterval(ds,10000);setInterval(a2pending,5000)
+</script></body></html>

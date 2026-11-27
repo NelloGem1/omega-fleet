@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>OMEGA COLLAB — Research Protocol</title>
+<style>
+body{background:#05070f;color:#e8ecf4;font-family:'Segoe UI',system-ui,sans-serif;padding:24px;max-width:1100px;margin:auto}
+h1{font-size:24px;letter-spacing:3px;background:linear-gradient(90deg,#34d399,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px;margin:12px 0}
+.tag{font-family:monospace;font-size:11px;background:rgba(52,211,153,.12);padding:3px 9px;border-radius:12px;color:#34d399}
+input,textarea{background:#0b1020;color:#e8ecf4;border:1px solid #2a3550;border-radius:8px;padding:8px;width:100%;font-family:monospace;font-size:12px}
+button{background:linear-gradient(90deg,#34d39933,#7dd3fc33);border:1px solid #34d39955;color:#e8ecf4;padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:12px;margin:3px}
+button:hover{background:linear-gradient(90deg,#34d39955,#7dd3fc55)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:6px 8px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;font-size:11px;color:#8b98ad;max-height:300px;overflow:auto;background:#0b1020;padding:8px;border-radius:8px}
+.st{font-family:monospace;font-size:10px;padding:2px 8px;border-radius:10px}
+.s-investigating{background:#7dd3fc18;color:#7dd3fc}.s-awaiting_exchange{background:#fbbf2418;color:#fbbf24}
+.s-under_cross_examination{background:#fb923c18;color:#fb923c}.s-awaiting_verification{background:#a78bfa18;color:#a78bfa}
+.s-completed{background:#34d39918;color:#34d399}.s-inconclusive{background:#64748b18;color:#94a3b8}
+.s-failed,.s-not_started{background:#f8717118;color:#f87171}
+.v-VERIFIED{color:#34d399}.v-DISPUTED{color:#f87171}.v-PARTIALLY{color:#7dd3fc}.v-INCONCLUSIVE,.v-UNVERIFIED{color:#94a3b8}
+.ec{font-family:monospace;font-size:10px;padding:1px 6px;border-radius:8px;background:#1e293b;color:#cbd5e1}
+.ec-VERIFIED{background:#34d39922;color:#34d399}.ec-HYPOTHESIS,.ec-SPECULATION{background:#fbbf2422;color:#fbbf24}
+.ec-UNKNOWN,.ec-UNVERIFIED,.ec-DISPUTED{background:#f8717122;color:#f87171}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<h1>🔬 Ω OMEGA COLLAB</h1>
+<div style="color:#7c8aa5;margin-bottom:10px">OMEGA ↔ external-agent research protocol · independent findings · cross-examination · honest verdicts · :8914</div>
+<div class="card"><input id="key" type="password" placeholder="marshal.key" style="width:280px;display:inline-block">
+ <span style="color:#7c8aa5;font-size:11px">required for all actions</span></div>
+<div class="card"><b>New Research Task</b><br>
+<input id="q" placeholder="research question" style="width:70%;display:inline-block;margin-top:6px">
+<input id="obj" placeholder="objective (optional)" style="width:70%;display:inline-block;margin-top:6px">
+<button onclick="createRes()">▶ CREATE</button></div>
+<div class="card"><b>Research Tasks</b><div id="reslist"></div></div>
+<div id="detail"></div>
+<script>
+async function j(u,o){const r=await fetch(u,o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}:{});return r.json()}
+const K=()=>document.getElementById('key').value;
+async function load(){
+ const d=await j('/api/researches');
+ document.getElementById('reslist').innerHTML=(d.researches||[]).map(r=>
+  `<div style="padding:6px;border-bottom:1px solid #1e293b;cursor:pointer" onclick="show('${r.id}')">
+   <span class="st s-${r.status}">${r.status}</span> <b>${r.question.slice(0,110)}</b>
+   <span style="color:#64748b;font-size:11px"> ${r.id}</span></div>`).join('')||'<span style="color:#64748b">none yet</span>';
+ if(window._cur) show(window._cur)}
+async function createRes(){
+ const r=await j('/api/research/create',{key:K(),question:document.getElementById('q').value,objective:document.getElementById('obj').value});
+ if(r.error)alert(r.error);else{document.getElementById('q').value='';load()}}
+async function act(id,a,extra){const r=await j(`/api/research/${id}/${a}`,{key:K(),...(extra||{})});
+ if(r.error)alert(JSON.stringify(r.error)+(r.errors?'\n'+r.errors.join('\n'):''));show(id);load()}
+async function show(id){
+ window._cur=id;const d=await j(`/api/research/${id}?key=${encodeURIComponent(K())}`);
+ const R=d.research,docs=d.documents||[],ch=d.challenges||[],vs=d.verifications||[],reps=d.reports||[];
+ const docCard=(doc)=>`<div class="card" style="border-color:${doc.agent==='omega'?'#34d39955':'#7dd3fc55'}">
+  <b>${doc.agent==='omega'?'⚔ OMEGA':'🌐 EXTERNAL'} FINDINGS</b>
+  <span class="tag">v${doc.version}</span><span class="tag">${doc.claims} claims</span>
+  <span style="color:#64748b;font-size:11px">${doc.id.slice(0,20)}… sha:${doc.sha256.slice(0,12)}</span>
+  <div style="margin-top:6px;color:#a5b4fc;font-size:12px">${doc.conclusion||''}</div></div>`;
+ const omegaDocs=docs.filter(x=>x.agent==='omega'),extDocs=docs.filter(x=>x.agent==='external');
+ let h=`<div class="card"><h2 style="margin:0">${R.question}</h2>
+  <span class="st s-${R.status}">${R.status}</span>
+  <span style="color:#64748b;font-size:11px"> ${R.id} · created ${new Date(R.created*1000).toLocaleString()}</span><br>
+  <button onclick="act('${id}','omega_findings')">▶ OMEGA INVESTIGATE</button>
+  <button onclick="llm('${id}')">▶ EXTERNAL LLM DRAFT (pollinations — NOT ChatGPT)</button>
+  <button onclick="imp('${id}')">⇪ IMPORT EXTERNAL DOC</button>
+  <button onclick="act('${id}','cross',{challenger:'omega'})">⚔ OMEGA CROSS-EXAMINE</button>
+  <button onclick="act('${id}','cross',{challenger:'external'})">⚔ EXTERNAL CROSS-EXAMINE*</button>
+  <button onclick="act('${id}','verify')">✔ VERIFY CLAIMS</button>
+  <button onclick="act('${id}','report')">📄 BUILD JOINT REPORT</button>
+  <span style="color:#64748b;font-size:11px">*external cross-examine uses same rule engine — for real ChatGPT critique, import its doc</span></div>`;
+ h+='<div class="grid2">'+omegaDocs.map(docCard).join('')+extDocs.map(docCard).join('')+'</div>';
+ if(ch.length)h+=`<div class="card"><b>Cross-Examination (${ch.length})</b><table><tr><th>from</th><th>claim</th><th>verdict</th><th>reason</th></tr>`+
+  ch.map(c=>`<tr><td>${c.from_agent}</td><td>${c.claim_id}</td><td>${c.verdict}</td><td style="color:#8b98ad">${(c.reason||'').slice(0,220)}</td></tr>`).join('')+'</table></div>';
+ if(vs.length)h+=`<div class="card"><b>Verification (${vs.length})</b><table><tr><th>claim</th><th>method</th><th>status</th></tr>`+
+  vs.map(v=>`<tr><td>${v.claim_id}</td><td style="color:#8b98ad">${(v.method||'').slice(0,80)}</td><td class="v-${v.status.startsWith('PARTIALLY')?'PARTIALLY':v.status}">${v.status}</td></tr>`).join('')+'</table></div>';
+ if(reps.length){const r=reps[reps.length-1].report;
+  h+=`<div class="card"><b>Joint Report v${reps[reps.length-1].version}</b>
+   <span class="v-${r.verdict.replace(/ /g,'').slice(0,12)}" style="font-size:16px;font-weight:700">${r.verdict}</span>
+   <div style="color:#8b98ad;font-size:12px">${r.verdict_reason}</div>
+   <div style="margin-top:6px"><b>Agreements:</b> ${r.areas_of_agreement.length} · <b>Disagreements (preserved):</b> ${r.areas_of_disagreement.length} · <b>Unsupported:</b> ${r.unsupported_claims.length}</div>
+   <details><summary style="cursor:pointer;color:#7dd3fc">full report JSON</summary><pre>${JSON.stringify(r,null,1).slice(0,8000)}</pre></details></div>`}
+ h+=`<div class="card"><b>Activity Log</b><pre>${(d.audit||[]).slice(0,15).map(a=>`${new Date(a.ts*1000).toLocaleTimeString()} ${a.actor}: ${a.action} ${a.detail||''}`).join('\n')}</pre></div>`;
+ document.getElementById('detail').innerHTML=h}
+async function llm(id){const r=await j(`/api/research/${id}/external_llm`,{key:K()});
+ if(r.error)alert(r.error+'\n'+JSON.stringify(r.meta||{}));else show(id)}
+async function imp(id){const t=prompt('Paste external agent research doc JSON:');if(!t)return;
+ let doc;try{doc=JSON.parse(t)}catch(e){alert('invalid JSON');return}
+ const r=await j(`/api/research/${id}/external_doc`,{key:K(),doc});
+ if(r.error)alert(JSON.stringify(r));show(id)}
+load();setInterval(load,8000)
+</script></body></html>

@@ -1,0 +1,125 @@
+{
+ "id": "shadows-211339bdf4",
+ "png": "shadows-211339bdf4.png",
+ "W": 480,
+ "H": 360,
+ "bg": "#f4f1ea",
+ "objects": [
+  {
+   "id": "sh1",
+   "type": "ellipse",
+   "color": "#555555",
+   "cx": 140,
+   "cy": 270,
+   "size": 55,
+   "h": 12,
+   "rot": 0,
+   "bbox": [
+    85,
+    258,
+    195,
+    282
+   ],
+   "clipped": false,
+   "centroid": [
+    139.71,
+    269.38
+   ],
+   "shape_centroid": [
+    140,
+    270
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "r1",
+   "type": "circle",
+   "color": "#d42a2a",
+   "cx": 140,
+   "cy": 180,
+   "size": 35,
+   "h": null,
+   "rot": 0,
+   "bbox": [
+    105,
+    145,
+    175,
+    215
+   ],
+   "clipped": false,
+   "centroid": [
+    139.56,
+    179.56
+   ],
+   "shape_centroid": [
+    140,
+    180
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "sh2",
+   "type": "ellipse",
+   "color": "#555555",
+   "cx": 340,
+   "cy": 270,
+   "size": 55,
+   "h": 12,
+   "rot": 0,
+   "bbox": [
+    285,
+    258,
+    395,
+    282
+   ],
+   "clipped": false,
+   "centroid": [
+    339.71,
+    269.38
+   ],
+   "shape_centroid": [
+    340,
+    270
+   ],
+   "layer": 0,
+   "occluded_by": []
+  },
+  {
+   "id": "b1",
+   "type": "rect",
+   "color": "#2a5fd4",
+   "cx": 340,
+   "cy": 190,
+   "size": 35,
+   "h": 55,
+   "rot": 0,
+   "bbox": [
+    322.5,
+    162.5,
+    357.5,
+    217.5
+   ],
+   "clipped": false,
+   "centroid": [
+    339.0,
+    189.0
+   ],
+   "shape_centroid": [
+    340.0,
+    190.0
+   ],
+   "layer": 0,
+   "occluded_by": []
+  }
+ ],
+ "relations": [],
+ "spec": {
+  "bg": "#f4f1ea",
+  "id": "shadows-211339bdf4",
+  "n_objects": 4
+ },
+ "generator": "benchmark.py analytic shapes",
+ "ts": 1795770733.2447803
+}
