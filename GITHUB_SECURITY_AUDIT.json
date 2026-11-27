@@ -1,6 +1,6 @@
 {
  "root": "C:\\Users\\neilh\\fleet\\ghpub\\export",
- "files_scanned": 309,
+ "files_scanned": 311,
  "files_skipped": 0,
  "findings": [
   {
@@ -301,6 +301,12 @@
    "file": "tests\\test_fleet.py",
    "pattern": "marshal_key_file",
    "count": 1,
+   "severity": "MEDIUM"
+  },
+  {
+   "file": "tests\\test_github_collab.py",
+   "pattern": "marshal_key_file",
+   "count": 6,
    "severity": "MEDIUM"
   },
   {
