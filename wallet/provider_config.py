@@ -20,12 +20,15 @@ def provider_status(name, environ=None):
     approval = env.get(prefix + "_MERCHANT_APPROVED", "").strip().lower() in (
         "1", "true", "yes", "on"
     )
-    credentials = {
+    required_credentials = {
         "paymongo": ("PAYMONGO_SECRET_KEY", "PAYMONGO_WEBHOOK_SECRET"),
-        "maya": ("MAYA_PUBLIC_KEY", "MAYA_WEBHOOK_KEY1", "MAYA_WEBHOOK_KEY2"),
+        "maya": ("MAYA_PUBLIC_KEY", "MAYA_WEBHOOK_KEY1"),
         "xendit": ("XENDIT_SECRET_KEY", "XENDIT_CALLBACK_TOKEN"),
     }[name]
-    missing = [key for key in credentials if not env.get("OMEGA_" + key, "").strip()]
+    missing = [
+        key for key in required_credentials
+        if not env.get("OMEGA_" + key, "").strip()
+    ]
     global_live = env.get("OMEGA_LIVE_PAYMENTS", "").strip().lower() in (
         "1", "true", "yes", "on"
     )
