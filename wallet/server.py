@@ -353,8 +353,20 @@ class H(BaseHTTPRequestHandler):
             o = c.execute('SELECT service,op,est_cost,status FROM ops WHERE id=? AND user_id=?', (opid, u['user_id'])).fetchone()
             if not o: c.close(); return self._send(404, '{"error":"op not found"}')
             service, op, est, status = o
-            if status in ('finished', 'failed'): c.close(); return self._send(400, json.dumps({'error': f'op already {status}'}))
-            charge = est if final is None else int(final)
+            if status == 'pending_approval':
+                c.close(); return self._send(403, '{"error":"human approval required before execution"}')
+            if status == 'rejected':
+                c.close(); return self._send(403, '{"error":"operation was rejected"}')
+            if status in ('finished', 'failed'):
+                c.close(); return self._send(400, json.dumps({'error': f'op already {status}'}))
+            if status != 'authorized':
+                c.close(); return self._send(409, json.dumps({'error': f'op cannot be finished from status {status}'}))
+            try:
+                charge = est if final is None else int(final)
+            except (TypeError, ValueError):
+                c.close(); return self._send(400, '{"error":"final_cost must be an integer"}')
+            if charge < 0 or charge > est:
+                c.close(); return self._send(400, json.dumps({'error': 'final_cost must be between 0 and estimated cost', 'est_cost': est}))
             ok = body.get('success', True)
             if ok and charge > 0:
                 # release pending -> consume: post consume only if reserved; for auto ops pending already holds funds
@@ -444,7 +456,9 @@ class H(BaseHTTPRequestHandler):
             if not o or o[4] != 'pending_approval': c.close(); return self._send(404, '{"error":"op not pending"}')
             w = c.execute('SELECT id FROM wallets WHERE user_id=?', (o[0],)).fetchone()
             if approve:
-                post(c, w[0], 'pending', o[3], f'approved {o[1]}.{o[2]}', opid, f'idem-appr-{opid}')
+                held = post(c, w[0], 'pending', o[3], f'approved {o[1]}.{o[2]}', opid, f'idem-appr-{opid}')
+                if held == 'INSUFFICIENT':
+                    c.close(); return self._send(402, json.dumps({'error': 'insufficient credits for approved operation', 'est_cost': o[3]}))
                 c.execute("UPDATE ops SET status='authorized',approval='human-approved' WHERE id=?", (opid,))
             else:
                 c.execute("UPDATE ops SET status='rejected',finished=? WHERE id=?", (time.time(), opid))
