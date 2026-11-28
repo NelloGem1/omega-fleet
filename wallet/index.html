@@ -175,10 +175,11 @@ const V={
    <p class="sub">Service: <b>${r.service||$('#s').value}.${r.op||$('#o').value}</b><br>Estimated cost: <b style="color:var(--gold)">${r.est_cost} credits</b> (${r.pricing_model})<br>
    Approval: <span class="pill ${r.approval==='human'?'p-warn':'p-mut'}">${r.approval==='human'?'HUMAN APPROVAL REQUIRED':'auto'}</span><br>
    Your balance: ${fmt(ME.available)} credits → ${r.est_cost>ME.available?'<span class="pill p-bad">INSUFFICIENT</span>':'<span class="pill p-ok">OK</span>'}</p>
-   <button class="btn" id="conf">Confirm &amp; execute</button> <button class="btn sec" id="cncl">Cancel</button>
+   <p class="mut">${r.status==='pending_approval'?'Awaiting independent administrator approval. You cannot approve this operation yourself.':''}</p>
+   <button class="btn" id="conf" ${r.status==='pending_approval'?'disabled':''}>Confirm &amp; execute</button> <button class="btn sec" id="cncl">Cancel</button>
    <div id="opres"></div></div>`;
   $('#cncl').onclick=()=>{$('#est').innerHTML=''};
-  $('#conf').onclick=async()=>{const f=await api('/api/op/finish',{op_id:r.op_id,final_cost:r.est_cost,success:true});
+  if(r.status!=='pending_approval') $('#conf').onclick=async()=>{const f=await api('/api/op/finish',{op_id:r.op_id,final_cost:r.est_cost,success:true});
    $('#opres').innerHTML=f.charged!==undefined?`<p class="ok">Op ${f.status} — charged ${f.charged} credits. <a href="#/dashboard">Dashboard</a></p>`:`<p class="err">${f.error||'failed'}</p>`}}},
 '#/handoff':async()=>{ // cross-origin auth handoff: ?next=<store-url>
  const next=new URLSearchParams((location.hash.split('?')[1])||'').get('next')||'';
