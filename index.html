@@ -7,7 +7,7 @@
 :root{--navy:#060b1a;--navy2:#0a1226;--gold:#d4af37;--ink:#e8ecf4;--mut:#8b96ad;--line:#1e2c4d;--green:#4ade80;--amber:#fbbf24;--blue:#60a5fa;--red:#f87171}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(120% 90% at 70% 10%,#0e1a3a,var(--navy) 55%,#03050d);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
-header{padding:4vh 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px}
+header{padding:4vh 6vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px;position:sticky;top:0;background:rgba(6,11,26,.85);backdrop-filter:blur(10px);z-index:10}
 h1{font-size:clamp(20px,2.6vw,34px);font-weight:200;letter-spacing:.06em}
 .omega{color:var(--gold);font-weight:600}
 .tag{color:var(--mut);font-size:clamp(11px,1vw,14px);letter-spacing:.25em;text-transform:uppercase}
@@ -22,20 +22,22 @@ nav a:hover{color:var(--gold);border-color:var(--gold)}
 .stat b{font-size:clamp(20px,2vw,30px);font-weight:300;color:var(--gold);display:block}
 .stat span{color:var(--mut);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
 section{padding:5vh 6vw;border-top:1px solid var(--line)}
-h3{color:var(--gold);font-size:clamp(14px,1.3vw,20px);font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3vh}
+h3{color:var(--gold);font-size:clamp(14px,1.3vw,20px);font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1vh}
+.sub{color:var(--mut);font-size:13px;margin-bottom:3vh;max-width:70ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.6vw}
 .card{background:linear-gradient(160deg,#0d1730,#0a1122);border:1px solid var(--line);border-radius:12px;padding:2.2vh 1.4vw;display:flex;flex-direction:column;gap:.6vh;transition:.2s;text-decoration:none;color:inherit}
 .card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 30px -12px rgba(212,175,55,.25)}
 .card h4{font-size:15px;font-weight:500;display:flex;align-items:center;gap:.5em}
 .card p{color:var(--mut);font-size:13px;line-height:1.6;font-weight:300;flex:1}
 .card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:.6vh}
-.badge{display:inline-block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:.3em .8em;border-radius:99px;border:1px solid}
-.b-live{color:var(--green);border-color:var(--green)}.b-exp{color:var(--amber);border-color:var(--amber)}.b-plan{color:var(--blue);border-color:var(--blue)}
+.badge{display:inline-block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:.3em .8em;border-radius:99px;border:1px solid;white-space:nowrap}
+.b-live{color:var(--green);border-color:var(--green)}.b-exp{color:var(--amber);border-color:var(--amber)}.b-plan{color:var(--blue);border-color:var(--blue)}.b-sec{color:var(--red);border-color:var(--red)}
 .go{color:var(--blue);font-size:12px;letter-spacing:.08em}
 .card:hover .go{color:var(--gold)}
 footer{padding:4vh 6vw;color:#54607e;font-size:12px;letter-spacing:.1em;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .note{color:var(--mut);font-size:13px;margin-top:2vh;max-width:70ch;line-height:1.6}
-@media(max-width:640px){header{padding:4vh 5vw}section{padding:5vh 5vw}.stats{padding:0 5vw 3vh}}
+code{background:#1a2030;padding:1px 6px;border-radius:5px;color:var(--blue);font-size:12px}
+@media(max-width:640px){header{padding:4vh 5vw;position:static}section{padding:5vh 5vw}.stats{padding:0 5vw 3vh}}
 </style>
 </head>
 <body>
@@ -44,8 +46,8 @@ footer{padding:4vh 6vw;color:#54607e;font-size:12px;letter-spacing:.1em;border-t
   <nav>
     <a href="#modules">Modules</a>
     <a href="#fleet">Fleet</a>
-    <a href="/academy">Academy</a>
-    <a href="/world">World</a>
+    <a href="#knowledge">Knowledge</a>
+    <a href="#labs">Labs</a>
     <a href="/status">Status</a>
   </nav>
 </header>
@@ -53,26 +55,28 @@ footer{padding:4vh 6vw;color:#54607e;font-size:12px;letter-spacing:.1em;border-t
 <div class="hero">
   <div class="tag">Executive Command Center</div>
   <h2>Every OMEGA module. One deck. Live links, honest labels.</h2>
-  <p>Unified entry point for the web modules audited in this repository — research, verification, capture, collaboration, and data infrastructure — alongside the wider fleet services. Each card is a real, working link; status badges reflect what is actually running.</p>
+  <p>Unified entry point for the entire fleet — audited web modules, live services, knowledge archives, and security labs — all reachable through the gateway on one port.</p>
 </div>
 
 <div class="stats" id="stats">
   <div class="stat"><b id="s-up">—</b><span>services up</span></div>
+  <div class="stat"><b id="s-mod">—</b><span>modules linked</span></div>
   <div class="stat"><b id="s-prop">—</b><span>AINET proposals</span></div>
   <div class="stat"><b id="s-ver">—</b><span>fleet version</span></div>
 </div>
 
 <section id="modules">
   <h3>Web Modules — audited &amp; linked</h3>
+  <p class="sub">Standalone web apps in this repository, each with its own <code>index.html</code>.</p>
   <div class="grid">
     <a class="card" href="/academy/language-union">
       <h4>🌐 Language Union</h4>
-      <p>How every programming language connects — shared IRs, runtimes, and protocols, with Lean 4 verifying the whole union.</p>
+      <p>How every programming language connects — shared IRs, runtimes, and protocols, with Lean 4 verifying the union.</p>
       <div class="foot"><span class="badge b-exp">STATIC</span><span class="go">OPEN →</span></div>
     </a>
     <a class="card" href="/ainet">
       <h4>🤖 AINET</h4>
-      <p>AI collaboration network — verified improvement proposals, marshal-reviewed, with live pending/approved stats.</p>
+      <p>AI collaboration network — verified improvement proposals, marshal-reviewed, live pending/approved stats.</p>
       <div class="foot"><span class="badge b-live">LIVE</span><span class="go">OPEN →</span></div>
     </a>
     <a class="card" href="/capture">
@@ -80,9 +84,9 @@ footer{padding:4vh 6vw;color:#54607e;font-size:12px;letter-spacing:.1em;border-t
       <p>Zero-gap capture buffer — paste sections anywhere, get one continuous document with boundary dedupe.</p>
       <div class="foot"><span class="badge b-exp">STATIC</span><span class="go">OPEN →</span></div>
     </a>
-    <a class="card" href="/go/collab">
+    <a class="card" href="/collab">
       <h4>🔬 OMEGA Collab</h4>
-      <p>Research protocol — independent findings, cross-examination, honest verdicts between OMEGA and external agents.</p>
+      <p>Research protocol — independent findings, cross-examination, honest verdicts vs external agents.</p>
       <div class="foot"><span class="badge b-exp">EXPERIMENTAL</span><span class="go">OPEN →</span></div>
     </a>
     <a class="card" href="/go/foundry">
@@ -90,19 +94,50 @@ footer{padding:4vh 6vw;color:#54607e;font-size:12px;letter-spacing:.1em;border-t
       <p>Universal data annotation — acquire, label, verify, preserve, and export datasets with provenance.</p>
       <div class="foot"><span class="badge b-exp">EXPERIMENTAL</span><span class="go">OPEN →</span></div>
     </a>
+    <a class="card" href="/go/store">
+      <h4>🛒 Mini Store</h4>
+      <p>Universal access economy simulation — storefront, ledger, and verification flows.</p>
+      <div class="foot"><span class="badge b-exp">EXPERIMENTAL</span><span class="go">OPEN →</span></div>
+    </a>
+    <a class="card" href="/go/wallet">
+      <h4>💳 OMEGA Wallet</h4>
+      <p>One account. Every service. Balances, payments, and verification across the fleet.</p>
+      <div class="foot"><span class="badge b-exp">EXPERIMENTAL</span><span class="go">OPEN →</span></div>
+    </a>
+    <a class="card" href="/presentation">
+      <h4>🎞️ Academy Deck</h4>
+      <p>OMEGA Academy presentation — the pitch, audit reports, and presenter script in one page.</p>
+      <div class="foot"><span class="badge b-exp">STATIC</span><span class="go">OPEN →</span></div>
+    </a>
   </div>
-  <p class="note">Module audit: all five ship a self-contained <code>index.html</code>. AINET and Foundry are live services; Collab runs on :8914; Language Union and Text Continuity are static pages served through the gateway.</p>
 </section>
 
 <section id="fleet">
   <h3>Fleet Services — live status</h3>
+  <p class="sub">Every backend service polled from <code>/status.json</code> every 5s. <code>/go/&lt;app&gt;</code> resolves local or remote targets automatically.</p>
   <div class="grid" id="fleetgrid"></div>
-  <p class="note">Statuses poll <code>/status.json</code> every 5s. Remote deployments expose services on :9900–:9908; <code>/go/&lt;app&gt;</code> resolves the right target automatically.</p>
+</section>
+
+<section id="knowledge">
+  <h3>Knowledge &amp; Learning</h3>
+  <p class="sub">Archives, lessons, and worlds — zero-install HTML, honestly labeled.</p>
+  <div class="grid">
+    <a class="card" href="/academy"><h4>🎓 Academy Hub</h4><p>Public landing page — the ecosystem story, verified experiments, and roadmap.</p><div class="foot"><span class="badge b-live">LIVE</span><span class="go">OPEN →</span></div></a>
+    <a class="card" href="/learning/INDEX.html"><h4>📚 Lesson Library</h4><p>130+ open learning modules — web security, cryptography, certificates, tooling.</p><div class="foot"><span class="badge b-live">LIVE</span><span class="go">OPEN →</span></div></a>
+    <a class="card" href="/world"><h4>🌌 Parallel World</h4><p>The OMEGA world view — agents, knowledge, and live telemetry in one place.</p><div class="foot"><span class="badge b-exp">EXPERIMENTAL</span><span class="go">OPEN →</span></div></a>
+    <a class="card" href="/labs"><h4>🧪 Security Labs</h4><p>Hands-on vulnerability labs index.</p><div class="foot"><span class="badge b-sec">LABS</span><span class="go">OPEN →</span></div></a>
+  </div>
+</section>
+
+<section id="labs">
+  <h3>Security Labs — deliberately vulnerable targets</h3>
+  <p class="sub">Authorized testing only. These services are intentionally insecure — keep them on localhost or your tailnet.</p>
+  <div class="grid" id="labgrid"></div>
 </section>
 
 <footer>
   <span>Ω OMEGA COMMAND · EXECUTIVE CENTER · LIVE TELEMETRY</span>
-  <span><a href="/status" style="color:#8b96ad">/status</a> · <a href="/healthz" style="color:#8b96ad">/healthz</a> · <a href="/learning/INDEX.html" style="color:#8b96ad">Academy Lessons</a></span>
+  <span><a href="/status" style="color:#8b96ad">/status</a> · <a href="/healthz" style="color:#8b96ad">/healthz</a> · <a href="https://github.com/NelloGem1/omega-fleet" style="color:#8b96ad">github.com/NelloGem1/omega-fleet</a></span>
 </footer>
 
 <script>
@@ -114,16 +149,33 @@ const FLEET={
   orchestrator:['🎛️','Orchestrator','Unified task plane & event mesh','b-live'],
   lean:['∑','Lean Engine','Lean 4 kernel proof checking','b-exp'],
   cinema:['🎬','Cinema Engine','Concept-to-film pipeline','b-exp'],
-  vision:['👁','Vision Engine','Image generation, eval & datasets','b-exp']};
+  vision:['👁','Vision Engine','Image generation, eval & datasets','b-exp'],
+  store:['🛒','Mini Store','Universal access economy simulation','b-exp'],
+  wallet:['💳','OMEGA Wallet','One account. Every service.','b-exp'],
+  collab:['🔬','OMEGA Collab','Research protocol & cross-examination','b-exp'],
+  inner_fire:['🔥','Inner Fire','Synchronized sensory experience (localhost-only)','b-exp']};
+const LABS={
+  dvwa:['💣','DVWA','SQLi, XSS, command injection','b-sec'],
+  juice:['🧃','Juice Shop','Modern web vulnerability app','b-sec'],
+  webgoat:['🐐','WebGoat','OWASP security lessons','b-sec']};
+function grid(el,map,linkFn){
+  return Object.entries(map).map(([k,[ic,n,d,b]])=>{
+    const st=(window._status||{})[k]; const isLab=k in LABS;
+    const known=isLab?true:st!==undefined;
+    const on=isLab?!!st:!!st;
+    const badge=isLab?`<span class="badge ${b}">${st?'UP':'DOWN'}</span>`:`<span class="badge ${b}">${on?'UP':'DOWN'}</span>`;
+    return `<a class="card" href="${linkFn(k)}"><h4>${ic} ${n} ${known?(on?'<span style="color:var(--green);font-size:11px">●</span>':'<span style="color:var(--red);font-size:11px">○</span>'):''}</h4><p>${d}</p><div class="foot">${badge}<span class="go">OPEN →</span></div></a>`;
+  }).join('');
+}
 async function fleet(){
   try{
     const st=await (await fetch('/status.json')).json();
-    let up=0;
-    document.getElementById('fleetgrid').innerHTML=Object.entries(FLEET).map(([k,[ic,n,d,b]])=>{
-      const on=!!st[k]; if(on)up++;
-      return `<a class="card" href="/go/${k}"><h4>${ic} ${n} ${on?'<span style="color:var(--green);font-size:11px">●</span>':'<span style="color:var(--red);font-size:11px">○</span>'}</h4><p>${d}</p><div class="foot"><span class="badge ${b}">${on?'UP':'DOWN'}</span><span class="go">OPEN →</span></div></a>`;
-    }).join('');
-    document.getElementById('s-up').textContent=up+'/'+Object.keys(FLEET).length;
+    window._status=st;
+    let up=0,total=0;
+    for(const k in FLEET){total++;if(st[k])up++}
+    document.getElementById('s-up').textContent=up+'/'+total;
+    document.getElementById('fleetgrid').innerHTML=grid('fleetgrid',FLEET,k=>'/go/'+k);
+    document.getElementById('labgrid').innerHTML=grid('labgrid',LABS,k=>'/go/'+k);
   }catch(e){}
 }
 async function props(){
@@ -135,6 +187,7 @@ async function props(){
 async function ver(){
   try{document.getElementById('s-ver').textContent=(await (await fetch('/version.json')).json()).v.toString(16)}catch(e){}
 }
+document.getElementById('s-mod').textContent='8';
 fleet();props();ver();
 setInterval(fleet,5000);setInterval(props,15000);setInterval(ver,30000);
 </script>

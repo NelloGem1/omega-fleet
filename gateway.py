@@ -40,6 +40,9 @@ APPS = {
     'cinema':     {'port': 8907, 'name': 'Cinema Engine',   'desc': 'Cinematic intelligence — concept to graded film: story, storyboard, audio, edit, QA', 'icon': '🎬'},
     'vision':     {'port': 8908, 'name': 'Vision Engine',   'desc': 'Image intelligence — pretrained generation, pixel analysis, datasets, eval loop', 'icon': '👁'},
     'collab':     {'port': 8914, 'name': 'OMEGA Collab',    'desc': 'Research protocol — independent findings, cross-examination, honest verdicts', 'icon': '🔬'},
+    'store':      {'port': 8910, 'name': 'Mini Store',      'desc': 'Universal access economy simulation — storefront & ledger', 'icon': '🛒'},
+    'wallet':     {'port': 8909, 'name': 'OMEGA Wallet',    'desc': 'One account. Every service. Balances, payments, verification', 'icon': '💳'},
+    'inner_fire': {'port': 8912, 'name': 'Inner Fire',      'desc': 'Synchronized sensory experience — localhost-only', 'icon': '🔥'},
 }
 
 REALAPPS = {
@@ -340,6 +343,9 @@ class H(BaseHTTPRequestHandler):
             self._send(200, open(fp, encoding='utf-8').read(), 'text/javascript; charset=utf-8')
         elif p == '/collab' or p == '/collab/':
             self._send(302, '', 'text/plain', {'Location': '/go/collab'})
+        elif p.startswith('/presentation'):
+            fp = os.path.join(HERE, 'presentation', 'index.html')
+            self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
         elif p == '/labs':
             fp = os.path.join(HERE, 'public', 'labs.html')
             self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
