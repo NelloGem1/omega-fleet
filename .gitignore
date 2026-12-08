@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+logs/
+*.key
+*.db
+*.db-journal
+marshal.key
+sentry_stats.json
+status.json
+updater.lock
