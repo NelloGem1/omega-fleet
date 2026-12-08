@@ -39,6 +39,7 @@ APPS = {
     'lean':       {'port': 8906, 'name': 'Lean Engine',     'desc': 'Formal verification — Lean 4 kernel authority, multi-agent proofs, auto-correction', 'icon': '∑'},
     'cinema':     {'port': 8907, 'name': 'Cinema Engine',   'desc': 'Cinematic intelligence — concept to graded film: story, storyboard, audio, edit, QA', 'icon': '🎬'},
     'vision':     {'port': 8908, 'name': 'Vision Engine',   'desc': 'Image intelligence — pretrained generation, pixel analysis, datasets, eval loop', 'icon': '👁'},
+    'collab':     {'port': 8914, 'name': 'OMEGA Collab',    'desc': 'Research protocol — independent findings, cross-examination, honest verdicts', 'icon': '🔬'},
 }
 
 REALAPPS = {
@@ -320,10 +321,25 @@ class H(BaseHTTPRequestHandler):
         if sentry:
             sentry.record(sentry.check('GET', self.path, authed=(MARSHAL_KEY in self.path)), 'GET', self.path)
         if p == '/':
-            self._send(200, INDEX)
+            fp = os.path.join(HERE, 'index.html')
+            if os.path.isfile(fp):
+                self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
+            else:
+                self._send(200, INDEX)
         elif p in ('/academy', '/public'):
             fp = os.path.join(HERE, 'public', 'index.html')
             self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
+        elif p.startswith('/academy/language-union'):
+            fp = os.path.join(HERE, 'academy', 'language-union', 'index.html')
+            self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
+        elif p in ('/capture', '/capture/'):
+            fp = os.path.join(HERE, 'capture', 'index.html')
+            self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
+        elif p == '/capture/textjoin.js':
+            fp = os.path.join(HERE, 'capture', 'textjoin.js')
+            self._send(200, open(fp, encoding='utf-8').read(), 'text/javascript; charset=utf-8')
+        elif p == '/collab' or p == '/collab/':
+            self._send(302, '', 'text/plain', {'Location': '/go/collab'})
         elif p == '/labs':
             fp = os.path.join(HERE, 'public', 'labs.html')
             self._send(200, open(fp, encoding='utf-8').read(), 'text/html; charset=utf-8')
