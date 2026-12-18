@@ -8,3 +8,10 @@ marshal.key
 sentry_stats.json
 status.json
 updater.lock
+
+# Local-only OMEGA Bank session tokens
+bank/admin_token.txt
+bank/devin_token.txt
+
+# Local Python virtual environment
+.venv/
