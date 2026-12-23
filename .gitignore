@@ -8,3 +8,7 @@ marshal.key
 sentry_stats.json
 status.json
 updater.lock
+*.py[cod]
+.venv/
+.env
+*.log
